@@ -1,0 +1,123 @@
+# Orchestration Rules Configuration
+
+# Intent to Specialist Model Mapping
+intent_routing:
+  summarize:
+    model: "summarizer"
+    priority: 1
+    confidence_threshold: 0.7
+    
+  code:
+    model: "coder"
+    priority: 1
+    confidence_threshold: 0.7
+    
+  math:
+    model: "math"
+    priority: 1
+    confidence_threshold: 0.7
+    
+  ocr:
+    model: "ocr"
+    priority: 1
+    confidence_threshold: 0.8
+    
+  vision:
+    model: "vision"
+    priority: 1
+    confidence_threshold: 0.7
+    
+  classify:
+    model: "extractor"
+    priority: 1
+    confidence_threshold: 0.7
+    
+  answer_question:
+    model: "extractor"
+    fallback: "orchestrator"
+    priority: 2
+    confidence_threshold: 0.6
+    
+  retrieve_knowledge:
+    model: "knowledge_base"
+    priority: 1
+    confidence_threshold: 0.5
+
+# Multi-step Orchestration Rules
+multi_step_patterns:
+  - name: "code_with_explanation"
+    pattern: "generate code and explain"
+    steps:
+      - model: "coder"
+        action: "generate"
+      - model: "coder"
+        action: "explain"
+    
+  - name: "document_qa"
+    pattern: "question about document"
+    steps:
+      - model: "knowledge_base"
+        action: "retrieve"
+      - model: "extractor"
+        action: "answer"
+    
+  - name: "image_analysis"
+    pattern: "analyze image"
+    steps:
+      - model: "vision"
+        action: "classify"
+      - model: "ocr"
+        action: "extract_text"
+      - model: "summarizer"
+        action: "summarize"
+
+# MCP Tool Selection Rules
+mcp_tool_rules:
+  - trigger: "file operation"
+    tool_category: "file_tools"
+    examples:
+      - "read file"
+      - "write file"
+      - "list directory"
+      - "search files"
+  
+  - trigger: "web request"
+    tool_category: "http_tools"
+    examples:
+      - "fetch webpage"
+      - "make http request"
+      - "download"
+  
+  - trigger: "database query"
+    tool_category: "db_tools"
+    examples:
+      - "query database"
+      - "sql"
+      - "database"
+
+# Symbolic Reasoning Triggers
+symbolic_triggers:
+  - pattern: "validate|verify|check"
+    action: "validation"
+    
+  - pattern: "extract structured data"
+    action: "structured_extraction"
+    
+  - pattern: "format|convert"
+    action: "formatting"
+
+# Fallback Strategy
+fallback:
+  default_model: "orchestrator"
+  min_confidence: 0.3
+  use_knowledge_base: true
+  knowledge_base_threshold: 0.6
+
+# Safety Rules
+safety:
+  max_retries: 3
+  timeout_seconds: 60
+  max_tokens: 4096
+  blocked_patterns:
+    - "harmful content"
+    - "personal information extraction"

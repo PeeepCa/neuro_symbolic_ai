@@ -1,0 +1,330 @@
+"""Main orchestrator service for routing requests to specialist models."""
+
+import torch
+from transformers import AutoModelForCausalLM, AutoTokenizer
+from typing import Dict, List, Optional, Any
+import yaml
+import json
+from pathlib import Path
+from utils.logging import get_logger
+
+# Import all services
+from model_services.summarizer_service import SummarizerService
+from model_services.code_service import CodeService
+from model_services.math_service import MathService
+from model_services.extraction_service import ExtractionService
+from model_services.ocr_service import OCRService
+from model_services.vision_service import VisionService
+from knowledge_base.ingest import DocumentIngestion
+
+logger = get_logger(__name__)
+
+
+class OrchestratorService:
+    """Main orchestrator for routing requests to specialist models."""
+    
+    def __init__(self, config_path: str = "config.yaml"):
+        """
+        Initialize the orchestrator service.
+        
+        Args:
+            config_path: Path to configuration file
+        """
+        self.config = self._load_config(config_path)
+        self.model_config = self.config['models']['orchestrator']
+        self.orch_config = self.config['orchestrator']
+        self.device = self._get_device()
+        
+        # Load orchestrator LLM
+        self.model = None
+        self.tokenizer = None
+        
+        # Load system prompt
+        self.system_prompt = self._load_system_prompt()
+        
+        # Load routing rules
+        self.routing_rules = self._load_routing_rules()
+        
+        # Initialize specialist services (lazy loading)
+        self.services = {}
+        
+        # Initialize knowledge base
+        self.knowledge_base = DocumentIngestion(config_path)
+        
+        logger.info("OrchestratorService initialized")
+    
+    def _load_config(self, config_path: str) -> dict:
+        """Load configuration from YAML file."""
+        with open(config_path, 'r') as f:
+            return yaml.safe_load(f)
+    
+    def _get_device(self) -> str:
+        """Determine the appropriate device for model execution."""
+        device_config = self.model_config.get('device', 'cpu')
+        
+        if device_config == 'mps' and torch.backends.mps.is_available():
+            return 'mps'
+        elif device_config == 'cuda' and torch.cuda.is_available():
+            return 'cuda'
+        else:
+            return 'cpu'
+    
+    def _load_system_prompt(self) -> str:
+        """Load the system prompt for orchestrator."""
+        prompt_path = Path(self.orch_config['system_prompt'])
+        with open(prompt_path, 'r') as f:
+            return f.read()
+    
+    def _load_routing_rules(self) -> dict:
+        """Load routing rules from YAML."""
+        rules_path = Path(self.orch_config['routing_rules'])
+        with open(rules_path, 'r') as f:
+            return yaml.safe_load(f)
+    
+    def load_orchestrator_model(self) -> None:
+        """Load the orchestrator LLM."""
+        if self.model is not None:
+            return
+        
+        try:
+            model_name = self.model_config['name']
+            logger.info(f"Loading orchestrator model: {model_name}")
+            
+            self.tokenizer = AutoTokenizer.from_pretrained(
+                model_name,
+                trust_remote_code=True
+            )
+            
+            if self.tokenizer.pad_token is None:
+                self.tokenizer.pad_token = self.tokenizer.eos_token
+            
+            self.model = AutoModelForCausalLM.from_pretrained(
+                model_name,
+                torch_dtype=torch.float16 if self.device != 'cpu' else torch.float32,
+                trust_remote_code=True,
+                low_cpu_mem_usage=True
+            )
+            
+            self.model.to(self.device)
+            self.model.eval()
+            
+            logger.info(f"Orchestrator model loaded on {self.device}")
+        
+        except Exception as e:
+            logger.error(f"Failed to load orchestrator model: {e}")
+            raise
+    
+    def _get_service(self, service_name: str) -> Any:
+        """Get or create a specialist service."""
+        if service_name in self.services:
+            return self.services[service_name]
+        
+        # Lazy load services
+        service_map = {
+            'summarizer': SummarizerService,
+            'coder': CodeService,
+            'math': MathService,
+            'extractor': ExtractionService,
+            'ocr': OCRService,
+            'vision': VisionService,
+        }
+        
+        if service_name in service_map:
+            self.services[service_name] = service_map[service_name]()
+            return self.services[service_name]
+        
+        return None
+    
+    def route_request(self, user_query: str, context: Optional[Dict] = None) -> Dict:
+        """
+        Route a user request to the appropriate model/tool.
+        
+        Args:
+            user_query: User's query
+            context: Optional context (e.g., conversation history, file paths)
+        
+        Returns:
+            Routing decision as dictionary
+        """
+        if self.model is None:
+            self.load_orchestrator_model()
+        
+        # Construct prompt
+        prompt = f"""{self.system_prompt}
+
+User Query: {user_query}
+
+Routing Decision (JSON):"""
+        
+        try:
+            inputs = self.tokenizer(
+                prompt,
+                return_tensors="pt",
+                truncation=True,
+                max_length=2048
+            ).to(self.device)
+            
+            with torch.no_grad():
+                outputs = self.model.generate(
+                    **inputs,
+                    max_new_tokens=512,
+                    temperature=0.3,
+                    top_p=0.9,
+                    do_sample=True,
+                    pad_token_id=self.tokenizer.pad_token_id,
+                    eos_token_id=self.tokenizer.eos_token_id
+                )
+            
+            response = self.tokenizer.decode(outputs[0], skip_special_tokens=True)
+            
+            # Extract JSON from response
+            json_start = response.find('{')
+            json_end = response.rfind('}') + 1
+            
+            if json_start != -1 and json_end > json_start:
+                json_str = response[json_start:json_end]
+                routing_decision = json.loads(json_str)
+                
+                logger.info(f"Routing decision: {routing_decision.get('intent', 'unknown')}")
+                return routing_decision
+            else:
+                logger.warning("Could not extract JSON from response")
+                return self._fallback_routing(user_query)
+        
+        except Exception as e:
+            logger.error(f"Error during routing: {e}")
+            return self._fallback_routing(user_query)
+    
+    def _fallback_routing(self, user_query: str) -> Dict:
+        """Fallback routing based on simple keyword matching."""
+        query_lower = user_query.lower()
+        
+        if any(word in query_lower for word in ['summarize', 'summary', 'tldr']):
+            return {'intent': 'summarize', 'routing_decision': {'model': 'summarizer', 'action': 'summarize'}}
+        elif any(word in query_lower for word in ['code', 'function', 'program', 'script']):
+            return {'intent': 'code', 'routing_decision': {'model': 'coder', 'action': 'generate'}}
+        elif any(word in query_lower for word in ['solve', 'calculate', 'math', 'equation']):
+            return {'intent': 'math', 'routing_decision': {'model': 'math', 'action': 'solve'}}
+        elif any(word in query_lower for word in ['ocr', 'extract text', 'read image']):
+            return {'intent': 'ocr', 'routing_decision': {'model': 'ocr', 'action': 'extract_text'}}
+        elif any(word in query_lower for word in ['classify image', 'what is in', 'identify']):
+            return {'intent': 'vision', 'routing_decision': {'model': 'vision', 'action': 'classify'}}
+        else:
+            return {'intent': 'answer_question', 'routing_decision': {'model': 'extractor', 'action': 'answer'}}
+    
+    def execute(self, user_query: str, context: Optional[Dict] = None) -> Dict:
+        """
+        Execute a user request end-to-end.
+        
+        Args:
+            user_query: User's query
+            context: Optional context
+        
+        Returns:
+            Execution result
+        """
+        # Route the request
+        routing = self.route_request(user_query, context)
+        
+        # Execute based on routing decision
+        if routing.get('multi_step', False):
+            return self._execute_multi_step(routing, user_query, context)
+        else:
+            return self._execute_single_step(routing, user_query, context)
+    
+    def _execute_single_step(self, routing: Dict, user_query: str, context: Optional[Dict]) -> Dict:
+        """Execute a single-step request."""
+        decision = routing.get('routing_decision', {})
+        model_name = decision.get('model')
+        action = decision.get('action')
+        parameters = decision.get('parameters', {})
+        
+        try:
+            # Handle knowledge base
+            if model_name == 'knowledge_base':
+                results = self.knowledge_base.search(user_query, top_k=parameters.get('top_k', 5))
+                return {
+                    'success': True,
+                    'intent': routing.get('intent'),
+                    'model': model_name,
+                    'result': results
+                }
+            
+            # Handle specialist models
+            service = self._get_service(model_name)
+            
+            if service is None:
+                return {
+                    'success': False,
+                    'error': f'Unknown model: {model_name}'
+                }
+            
+            # Execute action based on model type
+            result = self._call_service_action(service, action, user_query, parameters, context)
+            
+            return {
+                'success': True,
+                'intent': routing.get('intent'),
+                'model': model_name,
+                'action': action,
+                'result': result
+            }
+        
+        except Exception as e:
+            logger.error(f"Error executing request: {e}")
+            return {
+                'success': False,
+                'error': str(e)
+            }
+    
+    def _execute_multi_step(self, routing: Dict, user_query: str, context: Optional[Dict]) -> Dict:
+        """Execute a multi-step request."""
+        steps = routing.get('steps', [])
+        results = []
+        
+        for step in steps:
+            model_name = step.get('model')
+            action = step.get('action')
+            parameters = step.get('parameters', {})
+            
+            try:
+                service = self._get_service(model_name)
+                result = self._call_service_action(service, action, user_query, parameters, context)
+                results.append({
+                    'step': step.get('step'),
+                    'model': model_name,
+                    'result': result
+                })
+            except Exception as e:
+                logger.error(f"Error in step {step.get('step')}: {e}")
+                results.append({
+                    'step': step.get('step'),
+                    'error': str(e)
+                })
+        
+        return {
+            'success': True,
+            'intent': routing.get('intent'),
+            'multi_step': True,
+            'results': results
+        }
+    
+    def _call_service_action(self, service: Any, action: str, query: str, parameters: Dict, context: Optional[Dict]) -> Any:
+        """Call a specific action on a service."""
+        # Map actions to service methods
+        if action == 'summarize':
+            return service.summarize(query, **parameters)
+        elif action == 'generate':
+            return service.generate_code(query, **parameters)
+        elif action == 'solve':
+            return service.solve_problem(query, **parameters)
+        elif action == 'extract_text':
+            image_path = context.get('image_path') if context else None
+            return service.extract_text(image_path, **parameters)
+        elif action == 'classify':
+            image_path = context.get('image_path') if context else None
+            return service.classify(image_path, **parameters)
+        elif action == 'answer':
+            return service.answer_question(query, context.get('context', ''), **parameters)
+        else:
+            raise ValueError(f"Unknown action: {action}")

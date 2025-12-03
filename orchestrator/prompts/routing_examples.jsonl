@@ -1,0 +1,10 @@
+{"intent": "summarize", "user_query": "Summarize this long article about machine learning", "expected_routing": {"model": "summarizer", "action": "summarize"}}
+{"intent": "code", "user_query": "Write a Python function to sort a list", "expected_routing": {"model": "coder", "action": "generate", "parameters": {"language": "python"}}}
+{"intent": "math", "user_query": "What is the derivative of x^2 + 3x + 2?", "expected_routing": {"model": "math", "action": "solve", "parameters": {"show_steps": true}}}
+{"intent": "ocr", "user_query": "Extract text from this receipt image", "expected_routing": {"model": "ocr", "action": "extract_text"}}
+{"intent": "vision", "user_query": "What's in this image?", "expected_routing": {"model": "vision", "action": "classify"}}
+{"intent": "retrieve_knowledge", "user_query": "What does the documentation say about installation?", "expected_routing": {"model": "knowledge_base", "action": "search"}}
+{"intent": "answer_question", "user_query": "Based on this text, who is the main character?", "expected_routing": {"model": "extractor", "action": "answer_question"}}
+{"intent": "classify", "user_query": "Is this email spam or not spam?", "expected_routing": {"model": "extractor", "action": "classify"}}
+{"intent": "tool_use", "user_query": "Read the contents of config.yaml", "expected_routing": {"model": "file_tools", "action": "read_file"}}
+{"intent": "tool_use", "user_query": "Fetch the webpage at example.com", "expected_routing": {"model": "http_tools", "action": "fetch_webpage"}}

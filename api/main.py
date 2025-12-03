@@ -1,0 +1,328 @@
+"""FastAPI application for the neuro-symbolic AI system."""
+
+from fastapi import FastAPI, File, UploadFile, HTTPException, Form
+from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel
+from typing import Optional, List, Dict, Any
+import yaml
+from pathlib import Path
+import tempfile
+import shutil
+
+from utils.logging import setup_logging, get_logger, suppress_third_party_logs
+from orchestrator.orchestrator_service import OrchestratorService
+from knowledge_base.ingest import DocumentIngestion
+from model_services.ocr_service import OCRService
+from model_services.vision_service import VisionService
+
+# Initialize logging
+with open("config.yaml", 'r') as f:
+    config = yaml.safe_load(f)
+
+logging_config = config['logging']
+setup_logging(
+    level=logging_config['level'],
+    log_file=logging_config.get('file'),
+    console_output=logging_config.get('console_output', True),
+    colored_output=logging_config.get('colored_output', True)
+)
+suppress_third_party_logs()
+
+logger = get_logger(__name__)
+
+# Initialize FastAPI app
+app = FastAPI(
+    title="Neuro-Symbolic AI System",
+    description="Modular AI system with specialist models and knowledge base",
+    version="1.0.0"
+)
+
+# Configure CORS
+api_config = config['api']
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=api_config.get('cors_origins', ["*"]),
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+# Initialize services
+orchestrator = OrchestratorService()
+knowledge_base = DocumentIngestion()
+ocr_service = OCRService()
+vision_service = VisionService()
+
+logger.info("FastAPI application initialized")
+
+
+# Request/Response models
+class ChatRequest(BaseModel):
+    message: str
+    context: Optional[Dict[str, Any]] = None
+
+
+class ChatResponse(BaseModel):
+    success: bool
+    intent: Optional[str] = None
+    result: Any
+    error: Optional[str] = None
+
+
+class IngestResponse(BaseModel):
+    success: bool
+    doc_id: Optional[str] = None
+    chunks: Optional[int] = None
+    error: Optional[str] = None
+
+
+class SearchRequest(BaseModel):
+    query: str
+    top_k: int = 5
+
+
+# Routes
+@app.get("/")
+async def root():
+    """Root endpoint."""
+    return {
+        "name": "Neuro-Symbolic AI System",
+        "version": "1.0.0",
+        "status": "running"
+    }
+
+
+@app.get("/health")
+async def health_check():
+    """Health check endpoint."""
+    return {
+        "status": "healthy",
+        "services": {
+            "orchestrator": "ready",
+            "knowledge_base": "ready",
+            "ocr": "ready",
+            "vision": "ready"
+        }
+    }
+
+
+@app.post("/chat", response_model=ChatResponse)
+async def chat(request: ChatRequest):
+    """
+    Chat endpoint - routes requests to appropriate specialist models.
+    
+    Args:
+        request: Chat request with message and optional context
+    
+    Returns:
+        Chat response with result
+    """
+    try:
+        logger.info(f"Chat request: {request.message[:100]}...")
+        
+        result = orchestrator.execute(request.message, request.context)
+        
+        return ChatResponse(
+            success=result.get('success', True),
+            intent=result.get('intent'),
+            result=result.get('result'),
+            error=result.get('error')
+        )
+    
+    except Exception as e:
+        logger.error(f"Error in chat endpoint: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.post("/ingest", response_model=IngestResponse)
+async def ingest_file(file: UploadFile = File(...)):
+    """
+    Ingest a document into the knowledge base.
+    
+    Args:
+        file: Uploaded file
+    
+    Returns:
+        Ingestion result
+    """
+    try:
+        logger.info(f"Ingesting file: {file.filename}")
+        
+        # Save uploaded file temporarily
+        with tempfile.NamedTemporaryFile(delete=False, suffix=Path(file.filename).suffix) as tmp:
+            shutil.copyfileobj(file.file, tmp)
+            tmp_path = tmp.name
+        
+        # Ingest the file
+        result = knowledge_base.ingest_file(tmp_path, metadata={"filename": file.filename})
+        
+        # Clean up temp file
+        Path(tmp_path).unlink()
+        
+        return IngestResponse(
+            success=result['success'],
+            doc_id=result.get('doc_id'),
+            chunks=result.get('chunks'),
+            error=result.get('error')
+        )
+    
+    except Exception as e:
+        logger.error(f"Error in ingest endpoint: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.post("/ingest/text", response_model=IngestResponse)
+async def ingest_text(text: str = Form(...), metadata: Optional[str] = Form(None)):
+    """
+    Ingest raw text into the knowledge base.
+    
+    Args:
+        text: Text content to ingest
+        metadata: Optional JSON metadata
+    
+    Returns:
+        Ingestion result
+    """
+    try:
+        import json
+        meta = json.loads(metadata) if metadata else None
+        
+        result = knowledge_base.ingest_text(text, metadata=meta)
+        
+        return IngestResponse(
+            success=result['success'],
+            doc_id=result.get('doc_id'),
+            chunks=result.get('chunks')
+        )
+    
+    except Exception as e:
+        logger.error(f"Error in ingest text endpoint: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.post("/search")
+async def search_knowledge_base(request: SearchRequest):
+    """
+    Search the knowledge base.
+    
+    Args:
+        request: Search request with query and top_k
+    
+    Returns:
+        Search results
+    """
+    try:
+        results = knowledge_base.search(request.query, top_k=request.top_k)
+        return {
+            "success": True,
+            "query": request.query,
+            "results": results
+        }
+    
+    except Exception as e:
+        logger.error(f"Error in search endpoint: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.post("/ocr")
+async def extract_text_from_image(file: UploadFile = File(...)):
+    """
+    Extract text from an image using OCR.
+    
+    Args:
+        file: Image file
+    
+    Returns:
+        Extracted text and metadata
+    """
+    try:
+        logger.info(f"OCR request for: {file.filename}")
+        
+        # Save uploaded file temporarily
+        with tempfile.NamedTemporaryFile(delete=False, suffix=Path(file.filename).suffix) as tmp:
+            shutil.copyfileobj(file.file, tmp)
+            tmp_path = tmp.name
+        
+        # Extract text
+        result = ocr_service.extract_text(tmp_path, return_boxes=True)
+        
+        # Clean up
+        Path(tmp_path).unlink()
+        
+        return {
+            "success": True,
+            "text": result['text'],
+            "segments": result['segments'],
+            "confidence": result['average_confidence']
+        }
+    
+    except Exception as e:
+        logger.error(f"Error in OCR endpoint: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.post("/vision/classify")
+async def classify_image(file: UploadFile = File(...), top_k: int = 5):
+    """
+    Classify an image.
+    
+    Args:
+        file: Image file
+        top_k: Number of top predictions to return
+    
+    Returns:
+        Classification results
+    """
+    try:
+        logger.info(f"Vision classification for: {file.filename}")
+        
+        # Save uploaded file temporarily
+        with tempfile.NamedTemporaryFile(delete=False, suffix=Path(file.filename).suffix) as tmp:
+            shutil.copyfileobj(file.file, tmp)
+            tmp_path = tmp.name
+        
+        # Classify
+        predictions = vision_service.classify(tmp_path, top_k=top_k)
+        
+        # Clean up
+        Path(tmp_path).unlink()
+        
+        return {
+            "success": True,
+            "predictions": predictions
+        }
+    
+    except Exception as e:
+        logger.error(f"Error in vision endpoint: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.get("/stats")
+async def get_stats():
+    """Get system statistics."""
+    try:
+        kb_stats = knowledge_base.get_stats()
+        
+        return {
+            "knowledge_base": kb_stats,
+            "services": {
+                "orchestrator": "loaded" if orchestrator.model else "not loaded",
+                "ocr": "ready",
+                "vision": "ready"
+            }
+        }
+    
+    except Exception as e:
+        logger.error(f"Error in stats endpoint: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+if __name__ == "__main__":
+    import uvicorn
+    
+    uvicorn.run(
+        "main:app",
+        host=api_config['host'],
+        port=api_config['port'],
+        reload=api_config.get('reload', False)
+    )

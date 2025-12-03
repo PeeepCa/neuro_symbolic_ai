@@ -1,0 +1,161 @@
+# Home Modular Neuro-Symbolic AI System Configuration
+
+# Model Configurations
+models:
+  orchestrator:
+    name: "TinyLlama/TinyLlama-1.1B-Chat-v1.0"  # or "microsoft/phi-2"
+    path: "models/orchestrator"
+    device: "mps"  # mps for Apple Silicon, cuda for NVIDIA, cpu for CPU-only
+    max_length: 2048
+    temperature: 0.7
+    top_p: 0.9
+    
+  intent_classifier:
+    name: "sentence-transformers/all-MiniLM-L6-v2"
+    path: "models/intent_classifier"
+    device: "mps"
+    num_labels: 8  # summarize, code, math, ocr, vision, classify, answer_question, retrieve_knowledge
+    
+  embeddings:
+    name: "BAAI/bge-small-en-v1.5"
+    path: "models/embeddings"
+    device: "mps"
+    dimension: 384
+    
+  summarizer:
+    name: "microsoft/phi-1_5"
+    path: "models/summarizer"
+    device: "mps"
+    max_length: 1024
+    
+  coder:
+    name: "bigcode/starcoder2-3b"  # Using 3B variant for better performance
+    path: "models/coder"
+    device: "mps"
+    max_length: 4096
+    
+  math:
+    name: "microsoft/phi-1_5"
+    path: "models/math"
+    device: "mps"
+    max_length: 2048
+    
+  extractor:
+    name: "google/flan-t5-small"
+    path: "models/extractor"
+    device: "mps"
+    max_length: 512
+    
+  ocr:
+    name: "paddleocr"
+    lang: "en"
+    use_angle_cls: true
+    use_gpu: false  # PaddleOCR GPU support varies
+    
+  vision:
+    name: "google/mobilenet_v3_small_100_224"
+    path: "models/vision"
+    device: "mps"
+    num_classes: 1000
+
+# API Configuration
+api:
+  host: "0.0.0.0"
+  port: 8000
+  reload: true
+  workers: 1
+  cors_origins:
+    - "http://localhost:3000"
+    - "http://localhost:8000"
+
+# Vector Database Configuration
+vectordb:
+  type: "faiss"  # or "chroma"
+  path: "knowledge_base/vectorstore"
+  index_type: "IndexFlatL2"  # or "IndexIVFFlat" for larger datasets
+  similarity_metric: "cosine"
+  top_k: 5
+
+# Knowledge Base Configuration
+knowledge_base:
+  documents_path: "knowledge_base/documents"
+  chunk_size: 512
+  chunk_overlap: 50
+  supported_formats:
+    - "pdf"
+    - "docx"
+    - "txt"
+    - "md"
+    - "png"
+    - "jpg"
+    - "jpeg"
+
+# MCP Server Configuration
+mcp_server:
+  host: "localhost"
+  port: 8001
+  tools_path: "mcp_server/tools"
+  enabled_tools:
+    - "file_tools"
+    - "http_tools"
+    - "db_tools"
+
+# Orchestrator Configuration
+orchestrator:
+  routing_rules: "orchestrator/orchestration_rules.yaml"
+  system_prompt: "orchestrator/prompts/system_orchestrator_prompt.txt"
+  routing_examples: "orchestrator/prompts/routing_examples.jsonl"
+  confidence_threshold: 0.7
+  max_retries: 3
+  enable_symbolic_reasoning: true
+
+# Training Configuration
+training:
+  output_dir: "training/checkpoints"
+  logging_dir: "training/logs"
+  
+  # LoRA Configuration
+  lora:
+    r: 8
+    lora_alpha: 16
+    lora_dropout: 0.05
+    target_modules:
+      - "q_proj"
+      - "v_proj"
+    bias: "none"
+    task_type: "CAUSAL_LM"
+  
+  # Training Hyperparameters
+  hyperparameters:
+    learning_rate: 2.0e-4
+    batch_size: 4
+    gradient_accumulation_steps: 4
+    num_epochs: 3
+    warmup_steps: 100
+    max_grad_norm: 1.0
+    weight_decay: 0.01
+    fp16: false
+    bf16: false  # Set to true if your hardware supports it
+    
+  # Optimizer
+  optimizer:
+    type: "adamw_torch"
+    betas: [0.9, 0.999]
+    eps: 1.0e-8
+
+# Logging Configuration
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/app.log"
+  max_bytes: 10485760  # 10MB
+  backup_count: 5
+  console_output: true
+  colored_output: true
+
+# Symbolic Engine Configuration
+symbolic_engine:
+  enabled: true
+  rules_path: "orchestrator/symbolic_rules"
+  max_iterations: 10
+  validation_enabled: true
