@@ -209,6 +209,8 @@ Routing Decision (JSON):"""
             return {'intent': 'ocr', 'routing_decision': {'model': 'ocr', 'action': 'extract_text'}}
         elif any(word in query_lower for word in ['classify image', 'what is in', 'identify']):
             return {'intent': 'vision', 'routing_decision': {'model': 'vision', 'action': 'classify'}}
+        elif any(word in query_lower for word in ['hi', 'hello', 'hey', 'greetings', 'good morning', 'good afternoon', 'good evening']):
+            return {'intent': 'greeting', 'routing_decision': {'model': 'orchestrator', 'action': 'chat'}}
         else:
             return {'intent': 'answer_question', 'routing_decision': {'model': 'extractor', 'action': 'answer'}}
     
@@ -254,6 +256,10 @@ Routing Decision (JSON):"""
             service = self._get_service(model_name)
             
             if service is None:
+                # Handle orchestrator self-execution
+                if model_name == 'orchestrator':
+                    return self._execute_orchestrator_action(action, user_query, parameters)
+                    
                 return {
                     'success': False,
                     'error': f'Unknown model: {model_name}'
@@ -325,6 +331,73 @@ Routing Decision (JSON):"""
             image_path = context.get('image_path') if context else None
             return service.classify(image_path, **parameters)
         elif action == 'answer':
-            return service.answer_question(query, context.get('context', ''), **parameters)
+            context_text = context.get('context', '') if context else ''
+            return service.answer_question(query, context_text, **parameters)
         else:
             raise ValueError(f"Unknown action: {action}")
+
+    def _execute_orchestrator_action(self, action: str, query: str, parameters: Dict) -> Dict:
+        """Execute an action using the orchestrator model itself."""
+        if action == 'chat':
+            response = self._generate_chat_response(query, parameters)
+            return {
+                'success': True,
+                'intent': 'greeting' if 'greeting' in str(parameters) else 'conversation',
+                'model': 'orchestrator',
+                'action': 'chat',
+                'result': response
+            }
+        else:
+            return {'success': False, 'error': f"Unknown orchestrator action: {action}"}
+
+    def _generate_chat_response(self, query: str, parameters: Dict) -> str:
+        """Generate a conversational response using the orchestrator model."""
+        if self.model is None:
+            self.load_orchestrator_model()
+            
+        # Simple chat prompt
+        system_prompt = "You are a helpful, friendly AI assistant. Respond to the user's message concisely and politely."
+        
+        # Format prompt for TinyLlama/Chat models
+        # <|system|>\n{system}</s>\n<|user|>\n{user}</s>\n<|assistant|>
+        prompt = f"<|system|>\n{system_prompt}</s>\n<|user|>\n{query}</s>\n<|assistant|>"
+        
+        try:
+            inputs = self.tokenizer(
+                prompt,
+                return_tensors="pt",
+                truncation=True,
+                max_length=2048
+            ).to(self.device)
+            
+            with torch.no_grad():
+                outputs = self.model.generate(
+                    **inputs,
+                    max_new_tokens=128,
+                    temperature=0.7,
+                    top_p=0.9,
+                    do_sample=True,
+                    pad_token_id=self.tokenizer.pad_token_id,
+                    eos_token_id=self.tokenizer.eos_token_id
+                )
+            
+            # Decode with special tokens to split correctly
+            full_response = self.tokenizer.decode(outputs[0], skip_special_tokens=False)
+            if "<|assistant|>" in full_response:
+                response = full_response.split("<|assistant|>")[-1]
+                response = response.replace("</s>", "").strip()
+            else:
+                # Fallback if special tokens are stripped or missing
+                response = self.tokenizer.decode(outputs[0], skip_special_tokens=True)
+                # Try to remove system/user prompt if present in decoded text (unlikely with skip_special_tokens=True but possible)
+                if system_prompt in response:
+                    response = response.replace(system_prompt, "")
+                if query in response:
+                    response = response.replace(query, "")
+                response = response.strip()
+                
+            return response
+            
+        except Exception as e:
+            logger.error(f"Error generating chat response: {e}")
+            return "I'm sorry, I couldn't generate a response at the moment."

@@ -43,6 +43,16 @@ intent_routing:
     priority: 1
     confidence_threshold: 0.5
 
+  greeting:
+    model: "orchestrator"
+    priority: 1
+    confidence_threshold: 0.8
+
+  conversation:
+    model: "orchestrator"
+    priority: 2
+    confidence_threshold: 0.6
+
 # Multi-step Orchestration Rules
 multi_step_patterns:
   - name: "code_with_explanation"

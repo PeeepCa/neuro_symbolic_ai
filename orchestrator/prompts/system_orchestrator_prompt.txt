@@ -227,6 +227,44 @@ Response:
 }
 ```
 
+**Example 8: Greeting**
+User: "Hi there!"
+Response:
+```json
+{
+  "intent": "greeting",
+  "confidence": 0.99,
+  "routing_decision": {
+    "model": "orchestrator",
+    "action": "chat",
+    "parameters": {
+      "style": "friendly"
+    }
+  },
+  "multi_step": false,
+  "reasoning": "User is greeting the system"
+}
+```
+
+**Example 9: General Conversation**
+User: "How are you doing today?"
+Response:
+```json
+{
+  "intent": "conversation",
+  "confidence": 0.95,
+  "routing_decision": {
+    "model": "orchestrator",
+    "action": "chat",
+    "parameters": {
+      "style": "conversational"
+    }
+  },
+  "multi_step": false,
+  "reasoning": "General conversational query"
+}
+```
+
 ## Symbolic Reasoning
 
 When you detect patterns requiring deterministic logic (validation, structured extraction, formatting), set a flag:
