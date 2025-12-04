@@ -221,10 +221,68 @@ Routing Decision (JSON):"""
             return {'intent': 'greeting', 'routing_decision': {'model': 'orchestrator', 'action': 'chat'}}
         elif len(query_lower.split()) < 10 and any(word in query_lower for word in ['what', 'who', 'how', 'why']) and '?' in query_lower:
              # Heuristic: Short questions starting with wh- words are often conversation if not specific
-             # This is a bit aggressive, but better than sending "How are you" to extractor
              return {'intent': 'conversation', 'routing_decision': {'model': 'orchestrator', 'action': 'chat'}}
+        
+        # File operations fallback
+        elif 'list files' in query_lower or 'list directory' in query_lower or 'ls ' in query_lower:
+            path = self._extract_path(user_query)
+            return {
+                'intent': 'tool_use', 
+                'routing_decision': {
+                    'model': 'file_tools', 
+                    'action': 'list_directory',
+                    'parameters': {'path': path or '.'}
+                }
+            }
+        elif 'read file' in query_lower or 'cat ' in query_lower or 'show content' in query_lower:
+            path = self._extract_path(user_query)
+            if path:
+                return {
+                    'intent': 'tool_use', 
+                    'routing_decision': {
+                        'model': 'file_tools', 
+                        'action': 'read_file',
+                        'parameters': {'path': path}
+                    }
+                }
+        elif 'search in' in query_lower or 'find in' in query_lower:
+            # Simple heuristic for search
+            # "Search for X in Y"
+            parts = user_query.split(' in ')
+            if len(parts) > 1:
+                path = self._extract_path(parts[1])
+                return {
+                    'intent': 'tool_use',
+                    'routing_decision': {
+                        'model': 'file_tools',
+                        'action': 'search_files',
+                        'parameters': {'directory': path or '.', 'pattern': '*'}
+                    }
+                }
+                
         else:
             return {'intent': 'answer_question', 'routing_decision': {'model': 'extractor', 'action': 'answer'}}
+
+    def _extract_path(self, text: str) -> Optional[str]:
+        """Extract file path from text."""
+        import re
+        # Try to find quoted path first
+        quoted = re.search(r'"([^"]+)"', text)
+        if quoted:
+            return quoted.group(1)
+        
+        quoted_single = re.search(r"'([^']+)'", text)
+        if quoted_single:
+            return quoted_single.group(1)
+            
+        # Try to find path at the end of string
+        # Look for common path indicators like /, \, C:, .
+        words = text.split()
+        for word in reversed(words):
+            if '/' in word or '\\' in word or ':' in word or '.' in word:
+                return word.strip('",\'')
+        
+        return None
     
     def execute(self, user_query: str, context: Optional[Dict] = None) -> Dict:
         """
