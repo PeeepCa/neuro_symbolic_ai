@@ -51,7 +51,7 @@ intent_routing:
   conversation:
     model: "orchestrator"
     priority: 2
-    confidence_threshold: 0.6
+    confidence_threshold: 0.4
 
 # Multi-step Orchestration Rules
 multi_step_patterns:

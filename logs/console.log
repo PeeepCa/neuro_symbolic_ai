@@ -23,3 +23,21 @@
 2025-12-04 12:17:04,908 - model_services.extraction_service - WARNING - Requested device 'mps' not available, using CPU
 2025-12-04 12:18:37,553 - orchestrator.orchestrator_service - ERROR - Error during routing: Extra data: line 15 column 1 (char 395)
 2025-12-04 12:20:37,762 - orchestrator.orchestrator_service - ERROR - Error during routing: Extra data: line 15 column 1 (char 395)
+2025-12-04 12:24:23,091 - models.embeddings.embedding_service - WARNING - Requested device 'mps' not available, using CPU
+2025-12-04 12:24:23,097 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-04 12:24:23,111 - models.embeddings.embedding_service - WARNING - Requested device 'mps' not available, using CPU
+2025-12-04 12:24:23,118 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-04 12:25:38,929 - orchestrator.orchestrator_service - ERROR - Error during routing: Extra data: line 15 column 1 (char 395)
+2025-12-04 12:27:28,406 - orchestrator.orchestrator_service - ERROR - Error during routing: Extra data: line 15 column 1 (char 395)
+2025-12-04 12:27:28,413 - model_services.extraction_service - WARNING - Requested device 'mps' not available, using CPU
+2025-12-04 12:28:53,328 - orchestrator.orchestrator_service - ERROR - Error during routing: Extra data: line 15 column 1 (char 395)
+2025-12-04 12:31:52,860 - orchestrator.orchestrator_service - ERROR - Error during routing: Extra data: line 15 column 1 (char 395)
+2025-12-04 12:33:24,507 - orchestrator.orchestrator_service - ERROR - Error during routing: Extra data: line 15 column 1 (char 395)
+2025-12-04 12:34:46,807 - models.embeddings.embedding_service - WARNING - Requested device 'mps' not available, using CPU
+2025-12-04 12:34:46,812 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-04 12:34:46,822 - models.embeddings.embedding_service - WARNING - Requested device 'mps' not available, using CPU
+2025-12-04 12:34:46,827 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-04 12:36:03,660 - orchestrator.orchestrator_service - ERROR - Error during routing: Extra data: line 15 column 1 (char 395)
+2025-12-04 12:46:25,811 - orchestrator.orchestrator_service - ERROR - Error during routing: Extra data: line 15 column 1 (char 395)
+2025-12-04 12:54:25,370 - orchestrator.orchestrator_service - ERROR - Error during routing: Extra data: line 15 column 1 (char 395)
+2025-12-04 12:54:25,377 - model_services.extraction_service - WARNING - Requested device 'mps' not available, using CPU

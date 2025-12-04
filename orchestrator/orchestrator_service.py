@@ -16,6 +16,7 @@ from model_services.extraction_service import ExtractionService
 from model_services.ocr_service import OCRService
 from model_services.vision_service import VisionService
 from knowledge_base.ingest import DocumentIngestion
+from mcp_server.server import MCPServer
 
 logger = get_logger(__name__)
 
@@ -50,6 +51,9 @@ class OrchestratorService:
         
         # Initialize knowledge base
         self.knowledge_base = DocumentIngestion(config_path)
+        
+        # Initialize MCP Server
+        self.mcp_server = MCPServer(config_path)
         
         logger.info("OrchestratorService initialized")
     
@@ -127,9 +131,13 @@ class OrchestratorService:
             'extractor': ExtractionService,
             'ocr': OCRService,
             'vision': VisionService,
+            'file_tools': 'file_tools_wrapper',  # Virtual service for file tools
         }
         
         if service_name in service_map:
+            if service_map[service_name] == 'file_tools_wrapper':
+                self.services[service_name] = 'file_tools_wrapper'
+                return 'file_tools_wrapper'
             self.services[service_name] = service_map[service_name]()
             return self.services[service_name]
         
@@ -209,8 +217,12 @@ Routing Decision (JSON):"""
             return {'intent': 'ocr', 'routing_decision': {'model': 'ocr', 'action': 'extract_text'}}
         elif any(word in query_lower for word in ['classify image', 'what is in', 'identify']):
             return {'intent': 'vision', 'routing_decision': {'model': 'vision', 'action': 'classify'}}
-        elif any(word in query_lower for word in ['hi', 'hello', 'hey', 'greetings', 'good morning', 'good afternoon', 'good evening']):
+        elif any(word in query_lower for word in ['hi', 'hello', 'hey', 'greetings', 'good morning', 'good afternoon', 'good evening', 'how are you', 'who are you', 'what is your name', 'tell me a joke']):
             return {'intent': 'greeting', 'routing_decision': {'model': 'orchestrator', 'action': 'chat'}}
+        elif len(query_lower.split()) < 10 and any(word in query_lower for word in ['what', 'who', 'how', 'why']) and '?' in query_lower:
+             # Heuristic: Short questions starting with wh- words are often conversation if not specific
+             # This is a bit aggressive, but better than sending "How are you" to extractor
+             return {'intent': 'conversation', 'routing_decision': {'model': 'orchestrator', 'action': 'chat'}}
         else:
             return {'intent': 'answer_question', 'routing_decision': {'model': 'extractor', 'action': 'answer'}}
     
@@ -333,8 +345,20 @@ Routing Decision (JSON):"""
         elif action == 'answer':
             context_text = context.get('context', '') if context else ''
             return service.answer_question(query, context_text, **parameters)
+        elif service == 'file_tools_wrapper':
+            return self._execute_file_tool(action, parameters)
         else:
             raise ValueError(f"Unknown action: {action}")
+
+    def _execute_file_tool(self, action: str, parameters: Dict) -> Any:
+        """Execute a file tool action via MCP Server."""
+        try:
+            # Map action to tool name if necessary, or use action directly
+            # The routing rules usually map action to the tool function name
+            return self.mcp_server.call_tool(action, **parameters)
+        except Exception as e:
+            logger.error(f"Error executing file tool {action}: {e}")
+            return f"Error: {str(e)}"
 
     def _execute_orchestrator_action(self, action: str, query: str, parameters: Dict) -> Dict:
         """Execute an action using the orchestrator model itself."""
