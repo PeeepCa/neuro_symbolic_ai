@@ -1,0 +1,8 @@
+2025-12-04 10:43:36,567 - models.embeddings.embedding_service - WARNING - Requested device 'mps' not available, using CPU
+2025-12-04 10:43:36,576 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-04 10:43:36,586 - models.embeddings.embedding_service - WARNING - Requested device 'mps' not available, using CPU
+2025-12-04 10:43:36,591 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-04 11:50:34,763 - models.embeddings.embedding_service - WARNING - Requested device 'mps' not available, using CPU
+2025-12-04 11:50:34,774 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-04 11:50:34,798 - models.embeddings.embedding_service - WARNING - Requested device 'mps' not available, using CPU
+2025-12-04 11:50:34,812 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base\vectorstore\faiss_index.bin
