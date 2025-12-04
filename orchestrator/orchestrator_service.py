@@ -245,20 +245,38 @@ Routing Decision (JSON):"""
                         'parameters': {'path': path}
                     }
                 }
-        elif 'search in' in query_lower or 'find in' in query_lower:
-            # Simple heuristic for search
-            # "Search for X in Y"
-            parts = user_query.split(' in ')
-            if len(parts) > 1:
-                path = self._extract_path(parts[1])
-                return {
-                    'intent': 'tool_use',
-                    'routing_decision': {
-                        'model': 'file_tools',
-                        'action': 'search_files',
-                        'parameters': {'directory': path or '.', 'pattern': '*'}
+        elif 'search in' in query_lower or 'find in' in query_lower or 'open the files' in query_lower or 'check the files' in query_lower:
+            # "Search for X in Y" or "Open files and find X"
+            path = self._extract_path(user_query)
+            
+            # If no path in query, try to find from context
+            if not path and hasattr(self, 'last_active_path'):
+                 path = self.last_active_path
+            
+            # If still no path, check history in context if available
+            # Note: context is passed to route_request but not directly to _fallback_routing in current signature
+            # We need to update the signature or rely on instance state
+            
+            content_search = None
+            if 'find' in query_lower:
+                parts = user_query.split('find')
+                if len(parts) > 1:
+                    content_search = parts[1].strip().split(' in ')[0].strip()
+            elif 'fail' in query_lower:
+                content_search = 'fail'
+            
+            return {
+                'intent': 'tool_use',
+                'routing_decision': {
+                    'model': 'file_tools',
+                    'action': 'search_files',
+                    'parameters': {
+                        'directory': path or '.', 
+                        'pattern': '*',
+                        'content_search': content_search
                     }
                 }
+            }
                 
         else:
             return {'intent': 'answer_question', 'routing_decision': {'model': 'extractor', 'action': 'answer'}}
@@ -283,7 +301,156 @@ Routing Decision (JSON):"""
                 return word.strip('",\'')
         
         return None
+
+    def route_request(self, user_query: str, context: Optional[Dict] = None) -> Dict:
+        """
+        Route a user request to the appropriate model/tool.
+        
+        Args:
+            user_query: User's query
+            context: Optional context (e.g., conversation history, file paths)
+        
+        Returns:
+            Routing decision as dictionary
+        """
+        # Extract path from query and save as last active path
+        path = self._extract_path(user_query)
+        if path:
+            self.last_active_path = path
+            
+        # Try to recover path from history if not in query
+        if not path and context and 'history' in context:
+            # Look backwards in history for a path
+            for item in reversed(context['history']):
+                hist_query = item.get('query', '')
+                hist_path = self._extract_path(hist_query)
+                if hist_path:
+                    self.last_active_path = hist_path
+                    break
+        
+        if self.model is None:
+            self.load_orchestrator_model()
+        
+        # Construct prompt
+        prompt = f"""{self.system_prompt}
+
+User Query: {user_query}
+
+Routing Decision (JSON):"""
+        
+        try:
+            inputs = self.tokenizer(
+                prompt,
+                return_tensors="pt",
+                truncation=True,
+                max_length=2048
+            ).to(self.device)
+            
+            with torch.no_grad():
+                outputs = self.model.generate(
+                    **inputs,
+                    max_new_tokens=512,
+                    temperature=0.3,
+                    top_p=0.9,
+                    do_sample=True,
+                    pad_token_id=self.tokenizer.pad_token_id,
+                    eos_token_id=self.tokenizer.eos_token_id
+                )
+            
+            response = self.tokenizer.decode(outputs[0], skip_special_tokens=True)
+            
+            # Extract JSON from response
+            json_start = response.find('{')
+            json_end = response.rfind('}') + 1
+            
+            if json_start != -1 and json_end > json_start:
+                json_str = response[json_start:json_end]
+                routing_decision = json.loads(json_str)
+                
+                logger.info(f"Routing decision: {routing_decision.get('intent', 'unknown')}")
+                return routing_decision
+            else:
+                logger.warning("Could not extract JSON from response")
+                return self._fallback_routing(user_query)
+        
+        except Exception as e:
+            logger.error(f"Error during routing: {e}")
+            return self._fallback_routing(user_query)
     
+    def _fallback_routing(self, user_query: str) -> Dict:
+        """Fallback routing based on simple keyword matching."""
+        query_lower = user_query.lower()
+        
+        if any(word in query_lower for word in ['summarize', 'summary', 'tldr']):
+            return {'intent': 'summarize', 'routing_decision': {'model': 'summarizer', 'action': 'summarize'}}
+        elif any(word in query_lower for word in ['code', 'function', 'program', 'script']):
+            return {'intent': 'code', 'routing_decision': {'model': 'coder', 'action': 'generate'}}
+        elif any(word in query_lower for word in ['solve', 'calculate', 'math', 'equation']):
+            return {'intent': 'math', 'routing_decision': {'model': 'math', 'action': 'solve'}}
+        elif any(word in query_lower for word in ['ocr', 'extract text', 'read image']):
+            return {'intent': 'ocr', 'routing_decision': {'model': 'ocr', 'action': 'extract_text'}}
+        elif any(word in query_lower for word in ['classify image', 'what is in', 'identify']):
+            return {'intent': 'vision', 'routing_decision': {'model': 'vision', 'action': 'classify'}}
+        elif any(word in query_lower for word in ['hi', 'hello', 'hey', 'greetings', 'good morning', 'good afternoon', 'good evening', 'how are you', 'who are you', 'what is your name', 'tell me a joke']):
+            return {'intent': 'greeting', 'routing_decision': {'model': 'orchestrator', 'action': 'chat'}}
+        elif len(query_lower.split()) < 10 and any(word in query_lower for word in ['what', 'who', 'how', 'why']) and '?' in query_lower:
+             # Heuristic: Short questions starting with wh- words are often conversation if not specific
+             return {'intent': 'conversation', 'routing_decision': {'model': 'orchestrator', 'action': 'chat'}}
+        
+        # File operations fallback
+        elif 'list files' in query_lower or 'list directory' in query_lower or 'ls ' in query_lower:
+            path = self._extract_path(user_query)
+            return {
+                'intent': 'tool_use', 
+                'routing_decision': {
+                    'model': 'file_tools', 
+                    'action': 'list_directory',
+                    'parameters': {'path': path or '.'}
+                }
+            }
+        elif 'read file' in query_lower or 'cat ' in query_lower or 'show content' in query_lower:
+            path = self._extract_path(user_query)
+            if path:
+                return {
+                    'intent': 'tool_use', 
+                    'routing_decision': {
+                        'model': 'file_tools', 
+                        'action': 'read_file',
+                        'parameters': {'path': path}
+                    }
+                }
+        elif 'search in' in query_lower or 'find in' in query_lower or 'open the files' in query_lower or 'check the files' in query_lower:
+            # "Search for X in Y" or "Open files and find X"
+            path = self._extract_path(user_query)
+            
+            # If no path in query, try to find from context
+            if not path and hasattr(self, 'last_active_path'):
+                 path = self.last_active_path
+            
+            content_search = None
+            if 'find' in query_lower:
+                parts = user_query.split('find')
+                if len(parts) > 1:
+                    content_search = parts[1].strip().split(' in ')[0].strip()
+            elif 'fail' in query_lower:
+                content_search = 'fail'
+            
+            return {
+                'intent': 'tool_use',
+                'routing_decision': {
+                    'model': 'file_tools',
+                    'action': 'search_files',
+                    'parameters': {
+                        'directory': path or '.', 
+                        'pattern': '*',
+                        'content_search': content_search
+                    }
+                }
+            }
+                
+        else:
+            return {'intent': 'answer_question', 'routing_decision': {'model': 'extractor', 'action': 'answer'}}
+
     def execute(self, user_query: str, context: Optional[Dict] = None) -> Dict:
         """
         Execute a user request end-to-end.
@@ -295,6 +462,7 @@ Routing Decision (JSON):"""
         Returns:
             Execution result
         """
+        # Route the request
         # Route the request
         routing = self.route_request(user_query, context)
         

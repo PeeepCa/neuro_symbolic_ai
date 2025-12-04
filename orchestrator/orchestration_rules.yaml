@@ -78,8 +78,21 @@ multi_step_patterns:
         action: "classify"
       - model: "ocr"
         action: "extract_text"
+  - name: "image_analysis"
+    pattern: "analyze image"
+    steps:
+      - model: "vision"
+        action: "classify"
+      - model: "ocr"
+        action: "extract_text"
       - model: "summarizer"
         action: "summarize"
+
+  - name: "search_content"
+    pattern: "find|search.*in files|open.*files"
+    steps:
+      - model: "file_tools"
+        action: "search_files"
 
 # MCP Tool Selection Rules
 mcp_tool_rules:

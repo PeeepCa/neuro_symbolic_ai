@@ -1,0 +1,249 @@
+2025-12-04 15:43:44,755 - [34mroot[0m - [32mINFO[0m - Logging system initialized
+2025-12-04 15:43:44,787 - [34mmodels.embeddings.embedding_service[0m - [33mWARNING[0m - Requested device 'mps' not available, using CPU
+2025-12-04 15:43:44,787 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - EmbeddingService initialized
+2025-12-04 15:43:44,794 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - VectorStore initialized
+2025-12-04 15:43:44,794 - [34mknowledge_base.vectorstore[0m - [33mWARNING[0m - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-04 15:43:44,795 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - Created FAISS index: IndexFlatL2 (dimension=384)
+2025-12-04 15:43:44,795 - [34mknowledge_base.ingest[0m - [32mINFO[0m - DocumentIngestion initialized
+2025-12-04 15:43:44,803 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: delete_file
+2025-12-04 15:43:44,804 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: list_directory
+2025-12-04 15:43:44,804 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: read_file
+2025-12-04 15:43:44,804 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: search_files
+2025-12-04 15:43:44,805 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: write_file
+2025-12-04 15:43:44,805 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded tools from file_tools
+2025-12-04 15:43:44,921 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: download_file
+2025-12-04 15:43:44,921 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: fetch_webpage
+2025-12-04 15:43:44,922 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: http_get
+2025-12-04 15:43:44,922 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: http_post
+2025-12-04 15:43:44,923 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded tools from http_tools
+2025-12-04 15:43:44,991 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: create_sqlite_table
+2025-12-04 15:43:44,992 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_sqlite_schema
+2025-12-04 15:43:44,992 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: insert_sqlite_data
+2025-12-04 15:43:44,992 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: query_sqlite
+2025-12-04 15:43:44,993 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded tools from db_tools
+2025-12-04 15:43:44,993 - [34mmcp_server.server[0m - [32mINFO[0m - MCPServer initialized with 13 tools
+2025-12-04 15:43:44,994 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - OrchestratorService initialized
+2025-12-04 15:43:45,010 - [34mmodels.embeddings.embedding_service[0m - [33mWARNING[0m - Requested device 'mps' not available, using CPU
+2025-12-04 15:43:45,011 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - EmbeddingService initialized
+2025-12-04 15:43:45,017 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - VectorStore initialized
+2025-12-04 15:43:45,018 - [34mknowledge_base.vectorstore[0m - [33mWARNING[0m - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-04 15:43:45,018 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - Created FAISS index: IndexFlatL2 (dimension=384)
+2025-12-04 15:43:45,019 - [34mknowledge_base.ingest[0m - [32mINFO[0m - DocumentIngestion initialized
+2025-12-04 15:43:45,025 - [34mmodel_services.ocr_service[0m - [32mINFO[0m - OCRService initialized
+2025-12-04 15:43:45,031 - [34mmodel_services.vision_service[0m - [33mWARNING[0m - Requested device 'mps' not available, using CPU
+2025-12-04 15:43:45,032 - [34mmodel_services.vision_service[0m - [32mINFO[0m - VisionService initialized
+2025-12-04 15:43:45,032 - [34mapi.main[0m - [32mINFO[0m - FastAPI application initialized
+2025-12-04 15:43:45,056 - [34mapi.main[0m - [32mINFO[0m - Chat request: Hi there!...
+2025-12-04 15:43:45,057 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - Loading orchestrator model: TinyLlama/TinyLlama-1.1B-Chat-v1.0
+2025-12-04 15:43:48,647 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - Orchestrator model loaded on cpu
+2025-12-04 15:44:57,359 - [34morchestrator.orchestrator_service[0m - [31mERROR[0m - Error during routing: Extra data: line 15 column 1 (char 395)
+2025-12-04 15:47:13,697 - [34mroot[0m - [32mINFO[0m - Logging system initialized
+2025-12-04 15:47:13,720 - [34mmodels.embeddings.embedding_service[0m - [33mWARNING[0m - Requested device 'mps' not available, using CPU
+2025-12-04 15:47:13,720 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - EmbeddingService initialized
+2025-12-04 15:47:13,725 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - VectorStore initialized
+2025-12-04 15:47:13,726 - [34mknowledge_base.vectorstore[0m - [33mWARNING[0m - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-04 15:47:13,726 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - Created FAISS index: IndexFlatL2 (dimension=384)
+2025-12-04 15:47:13,727 - [34mknowledge_base.ingest[0m - [32mINFO[0m - DocumentIngestion initialized
+2025-12-04 15:47:13,735 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: delete_file
+2025-12-04 15:47:13,736 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: list_directory
+2025-12-04 15:47:13,736 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: read_file
+2025-12-04 15:47:13,737 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: search_files
+2025-12-04 15:47:13,738 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: write_file
+2025-12-04 15:47:13,738 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded tools from file_tools
+2025-12-04 15:47:13,793 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: download_file
+2025-12-04 15:47:13,794 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: fetch_webpage
+2025-12-04 15:47:13,794 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: http_get
+2025-12-04 15:47:13,795 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: http_post
+2025-12-04 15:47:13,795 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded tools from http_tools
+2025-12-04 15:47:13,805 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: create_sqlite_table
+2025-12-04 15:47:13,805 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_sqlite_schema
+2025-12-04 15:47:13,806 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: insert_sqlite_data
+2025-12-04 15:47:13,806 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: query_sqlite
+2025-12-04 15:47:13,807 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded tools from db_tools
+2025-12-04 15:47:13,807 - [34mmcp_server.server[0m - [32mINFO[0m - MCPServer initialized with 13 tools
+2025-12-04 15:47:13,808 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - OrchestratorService initialized
+2025-12-04 15:47:13,819 - [34mmodels.embeddings.embedding_service[0m - [33mWARNING[0m - Requested device 'mps' not available, using CPU
+2025-12-04 15:47:13,820 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - EmbeddingService initialized
+2025-12-04 15:47:13,826 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - VectorStore initialized
+2025-12-04 15:47:13,827 - [34mknowledge_base.vectorstore[0m - [33mWARNING[0m - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-04 15:47:13,827 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - Created FAISS index: IndexFlatL2 (dimension=384)
+2025-12-04 15:47:13,828 - [34mknowledge_base.ingest[0m - [32mINFO[0m - DocumentIngestion initialized
+2025-12-04 15:47:13,834 - [34mmodel_services.ocr_service[0m - [32mINFO[0m - OCRService initialized
+2025-12-04 15:47:13,839 - [34mmodel_services.vision_service[0m - [33mWARNING[0m - Requested device 'mps' not available, using CPU
+2025-12-04 15:47:13,840 - [34mmodel_services.vision_service[0m - [32mINFO[0m - VisionService initialized
+2025-12-04 15:47:13,841 - [34mapi.main[0m - [32mINFO[0m - FastAPI application initialized
+2025-12-04 15:47:13,855 - [34mapi.main[0m - [32mINFO[0m - Chat request: Hi there!...
+2025-12-04 15:47:13,856 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - Loading orchestrator model: TinyLlama/TinyLlama-1.1B-Chat-v1.0
+2025-12-04 15:47:16,058 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - Orchestrator model loaded on cpu
+2025-12-04 15:48:21,304 - [34morchestrator.orchestrator_service[0m - [31mERROR[0m - Error during routing: Extra data: line 15 column 1 (char 395)
+2025-12-04 15:50:16,549 - [34mroot[0m - [32mINFO[0m - Logging system initialized
+2025-12-04 15:50:16,571 - [34mmodels.embeddings.embedding_service[0m - [33mWARNING[0m - Requested device 'mps' not available, using CPU
+2025-12-04 15:50:16,572 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - EmbeddingService initialized
+2025-12-04 15:50:16,576 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - VectorStore initialized
+2025-12-04 15:50:16,577 - [34mknowledge_base.vectorstore[0m - [33mWARNING[0m - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-04 15:50:16,577 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - Created FAISS index: IndexFlatL2 (dimension=384)
+2025-12-04 15:50:16,577 - [34mknowledge_base.ingest[0m - [32mINFO[0m - DocumentIngestion initialized
+2025-12-04 15:50:16,585 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: delete_file
+2025-12-04 15:50:16,585 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: list_directory
+2025-12-04 15:50:16,586 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: read_file
+2025-12-04 15:50:16,586 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: search_files
+2025-12-04 15:50:16,586 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: write_file
+2025-12-04 15:50:16,587 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded tools from file_tools
+2025-12-04 15:50:16,693 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: download_file
+2025-12-04 15:50:16,693 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: fetch_webpage
+2025-12-04 15:50:16,694 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: http_get
+2025-12-04 15:50:16,694 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: http_post
+2025-12-04 15:50:16,694 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded tools from http_tools
+2025-12-04 15:50:16,703 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: create_sqlite_table
+2025-12-04 15:50:16,704 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_sqlite_schema
+2025-12-04 15:50:16,704 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: insert_sqlite_data
+2025-12-04 15:50:16,705 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: query_sqlite
+2025-12-04 15:50:16,705 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded tools from db_tools
+2025-12-04 15:50:16,705 - [34mmcp_server.server[0m - [32mINFO[0m - MCPServer initialized with 13 tools
+2025-12-04 15:50:16,706 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - OrchestratorService initialized
+2025-12-04 15:50:16,719 - [34mmodels.embeddings.embedding_service[0m - [33mWARNING[0m - Requested device 'mps' not available, using CPU
+2025-12-04 15:50:16,719 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - EmbeddingService initialized
+2025-12-04 15:50:16,725 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - VectorStore initialized
+2025-12-04 15:50:16,726 - [34mknowledge_base.vectorstore[0m - [33mWARNING[0m - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-04 15:50:16,727 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - Created FAISS index: IndexFlatL2 (dimension=384)
+2025-12-04 15:50:16,727 - [34mknowledge_base.ingest[0m - [32mINFO[0m - DocumentIngestion initialized
+2025-12-04 15:50:16,732 - [34mmodel_services.ocr_service[0m - [32mINFO[0m - OCRService initialized
+2025-12-04 15:50:16,738 - [34mmodel_services.vision_service[0m - [33mWARNING[0m - Requested device 'mps' not available, using CPU
+2025-12-04 15:50:16,739 - [34mmodel_services.vision_service[0m - [32mINFO[0m - VisionService initialized
+2025-12-04 15:50:16,739 - [34mapi.main[0m - [32mINFO[0m - FastAPI application initialized
+2025-12-04 15:50:16,759 - [34mapi.main[0m - [32mINFO[0m - Chat request: Hi there!...
+2025-12-04 15:50:16,760 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - Loading orchestrator model: TinyLlama/TinyLlama-1.1B-Chat-v1.0
+2025-12-04 15:50:19,419 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - Orchestrator model loaded on cpu
+2025-12-04 15:51:24,880 - [34morchestrator.orchestrator_service[0m - [31mERROR[0m - Error during routing: Extra data: line 15 column 1 (char 395)
+2025-12-04 15:59:15,096 - [34mroot[0m - [32mINFO[0m - Logging system initialized
+2025-12-04 15:59:15,118 - [34mmodels.embeddings.embedding_service[0m - [33mWARNING[0m - Requested device 'mps' not available, using CPU
+2025-12-04 15:59:15,118 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - EmbeddingService initialized
+2025-12-04 15:59:15,125 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - VectorStore initialized
+2025-12-04 15:59:15,126 - [34mknowledge_base.vectorstore[0m - [33mWARNING[0m - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-04 15:59:15,126 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - Created FAISS index: IndexFlatL2 (dimension=384)
+2025-12-04 15:59:15,127 - [34mknowledge_base.ingest[0m - [32mINFO[0m - DocumentIngestion initialized
+2025-12-04 15:59:15,134 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: delete_file
+2025-12-04 15:59:15,135 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: list_directory
+2025-12-04 15:59:15,135 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: read_file
+2025-12-04 15:59:15,136 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: search_files
+2025-12-04 15:59:15,136 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: write_file
+2025-12-04 15:59:15,136 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded tools from file_tools
+2025-12-04 15:59:15,196 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: download_file
+2025-12-04 15:59:15,196 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: fetch_webpage
+2025-12-04 15:59:15,197 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: http_get
+2025-12-04 15:59:15,197 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: http_post
+2025-12-04 15:59:15,198 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded tools from http_tools
+2025-12-04 15:59:15,206 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: create_sqlite_table
+2025-12-04 15:59:15,206 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_sqlite_schema
+2025-12-04 15:59:15,207 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: insert_sqlite_data
+2025-12-04 15:59:15,207 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: query_sqlite
+2025-12-04 15:59:15,208 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded tools from db_tools
+2025-12-04 15:59:15,209 - [34mmcp_server.server[0m - [32mINFO[0m - MCPServer initialized with 13 tools
+2025-12-04 15:59:15,209 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - OrchestratorService initialized
+2025-12-04 15:59:15,219 - [34mmodels.embeddings.embedding_service[0m - [33mWARNING[0m - Requested device 'mps' not available, using CPU
+2025-12-04 15:59:15,219 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - EmbeddingService initialized
+2025-12-04 15:59:15,226 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - VectorStore initialized
+2025-12-04 15:59:15,227 - [34mknowledge_base.vectorstore[0m - [33mWARNING[0m - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-04 15:59:15,227 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - Created FAISS index: IndexFlatL2 (dimension=384)
+2025-12-04 15:59:15,228 - [34mknowledge_base.ingest[0m - [32mINFO[0m - DocumentIngestion initialized
+2025-12-04 15:59:15,233 - [34mmodel_services.ocr_service[0m - [32mINFO[0m - OCRService initialized
+2025-12-04 15:59:15,237 - [34mmodel_services.vision_service[0m - [33mWARNING[0m - Requested device 'mps' not available, using CPU
+2025-12-04 15:59:15,238 - [34mmodel_services.vision_service[0m - [32mINFO[0m - VisionService initialized
+2025-12-04 15:59:15,238 - [34mapi.main[0m - [32mINFO[0m - FastAPI application initialized
+2025-12-04 15:59:15,253 - [34mapi.main[0m - [32mINFO[0m - Chat request: Hi there!...
+2025-12-04 15:59:15,253 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - Loading orchestrator model: TinyLlama/TinyLlama-1.1B-Chat-v1.0
+2025-12-04 15:59:17,568 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - Orchestrator model loaded on cpu
+2025-12-04 16:00:29,660 - [34morchestrator.orchestrator_service[0m - [31mERROR[0m - Error during routing: Extra data: line 15 column 1 (char 395)
+2025-12-04 16:00:36,688 - [34mapi.main[0m - [32mINFO[0m - Chat request: List files in ....
+2025-12-04 16:01:43,029 - [34mroot[0m - [32mINFO[0m - Logging system initialized
+2025-12-04 16:01:43,067 - [34mmodels.embeddings.embedding_service[0m - [33mWARNING[0m - Requested device 'mps' not available, using CPU
+2025-12-04 16:01:43,070 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - EmbeddingService initialized
+2025-12-04 16:01:43,078 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - VectorStore initialized
+2025-12-04 16:01:43,079 - [34mknowledge_base.vectorstore[0m - [33mWARNING[0m - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-04 16:01:43,080 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - Created FAISS index: IndexFlatL2 (dimension=384)
+2025-12-04 16:01:43,081 - [34mknowledge_base.ingest[0m - [32mINFO[0m - DocumentIngestion initialized
+2025-12-04 16:01:43,097 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: delete_file
+2025-12-04 16:01:43,098 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: list_directory
+2025-12-04 16:01:43,099 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: read_file
+2025-12-04 16:01:43,101 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: search_files
+2025-12-04 16:01:43,101 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: write_file
+2025-12-04 16:01:43,102 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded tools from file_tools
+2025-12-04 16:01:43,229 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: download_file
+2025-12-04 16:01:43,230 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: fetch_webpage
+2025-12-04 16:01:43,231 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: http_get
+2025-12-04 16:01:43,232 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: http_post
+2025-12-04 16:01:43,233 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded tools from http_tools
+2025-12-04 16:01:43,253 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: create_sqlite_table
+2025-12-04 16:01:43,255 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_sqlite_schema
+2025-12-04 16:01:43,255 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: insert_sqlite_data
+2025-12-04 16:01:43,258 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: query_sqlite
+2025-12-04 16:01:43,258 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded tools from db_tools
+2025-12-04 16:01:43,259 - [34mmcp_server.server[0m - [32mINFO[0m - MCPServer initialized with 13 tools
+2025-12-04 16:01:43,260 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - OrchestratorService initialized
+2025-12-04 16:01:43,280 - [34mmodels.embeddings.embedding_service[0m - [33mWARNING[0m - Requested device 'mps' not available, using CPU
+2025-12-04 16:01:43,281 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - EmbeddingService initialized
+2025-12-04 16:01:43,289 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - VectorStore initialized
+2025-12-04 16:01:43,290 - [34mknowledge_base.vectorstore[0m - [33mWARNING[0m - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-04 16:01:43,291 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - Created FAISS index: IndexFlatL2 (dimension=384)
+2025-12-04 16:01:43,291 - [34mknowledge_base.ingest[0m - [32mINFO[0m - DocumentIngestion initialized
+2025-12-04 16:01:43,302 - [34mmodel_services.ocr_service[0m - [32mINFO[0m - OCRService initialized
+2025-12-04 16:01:43,310 - [34mmodel_services.vision_service[0m - [33mWARNING[0m - Requested device 'mps' not available, using CPU
+2025-12-04 16:01:43,311 - [34mmodel_services.vision_service[0m - [32mINFO[0m - VisionService initialized
+2025-12-04 16:01:43,312 - [34mapi.main[0m - [32mINFO[0m - FastAPI application initialized
+2025-12-04 16:01:43,346 - [34mapi.main[0m - [32mINFO[0m - Chat request: Hi there!...
+2025-12-04 16:01:43,346 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - Loading orchestrator model: TinyLlama/TinyLlama-1.1B-Chat-v1.0
+2025-12-04 16:01:48,384 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - Orchestrator model loaded on cpu
+2025-12-04 16:02:03,370 - [34morchestrator.orchestrator_service[0m - [31mERROR[0m - Error during routing: Extra data: line 15 column 1 (char 395)
+2025-12-04 16:02:03,371 - [34mmcp_server.server[0m - [32mINFO[0m - Calling tool: list_directory
+2025-12-04 16:02:03,378 - [34mmcp_server.tools.file_tools[0m - [32mINFO[0m - Listed directory: . (18 items)
+2025-12-04 16:02:03,597 - [34mapi.main[0m - [32mINFO[0m - Chat request: Can you open the files and found if there s any fail?...
+2025-12-04 16:03:23,022 - [34morchestrator.orchestrator_service[0m - [31mERROR[0m - Error during routing: Extra data: line 15 column 1 (char 395)
+2025-12-04 16:03:23,023 - [34mmcp_server.server[0m - [32mINFO[0m - Calling tool: search_files
+2025-12-04 16:06:26,108 - [34mroot[0m - [32mINFO[0m - Logging system initialized
+2025-12-04 16:06:26,135 - [34mmodels.embeddings.embedding_service[0m - [33mWARNING[0m - Requested device 'mps' not available, using CPU
+2025-12-04 16:06:26,135 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - EmbeddingService initialized
+2025-12-04 16:06:26,141 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - VectorStore initialized
+2025-12-04 16:06:26,141 - [34mknowledge_base.vectorstore[0m - [33mWARNING[0m - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-04 16:06:26,142 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - Created FAISS index: IndexFlatL2 (dimension=384)
+2025-12-04 16:06:26,142 - [34mknowledge_base.ingest[0m - [32mINFO[0m - DocumentIngestion initialized
+2025-12-04 16:06:26,153 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: delete_file
+2025-12-04 16:06:26,154 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: list_directory
+2025-12-04 16:06:26,155 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: read_file
+2025-12-04 16:06:26,155 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: search_files
+2025-12-04 16:06:26,156 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: write_file
+2025-12-04 16:06:26,156 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded tools from file_tools
+2025-12-04 16:06:26,264 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: download_file
+2025-12-04 16:06:26,265 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: fetch_webpage
+2025-12-04 16:06:26,265 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: http_get
+2025-12-04 16:06:26,266 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: http_post
+2025-12-04 16:06:26,266 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded tools from http_tools
+2025-12-04 16:06:26,334 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: create_sqlite_table
+2025-12-04 16:06:26,334 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_sqlite_schema
+2025-12-04 16:06:26,335 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: insert_sqlite_data
+2025-12-04 16:06:26,335 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: query_sqlite
+2025-12-04 16:06:26,335 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded tools from db_tools
+2025-12-04 16:06:26,335 - [34mmcp_server.server[0m - [32mINFO[0m - MCPServer initialized with 13 tools
+2025-12-04 16:06:26,335 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - OrchestratorService initialized
+2025-12-04 16:06:26,349 - [34mmodels.embeddings.embedding_service[0m - [33mWARNING[0m - Requested device 'mps' not available, using CPU
+2025-12-04 16:06:26,349 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - EmbeddingService initialized
+2025-12-04 16:06:26,355 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - VectorStore initialized
+2025-12-04 16:06:26,356 - [34mknowledge_base.vectorstore[0m - [33mWARNING[0m - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-04 16:06:26,356 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - Created FAISS index: IndexFlatL2 (dimension=384)
+2025-12-04 16:06:26,356 - [34mknowledge_base.ingest[0m - [32mINFO[0m - DocumentIngestion initialized
+2025-12-04 16:06:26,362 - [34mmodel_services.ocr_service[0m - [32mINFO[0m - OCRService initialized
+2025-12-04 16:06:26,368 - [34mmodel_services.vision_service[0m - [33mWARNING[0m - Requested device 'mps' not available, using CPU
+2025-12-04 16:06:26,369 - [34mmodel_services.vision_service[0m - [32mINFO[0m - VisionService initialized
+2025-12-04 16:06:26,369 - [34mapi.main[0m - [32mINFO[0m - FastAPI application initialized
+2025-12-04 16:06:26,390 - [34mapi.main[0m - [32mINFO[0m - Chat request: Hi there!...
+2025-12-04 16:06:26,390 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - Loading orchestrator model: TinyLlama/TinyLlama-1.1B-Chat-v1.0
+2025-12-04 16:06:29,624 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - Orchestrator model loaded on cpu
+2025-12-04 16:07:16,500 - [34mmcp_server.tools.file_tools[0m - [32mINFO[0m - Found 6645 matching files
+2025-12-04 16:07:38,959 - [34morchestrator.orchestrator_service[0m - [31mERROR[0m - Error during routing: Extra data: line 15 column 1 (char 395)
+2025-12-04 16:07:51,117 - [34mapi.main[0m - [32mINFO[0m - Chat request: List files in C:\LOG\PROBLEMS....
+2025-12-04 16:08:58,679 - [34morchestrator.orchestrator_service[0m - [31mERROR[0m - Error during routing: Extra data: line 15 column 1 (char 395)
+2025-12-04 16:08:58,680 - [34mmcp_server.server[0m - [32mINFO[0m - Calling tool: list_directory
+2025-12-04 16:08:58,684 - [34mmcp_server.tools.file_tools[0m - [32mINFO[0m - Listed directory: C:\LOG\PROBLEMS. (2 items)
+2025-12-04 16:08:58,692 - [34mapi.main[0m - [32mINFO[0m - Chat request: Can you open the files and found if there s any fail?...
+2025-12-04 16:10:06,793 - [34morchestrator.orchestrator_service[0m - [31mERROR[0m - Error during routing: Extra data: line 15 column 1 (char 395)
+2025-12-04 16:10:06,794 - [34mmcp_server.server[0m - [32mINFO[0m - Calling tool: search_files
+2025-12-04 16:13:02,003 - [34mmcp_server.tools.file_tools[0m - [32mINFO[0m - Found 6645 matching files

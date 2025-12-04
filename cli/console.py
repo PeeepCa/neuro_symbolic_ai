@@ -180,7 +180,8 @@ Simply type your question or request, and the AI will route it to the appropriat
             console.print("[yellow]Processing...[/yellow]")
             
             # Execute query
-            result = self.orchestrator.execute(query)
+            context = {'history': self.conversation_history}
+            result = self.orchestrator.execute(query, context)
             
             # Add to history
             self.conversation_history.append({
