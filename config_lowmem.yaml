@@ -6,7 +6,7 @@ models:
   orchestrator:
     name: "TinyLlama/TinyLlama-1.1B-Chat-v1.0"
     path: "models/orchestrator"
-    device: "cpu"  # CPU is more memory-efficient than MPS on 8GB systems
+    device: "mps"  # CPU is more memory-efficient than MPS on 8GB systems
     max_length: 1024  # Reduced from 2048
     temperature: 0.7
     top_p: 0.9
@@ -16,40 +16,40 @@ models:
   intent_classifier:
     name: "sentence-transformers/all-MiniLM-L6-v2"
     path: "models/intent_classifier"
-    device: "cpu"
+    device: "mps"
     num_labels: 8
     
   embeddings:
     name: "BAAI/bge-small-en-v1.5"
     path: "models/embeddings"
-    device: "cpu"
+    device: "mps"
     dimension: 384
     
   summarizer:
     name: "TinyLlama/TinyLlama-1.1B-Chat-v1.0"  # Using TinyLlama instead of Phi-1.5
     path: "models/summarizer"
-    device: "cpu"
+    device: "mps"
     max_length: 512  # Reduced from 1024
     load_in_8bit: false  # Disabled - requires CUDA
     
   coder:
     name: "bigcode/tiny_starcoder_py"  # Much smaller than starcoder2-3b
     path: "models/coder"
-    device: "cpu"
+    device: "mps"
     max_length: 2048  # Reduced from 4096
     load_in_8bit: false  # Disabled - requires CUDA
     
   math:
     name: "TinyLlama/TinyLlama-1.1B-Chat-v1.0"  # Using TinyLlama instead of Phi-1.5
     path: "models/math"
-    device: "cpu"
+    device: "mps"
     max_length: 1024  # Reduced from 2048
     load_in_8bit: false  # Disabled - requires CUDA
     
   extractor:
     name: "google/flan-t5-small"
     path: "models/extractor"
-    device: "cpu"
+    device: "mps"
     max_length: 512
     load_in_8bit: false  # Disabled - requires CUDA
     
@@ -62,7 +62,7 @@ models:
   vision:
     name: "google/mobilenet_v3_small_100_224"
     path: "models/vision"
-    device: "cpu"
+    device: "mps"
     num_classes: 1000
 
 # API Configuration
@@ -174,3 +174,10 @@ symbolic_engine:
   rules_path: "orchestrator/symbolic_rules"
   max_iterations: 5  # Reduced from 10
   validation_enabled: true
+
+# Performance Configuration
+performance:
+  num_threads: 8  # Use all CPU cores (adjust based on your M2 chip)
+  enable_mps_fallback: true  # Enable MPS fallback for unsupported operations
+  use_torch_compile: true  # Experimental - may improve speed but can cause issues
+  batch_inference: false  # Future optimization for batch processing

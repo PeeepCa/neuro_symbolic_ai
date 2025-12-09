@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 from utils.logging import get_logger
 from utils.memory_monitor import get_memory_monitor, log_memory
+from utils.init_performance import clear_gpu_cache, optimize_model_for_inference
 
 # Import all services
 from model_services.summarizer_service import SummarizerService
@@ -149,7 +150,12 @@ class OrchestratorService:
             
             if not load_in_8bit:
                 self.model.to(self.device)
-            self.model.eval()
+            
+            # Optimize model for inference
+            self.model = optimize_model_for_inference(self.model, self.device)
+            
+            # Clear GPU cache after loading
+            clear_gpu_cache(self.device)
             
             if self.log_memory:
                 log_memory(self.device, "[After Load Orchestrator] ")
@@ -307,7 +313,7 @@ Routing Decision (JSON):"""
             with torch.no_grad():
                 outputs = self.model.generate(
                     **inputs,
-                    max_new_tokens=512,
+                    max_new_tokens=64,  # Reduced from 512 - routing decisions are small JSON objects
                     temperature=0.3,
                     top_p=0.9,
                     do_sample=True,
@@ -481,7 +487,7 @@ Routing Decision (JSON):"""
             with torch.no_grad():
                 outputs = self.model.generate(
                     **inputs,
-                    max_new_tokens=512,
+                    max_new_tokens=64,  # Reduced from 512 - routing decisions are small JSON objects
                     temperature=0.3,
                     top_p=0.9,
                     do_sample=True,
@@ -755,7 +761,7 @@ Routing Decision (JSON):"""
             with torch.no_grad():
                 outputs = self.model.generate(
                     **inputs,
-                    max_new_tokens=128,
+                    max_new_tokens=96,  # Reduced from 128 for faster chat responses
                     temperature=0.7,
                     top_p=0.9,
                     do_sample=True,

@@ -6,6 +6,7 @@ from typing import Optional, Dict
 import yaml
 import re
 from utils.logging import get_logger
+from utils.init_performance import clear_gpu_cache, optimize_model_for_inference
 
 logger = get_logger(__name__)
 
@@ -93,7 +94,12 @@ class MathService:
             
             if not load_in_8bit:
                 self.model.to(self.device)
-            self.model.eval()
+            
+            # Optimize model for inference
+            self.model = optimize_model_for_inference(self.model, self.device)
+            
+            # Clear GPU cache after loading
+            clear_gpu_cache(self.device)
             
             logger.info(f"Model loaded successfully on {self.device}")
         
@@ -155,7 +161,7 @@ Answer:"""
             with torch.no_grad():
                 outputs = self.model.generate(
                     **inputs,
-                    max_new_tokens=max_length,
+                    max_new_tokens=384,  # Reduced from max_length for faster inference
                     temperature=temperature,
                     top_p=0.95,
                     do_sample=temperature > 0,

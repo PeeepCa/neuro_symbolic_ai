@@ -6,6 +6,7 @@ from typing import Optional, List
 import yaml
 from pathlib import Path
 from utils.logging import get_logger
+from utils.init_performance import clear_gpu_cache, optimize_model_for_inference
 
 logger = get_logger(__name__)
 
@@ -93,7 +94,12 @@ class SummarizerService:
             
             if not load_in_8bit:
                 self.model.to(self.device)
-            self.model.eval()
+            
+            # Optimize model for inference
+            self.model = optimize_model_for_inference(self.model, self.device)
+            
+            # Clear GPU cache after loading
+            clear_gpu_cache(self.device)
             
             logger.info(f"Model loaded successfully on {self.device}")
         
@@ -148,8 +154,8 @@ Summary:"""
             with torch.no_grad():
                 outputs = self.model.generate(
                     **inputs,
-                    max_new_tokens=max_length,
-                    min_new_tokens=min_length,
+                    max_new_tokens=256,  # Reduced from max_length for faster inference
+                    min_new_tokens=30,   # Reduced from 50 for flexibility
                     temperature=temperature,
                     top_p=top_p,
                     do_sample=True,

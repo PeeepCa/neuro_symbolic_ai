@@ -5,6 +5,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 from typing import Optional, List
 import yaml
 from utils.logging import get_logger
+from utils.init_performance import clear_gpu_cache, optimize_model_for_inference
 
 logger = get_logger(__name__)
 
@@ -88,7 +89,12 @@ class CodeService:
             
             if not load_in_8bit:
                 self.model.to(self.device)
-            self.model.eval()
+            
+            # Optimize model for inference
+            self.model = optimize_model_for_inference(self.model, self.device)
+            
+            # Clear GPU cache after loading
+            clear_gpu_cache(self.device)
             
             logger.info(f"Model loaded successfully on {self.device}")
         
@@ -144,7 +150,7 @@ class CodeService:
             with torch.no_grad():
                 outputs = self.model.generate(
                     **inputs,
-                    max_new_tokens=max_length,
+                    max_new_tokens=512,  # Reduced from max_length for faster inference
                     temperature=temperature,
                     top_p=top_p,
                     do_sample=temperature > 0,
@@ -206,7 +212,7 @@ class CodeService:
             with torch.no_grad():
                 outputs = self.model.generate(
                     **inputs,
-                    max_new_tokens=max_length,
+                    max_new_tokens=256,  # Reduced from max_length for faster inference
                     temperature=temperature,
                     top_p=top_p,
                     do_sample=temperature > 0,
@@ -261,7 +267,7 @@ Explanation:"""
             with torch.no_grad():
                 outputs = self.model.generate(
                     **inputs,
-                    max_new_tokens=max_length,
+                    max_new_tokens=256,  # Reduced from max_length for faster inference
                     temperature=0.3,
                     top_p=0.9,
                     do_sample=True,

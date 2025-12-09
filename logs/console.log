@@ -79,3 +79,43 @@
 2025-12-09 15:46:26,962 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base/vectorstore/faiss_index.bin
 2025-12-09 15:46:27,017 - models.embeddings.embedding_service - WARNING - Requested device 'cpu' not available, using CPU
 2025-12-09 15:46:27,021 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base/vectorstore/faiss_index.bin
+2025-12-09 15:49:34,105 - orchestrator.orchestrator_service - ERROR - Error during routing: Extra data: line 15 column 1 (char 395)
+2025-12-09 15:52:02,352 - models.embeddings.embedding_service - WARNING - Requested device 'cpu' not available, using CPU
+2025-12-09 15:52:02,356 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base/vectorstore/faiss_index.bin
+2025-12-09 15:52:02,412 - models.embeddings.embedding_service - WARNING - Requested device 'cpu' not available, using CPU
+2025-12-09 15:52:02,417 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base/vectorstore/faiss_index.bin
+2025-12-09 15:53:38,331 - orchestrator.orchestrator_service - ERROR - Error during routing: Extra data: line 15 column 1 (char 395)
+2025-12-09 15:54:18,504 - orchestrator.orchestrator_service - ERROR - Error during routing: Extra data: line 15 column 1 (char 395)
+2025-12-09 15:56:16,420 - orchestrator.orchestrator_service - ERROR - Error during routing: Extra data: line 15 column 1 (char 395)
+2025-12-09 15:59:17,361 - orchestrator.orchestrator_service - ERROR - Error during routing: Extra data: line 15 column 1 (char 395)
+2025-12-09 16:01:11,222 - orchestrator.orchestrator_service - ERROR - Error during routing: Extra data: line 15 column 1 (char 395)
+2025-12-09 20:45:36,923 - model_services.code_service - ERROR - Failed to load model: Can't load the model for 'bigcode/starcoder2-3b'. If you were trying to load it from 'https://huggingface.co/models', make sure you don't have a local directory with the same name. Otherwise, make sure 'bigcode/starcoder2-3b' is the correct path to a directory containing a file named pytorch_model.bin, tf_model.h5, model.ckpt or flax_model.msgpack.
+2025-12-09 20:45:36,924 - orchestrator.orchestrator_service - ERROR - Error executing request: Can't load the model for 'bigcode/starcoder2-3b'. If you were trying to load it from 'https://huggingface.co/models', make sure you don't have a local directory with the same name. Otherwise, make sure 'bigcode/starcoder2-3b' is the correct path to a directory containing a file named pytorch_model.bin, tf_model.h5, model.ckpt or flax_model.msgpack.
+2025-12-09 21:13:04,009 - orchestrator.orchestrator_service - ERROR - Error during routing: Extra data: line 15 column 1 (char 395)
+2025-12-09 21:52:07,139 - models.embeddings.embedding_service - WARNING - Requested device 'cpu' not available, using CPU
+2025-12-09 21:52:07,143 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base/vectorstore/faiss_index.bin
+2025-12-09 21:52:07,198 - models.embeddings.embedding_service - WARNING - Requested device 'cpu' not available, using CPU
+2025-12-09 21:52:07,202 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base/vectorstore/faiss_index.bin
+2025-12-09 21:53:01,762 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base/vectorstore/faiss_index.bin
+2025-12-09 21:53:01,821 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base/vectorstore/faiss_index.bin
+2025-12-09 21:54:08,233 - orchestrator.orchestrator_service - ERROR - Error during routing: Extra data: line 15 column 1 (char 395)
+2025-12-09 22:05:06,532 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base/vectorstore/faiss_index.bin
+2025-12-09 22:05:06,591 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base/vectorstore/faiss_index.bin
+2025-12-09 22:06:15,235 - orchestrator.orchestrator_service - ERROR - Error during routing: Extra data: line 15 column 1 (char 395)
+2025-12-09 22:07:39,023 - orchestrator.orchestrator_service - ERROR - Error during routing: Extra data: line 15 column 1 (char 395)
+2025-12-09 22:10:41,947 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base/vectorstore/faiss_index.bin
+2025-12-09 22:10:42,009 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base/vectorstore/faiss_index.bin
+2025-12-09 22:11:50,929 - orchestrator.orchestrator_service - ERROR - Error during routing: Extra data: line 15 column 1 (char 395)
+2025-12-09 22:13:17,067 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base/vectorstore/faiss_index.bin
+2025-12-09 22:13:17,127 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base/vectorstore/faiss_index.bin
+2025-12-09 22:14:22,090 - orchestrator.orchestrator_service - ERROR - Error during routing: Extra data: line 15 column 1 (char 395)
+2025-12-09 22:15:24,446 - orchestrator.orchestrator_service - ERROR - Error during routing: Extra data: line 15 column 1 (char 395)
+2025-12-09 22:17:39,979 - orchestrator.orchestrator_service - ERROR - Error during routing: Extra data: line 15 column 1 (char 395)
+2025-12-09 22:22:15,315 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base/vectorstore/faiss_index.bin
+2025-12-09 22:22:15,377 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base/vectorstore/faiss_index.bin
+2025-12-09 22:23:22,053 - orchestrator.orchestrator_service - ERROR - Error during routing: Extra data: line 15 column 1 (char 395)
+2025-12-09 22:25:07,954 - orchestrator.orchestrator_service - ERROR - Error during routing: Extra data: line 15 column 1 (char 395)
+2025-12-09 22:26:06,913 - orchestrator.orchestrator_service - ERROR - Error during routing: Extra data: line 15 column 1 (char 395)
+2025-12-09 22:27:31,560 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base/vectorstore/faiss_index.bin
+2025-12-09 22:27:31,649 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base/vectorstore/faiss_index.bin
+2025-12-09 22:27:49,813 - orchestrator.orchestrator_service - ERROR - Error during routing: Extra data: line 15 column 1 (char 395)

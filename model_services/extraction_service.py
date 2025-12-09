@@ -5,6 +5,7 @@ from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
 from typing import Optional, List, Dict
 import yaml
 from utils.logging import get_logger
+from utils.init_performance import clear_gpu_cache, optimize_model_for_inference
 
 logger = get_logger(__name__)
 
@@ -84,7 +85,12 @@ class ExtractionService:
             
             if not load_in_8bit:
                 self.model.to(self.device)
-            self.model.eval()
+            
+            # Optimize model for inference
+            self.model = optimize_model_for_inference(self.model, self.device)
+            
+            # Clear GPU cache after loading
+            clear_gpu_cache(self.device)
             
             logger.info(f"Model loaded successfully on {self.device}")
         
@@ -184,7 +190,7 @@ class ExtractionService:
             with torch.no_grad():
                 outputs = self.model.generate(
                     **inputs,
-                    max_new_tokens=max_length,
+                    max_new_tokens=128,  # Reduced from max_length for faster inference
                     num_beams=4,
                     early_stopping=True
                 )

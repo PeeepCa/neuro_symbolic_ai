@@ -12,6 +12,7 @@ from rich.prompt import Prompt
 # Add parent directory to path
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
+from utils.init_performance import init_performance_settings
 from orchestrator.orchestrator_service import OrchestratorService
 from knowledge_base.ingest import DocumentIngestion
 from utils.logging import setup_logging, suppress_third_party_logs
@@ -28,6 +29,19 @@ class AIConsole:
         Args:
             config_path: Path to configuration file (default: config.yaml)
         """
+        # Initialize performance settings FIRST (before loading any models)
+        console.print("[bold cyan]Initializing performance settings...[/bold cyan]")
+        
+        # Load config to get performance settings
+        with open(config_path, 'r') as f:
+            config = yaml.safe_load(f)
+        
+        perf_config = config.get('performance', {})
+        num_threads = perf_config.get('num_threads', None)
+        enable_mps_fallback = perf_config.get('enable_mps_fallback', True)
+        
+        init_performance_settings(num_threads=num_threads, enable_mps_fallback=enable_mps_fallback)
+        
         # Setup logging (quiet mode for console)
         setup_logging(level="WARNING", console_output=False, log_file="logs/console.log")
         suppress_third_party_logs()

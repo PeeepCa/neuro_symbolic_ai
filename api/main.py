@@ -12,6 +12,7 @@ import tempfile
 import shutil
 
 from utils.logging import setup_logging, get_logger, suppress_third_party_logs
+from utils.init_performance import init_performance_settings
 from orchestrator.orchestrator_service import OrchestratorService
 from knowledge_base.ingest import DocumentIngestion
 from model_services.ocr_service import OCRService
@@ -30,10 +31,18 @@ parser.add_argument(
 args, unknown = parser.parse_known_args()  # Use parse_known_args to allow uvicorn args
 config_path = args.config
 
-# Initialize logging
+# Load config
 with open(config_path, 'r') as f:
     config = yaml.safe_load(f)
 
+# Initialize performance settings FIRST (before loading any models)
+perf_config = config.get('performance', {})
+num_threads = perf_config.get('num_threads', None)
+enable_mps_fallback = perf_config.get('enable_mps_fallback', True)
+
+init_performance_settings(num_threads=num_threads, enable_mps_fallback=enable_mps_fallback)
+
+# Initialize logging
 logging_config = config['logging']
 setup_logging(
     level=logging_config['level'],
