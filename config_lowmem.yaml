@@ -10,7 +10,7 @@ models:
     max_length: 1024  # Reduced from 2048
     temperature: 0.7
     top_p: 0.9
-    load_in_8bit: true  # Enable 8-bit quantization
+    load_in_8bit: false  # Disabled - requires CUDA (not available on macOS)
     low_cpu_mem_usage: true
     
   intent_classifier:
@@ -30,28 +30,28 @@ models:
     path: "models/summarizer"
     device: "cpu"
     max_length: 512  # Reduced from 1024
-    load_in_8bit: true
+    load_in_8bit: false  # Disabled - requires CUDA
     
   coder:
     name: "bigcode/tiny_starcoder_py"  # Much smaller than starcoder2-3b
     path: "models/coder"
     device: "cpu"
     max_length: 2048  # Reduced from 4096
-    load_in_8bit: true
+    load_in_8bit: false  # Disabled - requires CUDA
     
   math:
     name: "TinyLlama/TinyLlama-1.1B-Chat-v1.0"  # Using TinyLlama instead of Phi-1.5
     path: "models/math"
     device: "cpu"
     max_length: 1024  # Reduced from 2048
-    load_in_8bit: true
+    load_in_8bit: false  # Disabled - requires CUDA
     
   extractor:
     name: "google/flan-t5-small"
     path: "models/extractor"
     device: "cpu"
     max_length: 512
-    load_in_8bit: true
+    load_in_8bit: false  # Disabled - requires CUDA
     
   ocr:
     name: "paddleocr"

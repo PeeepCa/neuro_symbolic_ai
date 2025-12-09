@@ -51,6 +51,7 @@ class CodeService:
             return
         
         try:
+            import platform
             model_name = self.model_config['name']
             logger.info(f"Loading code model: {model_name}")
             
@@ -63,6 +64,11 @@ class CodeService:
             
             # Check if quantization is enabled
             load_in_8bit = self.model_config.get('load_in_8bit', False)
+            
+            # Disable 8-bit quantization on macOS (no CUDA support)
+            if load_in_8bit and platform.system() == 'Darwin':
+                logger.warning("8-bit quantization requires CUDA and is not supported on macOS. Disabling quantization.")
+                load_in_8bit = False
             
             model_kwargs = {
                 'low_cpu_mem_usage': True

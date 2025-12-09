@@ -50,3 +50,32 @@
 2025-12-04 14:03:57,036 - orchestrator.orchestrator_service - ERROR - Error during routing: Extra data: line 15 column 1 (char 395)
 2025-12-04 14:07:43,570 - orchestrator.orchestrator_service - ERROR - Error during routing: Extra data: line 15 column 1 (char 395)
 2025-12-04 14:07:43,578 - model_services.extraction_service - WARNING - Requested device 'mps' not available, using CPU
+2025-12-09 15:16:58,358 - models.embeddings.embedding_service - WARNING - Requested device 'cpu' not available, using CPU
+2025-12-09 15:16:58,361 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base/vectorstore/faiss_index.bin
+2025-12-09 15:16:58,417 - models.embeddings.embedding_service - WARNING - Requested device 'cpu' not available, using CPU
+2025-12-09 15:16:58,421 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base/vectorstore/faiss_index.bin
+2025-12-09 15:17:03,347 - orchestrator.orchestrator_service - ERROR - Failed to load orchestrator model: Using `bitsandbytes` 8-bit quantization requires the latest version of bitsandbytes: `pip install -U bitsandbytes`
+2025-12-09 15:18:27,711 - models.embeddings.embedding_service - WARNING - Requested device 'cpu' not available, using CPU
+2025-12-09 15:18:27,715 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base/vectorstore/faiss_index.bin
+2025-12-09 15:18:27,760 - models.embeddings.embedding_service - WARNING - Requested device 'cpu' not available, using CPU
+2025-12-09 15:18:27,764 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base/vectorstore/faiss_index.bin
+2025-12-09 15:18:31,391 - orchestrator.orchestrator_service - ERROR - Failed to load orchestrator model: The installed version of bitsandbytes (<0.43.1) requires CUDA, but CUDA is not available. You may need to install PyTorch with CUDA support or upgrade bitsandbytes to >=0.43.1.
+2025-12-09 15:23:07,732 - models.embeddings.embedding_service - WARNING - Requested device 'cpu' not available, using CPU
+2025-12-09 15:23:07,736 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base/vectorstore/faiss_index.bin
+2025-12-09 15:23:07,791 - models.embeddings.embedding_service - WARNING - Requested device 'cpu' not available, using CPU
+2025-12-09 15:23:07,794 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base/vectorstore/faiss_index.bin
+2025-12-09 15:23:11,653 - orchestrator.orchestrator_service - ERROR - Failed to load orchestrator model: The installed version of bitsandbytes (<0.43.1) requires CUDA, but CUDA is not available. You may need to install PyTorch with CUDA support or upgrade bitsandbytes to >=0.43.1.
+2025-12-09 15:34:19,043 - models.embeddings.embedding_service - WARNING - Requested device 'cpu' not available, using CPU
+2025-12-09 15:34:19,048 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base/vectorstore/faiss_index.bin
+2025-12-09 15:34:19,104 - models.embeddings.embedding_service - WARNING - Requested device 'cpu' not available, using CPU
+2025-12-09 15:34:19,108 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base/vectorstore/faiss_index.bin
+2025-12-09 15:35:39,122 - orchestrator.orchestrator_service - ERROR - Error during routing: Extra data: line 15 column 1 (char 395)
+2025-12-09 15:40:52,368 - models.embeddings.embedding_service - WARNING - Requested device 'cpu' not available, using CPU
+2025-12-09 15:40:52,372 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base/vectorstore/faiss_index.bin
+2025-12-09 15:40:52,428 - models.embeddings.embedding_service - WARNING - Requested device 'cpu' not available, using CPU
+2025-12-09 15:40:52,432 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base/vectorstore/faiss_index.bin
+2025-12-09 15:42:47,714 - orchestrator.orchestrator_service - ERROR - Error during routing: Extra data: line 15 column 1 (char 395)
+2025-12-09 15:46:26,958 - models.embeddings.embedding_service - WARNING - Requested device 'cpu' not available, using CPU
+2025-12-09 15:46:26,962 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base/vectorstore/faiss_index.bin
+2025-12-09 15:46:27,017 - models.embeddings.embedding_service - WARNING - Requested device 'cpu' not available, using CPU
+2025-12-09 15:46:27,021 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base/vectorstore/faiss_index.bin
