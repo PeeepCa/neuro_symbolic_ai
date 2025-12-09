@@ -57,12 +57,7 @@ python api/main.py
 
 **Low-memory systems (8GB RAM):**
 ```bash
-# Option 1: Using environment variable
-export AI_CONFIG=config_lowmem.yaml  # On Windows: set AI_CONFIG=config_lowmem.yaml
-python api/main.py
-
-# Option 2: Using command-line argument
-python api/main.py config_lowmem.yaml
+python api/main.py --config config_lowmem.yaml
 ```
 
 The first run will download models automatically. This may take 10-30 minutes depending on your internet connection.

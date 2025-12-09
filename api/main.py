@@ -17,10 +17,18 @@ from knowledge_base.ingest import DocumentIngestion
 from model_services.ocr_service import OCRService
 from model_services.vision_service import VisionService
 
-# Get config file path from environment variable or command-line argument
-config_path = os.getenv('AI_CONFIG', 'config.yaml')
-if len(sys.argv) > 1 and sys.argv[1].endswith('.yaml'):
-    config_path = sys.argv[1]
+# Parse command-line arguments for config path
+import argparse
+
+parser = argparse.ArgumentParser(description='Neuro-Symbolic AI REST API')
+parser.add_argument(
+    '--config',
+    type=str,
+    default=os.getenv('AI_CONFIG', 'config.yaml'),
+    help='Path to configuration file (default: config.yaml, use config_lowmem.yaml for low-memory systems)'
+)
+args, unknown = parser.parse_known_args()  # Use parse_known_args to allow uvicorn args
+config_path = args.config
 
 # Initialize logging
 with open(config_path, 'r') as f:

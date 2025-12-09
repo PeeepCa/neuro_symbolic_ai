@@ -22,16 +22,20 @@ console = Console()
 class AIConsole:
     """Interactive console for the AI system."""
     
-    def __init__(self):
-        """Initialize the console."""
+    def __init__(self, config_path: str = "config.yaml"):
+        """Initialize the console.
+        
+        Args:
+            config_path: Path to configuration file (default: config.yaml)
+        """
         # Setup logging (quiet mode for console)
         setup_logging(level="WARNING", console_output=False, log_file="logs/console.log")
         suppress_third_party_logs()
         
         # Initialize services
         console.print("[bold green]Initializing AI system...[/bold green]")
-        self.orchestrator = OrchestratorService()
-        self.knowledge_base = DocumentIngestion()
+        self.orchestrator = OrchestratorService(config_path=config_path)
+        self.knowledge_base = DocumentIngestion(config_path=config_path)
         
         self.conversation_history = []
         
