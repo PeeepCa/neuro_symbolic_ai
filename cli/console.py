@@ -257,8 +257,20 @@ Simply type your question or request, and the AI will route it to the appropriat
 
 def main():
     """Main entry point."""
+    import argparse
+    
+    parser = argparse.ArgumentParser(description='Neuro-Symbolic AI Interactive Console')
+    parser.add_argument(
+        '--config',
+        type=str,
+        default='config.yaml',
+        help='Path to configuration file (default: config.yaml, use config_lowmem.yaml for low-memory systems)'
+    )
+    
+    args = parser.parse_args()
+    
     try:
-        console_app = AIConsole()
+        console_app = AIConsole(config_path=args.config)
         console_app.run()
     except Exception as e:
         console.print(f"[red]Fatal error: {e}[/red]")

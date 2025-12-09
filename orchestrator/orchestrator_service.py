@@ -7,6 +7,7 @@ import yaml
 import json
 from pathlib import Path
 from utils.logging import get_logger
+from utils.memory_monitor import get_memory_monitor, log_memory
 
 # Import all services
 from model_services.summarizer_service import SummarizerService
@@ -48,6 +49,19 @@ class OrchestratorService:
         
         # Initialize specialist services (lazy loading)
         self.services = {}
+        self.currently_loaded_service = None  # Track currently loaded service
+        
+        # Lazy loading configuration
+        self.lazy_loading = self.orch_config.get('lazy_loading', False)
+        self.auto_unload = self.orch_config.get('auto_unload', False)
+        self.max_loaded_models = self.orch_config.get('max_loaded_models', 999)
+        
+        # Memory monitoring
+        memory_threshold = self.orch_config.get('memory_threshold_mb', 6144)
+        self.memory_monitor = get_memory_monitor(memory_threshold)
+        self.log_memory = self.config.get('logging', {}).get('log_memory_usage', False)
+        self.memory_log_interval = self.config.get('logging', {}).get('memory_log_interval', 10)
+        self.operation_count = 0
         
         # Initialize knowledge base
         self.knowledge_base = DocumentIngestion(config_path)
@@ -55,7 +69,10 @@ class OrchestratorService:
         # Initialize MCP Server
         self.mcp_server = MCPServer(config_path)
         
-        logger.info("OrchestratorService initialized")
+        if self.log_memory:
+            log_memory(self.device, "[Orchestrator Init] ")
+        
+        logger.info(f"OrchestratorService initialized (lazy_loading={self.lazy_loading}, auto_unload={self.auto_unload})")
     
     def _load_config(self, config_path: str) -> dict:
         """Load configuration from YAML file."""
@@ -94,6 +111,12 @@ class OrchestratorService:
             model_name = self.model_config['name']
             logger.info(f"Loading orchestrator model: {model_name}")
             
+            if self.log_memory:
+                log_memory(self.device, "[Before Load Orchestrator] ")
+            
+            # Check if quantization is enabled
+            load_in_8bit = self.model_config.get('load_in_8bit', False)
+            
             self.tokenizer = AutoTokenizer.from_pretrained(
                 model_name,
                 trust_remote_code=True
@@ -102,15 +125,28 @@ class OrchestratorService:
             if self.tokenizer.pad_token is None:
                 self.tokenizer.pad_token = self.tokenizer.eos_token
             
+            model_kwargs = {
+                'trust_remote_code': True,
+                'low_cpu_mem_usage': True
+            }
+            
+            if load_in_8bit:
+                model_kwargs['load_in_8bit'] = True
+                logger.info("Loading model with 8-bit quantization")
+            else:
+                model_kwargs['torch_dtype'] = torch.float16 if self.device != 'cpu' else torch.float32
+            
             self.model = AutoModelForCausalLM.from_pretrained(
                 model_name,
-                torch_dtype=torch.float16 if self.device != 'cpu' else torch.float32,
-                trust_remote_code=True,
-                low_cpu_mem_usage=True
+                **model_kwargs
             )
             
-            self.model.to(self.device)
+            if not load_in_8bit:
+                self.model.to(self.device)
             self.model.eval()
+            
+            if self.log_memory:
+                log_memory(self.device, "[After Load Orchestrator] ")
             
             logger.info(f"Orchestrator model loaded on {self.device}")
         
@@ -120,8 +156,17 @@ class OrchestratorService:
     
     def _get_service(self, service_name: str) -> Any:
         """Get or create a specialist service."""
+        # If service already exists and is loaded, return it
         if service_name in self.services:
-            return self.services[service_name]
+            service = self.services[service_name]
+            # Check if it's a real service object (not string wrapper)
+            if service != 'file_tools_wrapper':
+                self.currently_loaded_service = service_name
+            return service
+        
+        # Auto-unload previous service if enabled
+        if self.auto_unload and self.currently_loaded_service:
+            self._unload_service(self.currently_loaded_service)
         
         # Lazy load services
         service_map = {
@@ -138,10 +183,91 @@ class OrchestratorService:
             if service_map[service_name] == 'file_tools_wrapper':
                 self.services[service_name] = 'file_tools_wrapper'
                 return 'file_tools_wrapper'
+            
+            logger.info(f"Lazy loading service: {service_name}")
+            if self.log_memory:
+                log_memory(self.device, f"[Before Load {service_name}] ")
+            
             self.services[service_name] = service_map[service_name]()
+            self.currently_loaded_service = service_name
+            
+            if self.log_memory:
+                log_memory(self.device, f"[After Load {service_name}] ")
+            
             return self.services[service_name]
         
         return None
+    
+    def _unload_service(self, service_name: str) -> None:
+        """Unload a specialist service from memory."""
+        if service_name not in self.services:
+            return
+        
+        service = self.services[service_name]
+        
+        # Skip if it's a wrapper
+        if service == 'file_tools_wrapper':
+            return
+        
+        try:
+            logger.info(f"Unloading service: {service_name}")
+            if self.log_memory:
+                log_memory(self.device, f"[Before Unload {service_name}] ")
+            
+            # Call unload_model if available
+            if hasattr(service, 'unload_model'):
+                service.unload_model()
+            
+            # Remove from services dict
+            del self.services[service_name]
+            
+            if self.currently_loaded_service == service_name:
+                self.currently_loaded_service = None
+            
+            if self.log_memory:
+                log_memory(self.device, f"[After Unload {service_name}] ")
+            
+            logger.info(f"Service {service_name} unloaded successfully")
+        
+        except Exception as e:
+            logger.error(f"Error unloading service {service_name}: {e}")
+    
+    def unload_orchestrator_model(self) -> None:
+        """Unload the orchestrator model from memory."""
+        if self.model is not None:
+            logger.info("Unloading orchestrator model")
+            if self.log_memory:
+                log_memory(self.device, "[Before Unload Orchestrator] ")
+            
+            del self.model
+            del self.tokenizer
+            self.model = None
+            self.tokenizer = None
+            
+            if self.device == 'cuda':
+                torch.cuda.empty_cache()
+            elif self.device == 'mps':
+                torch.mps.empty_cache()
+            
+            if self.log_memory:
+                log_memory(self.device, "[After Unload Orchestrator] ")
+            
+            logger.info("Orchestrator model unloaded from memory")
+    
+    def unload_all_models(self) -> None:
+        """Unload all models from memory."""
+        logger.info("Unloading all models")
+        
+        # Unload orchestrator
+        self.unload_orchestrator_model()
+        
+        # Unload all services
+        service_names = list(self.services.keys())
+        for service_name in service_names:
+            self._unload_service(service_name)
+        
+        logger.info("All models unloaded")
+
     
     def route_request(self, user_query: str, context: Optional[Dict] = None) -> Dict:
         """

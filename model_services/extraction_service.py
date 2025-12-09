@@ -57,14 +57,27 @@ class ExtractionService:
             # Load tokenizer
             self.tokenizer = AutoTokenizer.from_pretrained(model_name)
             
+            # Check if quantization is enabled
+            load_in_8bit = self.model_config.get('load_in_8bit', False)
+            
+            model_kwargs = {
+                'low_cpu_mem_usage': True
+            }
+            
+            if load_in_8bit:
+                model_kwargs['load_in_8bit'] = True
+                logger.info("Loading model with 8-bit quantization")
+            else:
+                model_kwargs['torch_dtype'] = torch.float16 if self.device != 'cpu' else torch.float32
+            
             # Load model
             self.model = AutoModelForSeq2SeqLM.from_pretrained(
                 model_name,
-                torch_dtype=torch.float16 if self.device != 'cpu' else torch.float32,
-                low_cpu_mem_usage=True
+                **model_kwargs
             )
             
-            self.model.to(self.device)
+            if not load_in_8bit:
+                self.model.to(self.device)
             self.model.eval()
             
             logger.info(f"Model loaded successfully on {self.device}")

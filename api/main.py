@@ -5,6 +5,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from typing import Optional, List, Dict, Any
 import yaml
+import os
+import sys
 from pathlib import Path
 import tempfile
 import shutil
@@ -15,8 +17,13 @@ from knowledge_base.ingest import DocumentIngestion
 from model_services.ocr_service import OCRService
 from model_services.vision_service import VisionService
 
+# Get config file path from environment variable or command-line argument
+config_path = os.getenv('AI_CONFIG', 'config.yaml')
+if len(sys.argv) > 1 and sys.argv[1].endswith('.yaml'):
+    config_path = sys.argv[1]
+
 # Initialize logging
-with open("config.yaml", 'r') as f:
+with open(config_path, 'r') as f:
     config = yaml.safe_load(f)
 
 logging_config = config['logging']
@@ -29,6 +36,7 @@ setup_logging(
 suppress_third_party_logs()
 
 logger = get_logger(__name__)
+logger.info(f"Using configuration file: {config_path}")
 
 # Initialize FastAPI app
 app = FastAPI(
@@ -47,13 +55,13 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Initialize services
-orchestrator = OrchestratorService()
-knowledge_base = DocumentIngestion()
-ocr_service = OCRService()
-vision_service = VisionService()
+# Initialize services with config path
+orchestrator = OrchestratorService(config_path)
+knowledge_base = DocumentIngestion(config_path)
+ocr_service = OCRService(config_path)
+vision_service = VisionService(config_path)
 
-logger.info("FastAPI application initialized")
+logger.info(f"FastAPI application initialized with config: {config_path}")
 
 
 # Request/Response models

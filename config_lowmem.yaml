@@ -1,0 +1,176 @@
+# Low-Memory Configuration for 8GB RAM Systems
+# Optimized for MacBook Pro M2 8GB and similar memory-constrained environments
+
+# Model Configurations
+models:
+  orchestrator:
+    name: "TinyLlama/TinyLlama-1.1B-Chat-v1.0"
+    path: "models/orchestrator"
+    device: "cpu"  # CPU is more memory-efficient than MPS on 8GB systems
+    max_length: 1024  # Reduced from 2048
+    temperature: 0.7
+    top_p: 0.9
+    load_in_8bit: true  # Enable 8-bit quantization
+    low_cpu_mem_usage: true
+    
+  intent_classifier:
+    name: "sentence-transformers/all-MiniLM-L6-v2"
+    path: "models/intent_classifier"
+    device: "cpu"
+    num_labels: 8
+    
+  embeddings:
+    name: "BAAI/bge-small-en-v1.5"
+    path: "models/embeddings"
+    device: "cpu"
+    dimension: 384
+    
+  summarizer:
+    name: "TinyLlama/TinyLlama-1.1B-Chat-v1.0"  # Using TinyLlama instead of Phi-1.5
+    path: "models/summarizer"
+    device: "cpu"
+    max_length: 512  # Reduced from 1024
+    load_in_8bit: true
+    
+  coder:
+    name: "bigcode/tiny_starcoder_py"  # Much smaller than starcoder2-3b
+    path: "models/coder"
+    device: "cpu"
+    max_length: 2048  # Reduced from 4096
+    load_in_8bit: true
+    
+  math:
+    name: "TinyLlama/TinyLlama-1.1B-Chat-v1.0"  # Using TinyLlama instead of Phi-1.5
+    path: "models/math"
+    device: "cpu"
+    max_length: 1024  # Reduced from 2048
+    load_in_8bit: true
+    
+  extractor:
+    name: "google/flan-t5-small"
+    path: "models/extractor"
+    device: "cpu"
+    max_length: 512
+    load_in_8bit: true
+    
+  ocr:
+    name: "paddleocr"
+    lang: "en"
+    use_angle_cls: false  # Disabled to save memory
+    use_gpu: false
+    
+  vision:
+    name: "google/mobilenet_v3_small_100_224"
+    path: "models/vision"
+    device: "cpu"
+    num_classes: 1000
+
+# API Configuration
+api:
+  host: "0.0.0.0"
+  port: 8000
+  reload: false  # Disabled to save memory
+  workers: 1
+  cors_origins:
+    - "http://localhost:3000"
+    - "http://localhost:8000"
+
+# Vector Database Configuration
+vectordb:
+  type: "faiss"
+  path: "knowledge_base/vectorstore"
+  index_type: "IndexFlatL2"
+  similarity_metric: "cosine"
+  top_k: 3  # Reduced from 5
+
+# Knowledge Base Configuration
+knowledge_base:
+  documents_path: "knowledge_base/documents"
+  chunk_size: 256  # Reduced from 512
+  chunk_overlap: 25  # Reduced from 50
+  supported_formats:
+    - "pdf"
+    - "docx"
+    - "txt"
+    - "md"
+    - "png"
+    - "jpg"
+    - "jpeg"
+
+# MCP Server Configuration
+mcp_server:
+  host: "localhost"
+  port: 8001
+  tools_path: "mcp_server/tools"
+  enabled_tools:
+    - "file_tools"
+    - "http_tools"
+    - "db_tools"
+
+# Orchestrator Configuration
+orchestrator:
+  routing_rules: "orchestrator/orchestration_rules.yaml"
+  system_prompt: "orchestrator/prompts/system_orchestrator_prompt.txt"
+  routing_examples: "orchestrator/prompts/routing_examples.jsonl"
+  confidence_threshold: 0.7
+  max_retries: 2  # Reduced from 3
+  enable_symbolic_reasoning: true
+  # Low-memory specific settings
+  lazy_loading: true  # Enable lazy loading
+  auto_unload: true  # Automatically unload models after use
+  max_loaded_models: 1  # Only keep 1 model in memory at a time
+  memory_threshold_mb: 6144  # Warn if memory usage exceeds 6GB
+
+# Training Configuration
+training:
+  output_dir: "training/checkpoints"
+  logging_dir: "training/logs"
+  
+  # LoRA Configuration
+  lora:
+    r: 4  # Reduced from 8
+    lora_alpha: 8  # Reduced from 16
+    lora_dropout: 0.05
+    target_modules:
+      - "q_proj"
+      - "v_proj"
+    bias: "none"
+    task_type: "CAUSAL_LM"
+  
+  # Training Hyperparameters
+  hyperparameters:
+    learning_rate: 2.0e-4
+    batch_size: 1  # Reduced from 4
+    gradient_accumulation_steps: 8  # Increased from 4 to compensate
+    num_epochs: 3
+    warmup_steps: 100
+    max_grad_norm: 1.0
+    weight_decay: 0.01
+    fp16: false
+    bf16: false
+    
+  # Optimizer
+  optimizer:
+    type: "adamw_torch"
+    betas: [0.9, 0.999]
+    eps: 1.0e-8
+
+# Logging Configuration
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/app.log"
+  max_bytes: 10485760  # 10MB
+  backup_count: 5
+  console_output: true
+  colored_output: true
+  # Memory logging
+  log_memory_usage: true  # Enable memory usage logging
+  memory_log_interval: 10  # Log memory every 10 operations
+
+# Symbolic Engine Configuration
+symbolic_engine:
+  enabled: true
+  rules_path: "orchestrator/symbolic_rules"
+  max_iterations: 5  # Reduced from 10
+  validation_enabled: true
