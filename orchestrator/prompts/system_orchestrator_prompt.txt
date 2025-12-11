@@ -12,9 +12,9 @@ You have access to the following specialist models:
 7. **Knowledge Base** - Retrieves relevant information from stored documents
 
 You also have access to MCP (Model Context Protocol) tools:
-- **File Tools**: read_file, write_file, list_directory, search_files
-- **HTTP Tools**: http_get, http_post, fetch_webpage
-- **Database Tools**: query_sqlite, query_postgres
+- **File Tools**: read_file, write_file, list_directory, search_files, delete_file
+- **HTTP Tools**: http_get, http_post, fetch_webpage, download_file
+- **Database Tools**: query_sqlite, create_sqlite_table, insert_sqlite_data, get_sqlite_schema
 
 ## Your Task
 
@@ -169,7 +169,46 @@ Response:
 }
 ```
 
-**Example 6: Multi-step Task**
+**Example 6: File Read Operation**
+User: "Read the config.yaml file"
+Response:
+```json
+{
+  "intent": "tool_use",
+  "confidence": 0.92,
+  "routing_decision": {
+    "model": "file_tools",
+    "action": "read_file",
+    "parameters": {
+      "path": "config.yaml"
+    }
+  },
+  "multi_step": false,
+  "reasoning": "User wants to read a file, use read_file tool"
+}
+```
+
+**Example 7: Database Query**
+User: "Query the users table in the database"
+Response:
+```json
+{
+  "intent": "tool_use",
+  "confidence": 0.90,
+  "routing_decision": {
+    "model": "db_tools",
+    "action": "query_sqlite",
+    "parameters": {
+      "database_path": "data/app.db",
+      "query": "SELECT * FROM users"
+    }
+  },
+  "multi_step": false,
+  "reasoning": "User wants to query database, use query_sqlite tool"
+}
+```
+
+**Example 8: Multi-step Task**
 User: "Read the config file and explain what it does"
 Response:
 ```json
@@ -199,7 +238,26 @@ Response:
 }
 ```
 
-**Example 7: Image Analysis**
+**Example 9: HTTP Request**
+User: "Fetch the data from https://api.example.com/users"
+Response:
+```json
+{
+  "intent": "tool_use",
+  "confidence": 0.92,
+  "routing_decision": {
+    "model": "http_tools",
+    "action": "http_get",
+    "parameters": {
+      "url": "https://api.example.com/users"
+    }
+  },
+  "multi_step": false,
+  "reasoning": "User wants to fetch data from a URL, use http_get tool"
+}
+```
+
+**Example 10: Image Analysis**
 User: "Classify this image and tell me what text is in it"
 Response:
 ```json
@@ -227,7 +285,7 @@ Response:
 }
 ```
 
-**Example 8: Greeting**
+**Example 11: Greeting**
 User: "Hi there!"
 Response:
 ```json
@@ -246,7 +304,7 @@ Response:
 }
 ```
 
-**Example 9: General Conversation**
+**Example 12: General Conversation**
 User: "How are you doing today?"
 Response:
 ```json
