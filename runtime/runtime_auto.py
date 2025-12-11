@@ -163,8 +163,13 @@ class HardwareInfo:
             Runtime name: 'vllm', 'llamacpp_metal', 'llamacpp_arc', 'llamacpp_intel', 'llamacpp_cpu'
         """
         if self.has_cuda:
-            logger.info("Detected NVIDIA CUDA GPU - using vLLM runtime")
-            return "vllm"
+            # vLLM doesn't work on Windows, use HuggingFace instead
+            if self.platform == "Windows":
+                logger.info("Detected NVIDIA CUDA GPU on Windows - using HuggingFace runtime")
+                return "huggingface_cuda"
+            else:
+                logger.info("Detected NVIDIA CUDA GPU - using vLLM runtime")
+                return "vllm"
         elif self.has_mps:
             logger.info("Detected Apple Silicon with Metal - using llama.cpp Metal runtime")
             return "llamacpp_metal"
@@ -255,6 +260,13 @@ def get_runtime(config: Optional[Dict[str, Any]] = None):
         from .runtime_vllm import VLLMRuntime
         logger.info("Initializing vLLM runtime for CUDA")
         return VLLMRuntime(config)
+    
+    elif runtime_type == "huggingface_cuda":
+        from .runtime_huggingface import HuggingFaceRuntime
+        config['device'] = 'cuda'
+        config['quantization'] = '4bit'
+        logger.info("Initializing HuggingFace runtime for CUDA (Windows)")
+        return HuggingFaceRuntime(config)
     
     elif runtime_type in ["llamacpp_metal", "llamacpp_arc", "llamacpp_intel", "llamacpp_cpu"]:
         from .runtime_llamacpp import LlamaCppRuntime

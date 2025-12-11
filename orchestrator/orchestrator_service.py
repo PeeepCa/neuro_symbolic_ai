@@ -183,23 +183,42 @@ class OrchestratorService:
     
     def _load_base_model(self):
         """Load base model into runtime."""
-        model_path = self.base_model_config.get('path', '')
+        import platform
+        
+        # Detect if we should use HuggingFace model (Windows + CUDA)
+        use_huggingface = False
+        try:
+            import torch
+            if torch.cuda.is_available() and platform.system() == "Windows":
+                use_huggingface = True
+                logger.info("Detected Windows + CUDA: using HuggingFace model")
+        except ImportError:
+            pass
+        
+        # Select appropriate model path
+        if use_huggingface:
+            model_path = self.base_model_config.get('cuda_path', 'Qwen/Qwen2.5-3B-Instruct')
+            logger.info(f"Using HuggingFace model: {model_path}")
+        else:
+            model_path = self.base_model_config.get('path', '')
+        
         context_length = self.base_model_config.get('context_length', 2048)
         
         if not model_path:
             logger.warning("No base model path configured, using default")
-            model_path = "models/base/qwen2.5-7b/model.gguf"
+            model_path = "models/base/qwen2.5-7b/model.gguf" if not use_huggingface else "Qwen/Qwen2.5-3B-Instruct"
         
-        model_path = Path(model_path)
-        
-        if not model_path.exists():
-            logger.error(f"Base model not found: {model_path}")
-            logger.info("Please download or convert base model. See MIGRATION.md")
-            return False
+        # For GGUF models, check file exists
+        if not use_huggingface:
+            model_path_obj = Path(model_path)
+            if not model_path_obj.exists():
+                logger.error(f"Base model not found: {model_path}")
+                logger.info("Please download or convert base model. See MIGRATION.md")
+                return False
         
         logger.info(f"Loading base model: {model_path}")
         success = self.runtime.load_base_model(
-            str(model_path),
+            str(model_path) if not use_huggingface else model_path,
             context_length=context_length
         )
         

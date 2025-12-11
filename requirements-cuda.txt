@@ -1,10 +1,13 @@
-# Requirements for NVIDIA CUDA systems
+# Requirements for NVIDIA CUDA systems (Windows & Linux)
 # Install with: pip install -r requirements-cuda.txt
 
 -r requirements.txt
 
-# CUDA-specific runtime
-vllm>=0.2.0
+# CUDA-specific packages (HuggingFace runtime works on Windows & Linux)
+# vllm>=0.2.0  # Optional: Only works on Linux, uncomment if on Linux
 
 # Note: Install PyTorch with CUDA first:
 # pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+
+# The HuggingFace runtime (used on Windows) needs these (already in base requirements):
+# transformers, accelerate, bitsandbytes
