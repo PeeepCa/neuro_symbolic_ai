@@ -7,9 +7,10 @@ peft>=0.7.0
 accelerate>=0.25.0
 bitsandbytes>=0.41.0
 
-# Runtime Engines
-llama-cpp-python>=0.2.0  # For Apple Silicon/CPU/Intel ARC
-# vllm>=0.2.0  # Uncomment for CUDA systems (requires CUDA toolkit)
+# Runtime Engines - CHOOSE ONE based on your platform:
+# llama-cpp-python>=0.2.0  # For Apple Silicon/CPU/Intel ARC
+# vllm>=0.2.0  # For NVIDIA CUDA systems
+# See requirements-*.txt for platform-specific files
 
 # Vector Database
 faiss-cpu>=1.7.4

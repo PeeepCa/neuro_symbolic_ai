@@ -1,0 +1,7 @@
+# Requirements for Apple Silicon (M1/M2/M3) Macs
+# Install with: pip install -r requirements-macos.txt
+
+-r requirements.txt
+
+# Apple Silicon runtime with Metal acceleration
+llama-cpp-python>=0.2.0

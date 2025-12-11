@@ -1,0 +1,7 @@
+# Requirements for CPU-only or Intel systems
+# Install with: pip install -r requirements-cpu.txt
+
+-r requirements.txt
+
+# CPU/Intel runtime
+llama-cpp-python>=0.2.0

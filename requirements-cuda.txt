@@ -1,0 +1,10 @@
+# Requirements for NVIDIA CUDA systems
+# Install with: pip install -r requirements-cuda.txt
+
+-r requirements.txt
+
+# CUDA-specific runtime
+vllm>=0.2.0
+
+# Note: Install PyTorch with CUDA first:
+# pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
