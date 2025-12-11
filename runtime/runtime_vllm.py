@@ -175,6 +175,94 @@ class VLLMRuntime:
             logger.error(f"Failed to unload adapter: {e}")
             return False
     
+    def chat(
+        self,
+        messages: List[Dict[str, str]],
+        max_tokens: int = 512,
+        temperature: float = 0.7,
+        top_p: float = 0.9,
+        **kwargs
+    ) -> Dict[str, Any]:
+        """
+        Run chat completion.
+        
+        Args:
+            messages: List of message dicts with 'role' and 'content'
+            max_tokens: Maximum tokens to generate
+            temperature: Sampling temperature
+            top_p: Nucleus sampling parameter
+            **kwargs: Additional parameters
+            
+        Returns:
+            Dictionary with 'text' and metadata
+        """
+        if self.model is None:
+            return {
+                'text': '',
+                'error': 'Model not loaded'
+            }
+        
+        try:
+            start_time = time.time()
+            
+            # Convert messages to a single prompt
+            # vLLM uses raw prompts, so we construct a chat template
+            prompt = self._format_chat_messages(messages)
+            
+            # Create sampling parameters
+            sampling_params = self.SamplingParams(
+                max_tokens=max_tokens,
+                temperature=temperature,
+                top_p=top_p,
+                **kwargs
+            )
+            
+            # Generate response
+            outputs = self.model.generate([prompt], sampling_params)
+            
+            inference_time = time.time() - start_time
+            
+            # Extract text from output
+            text = outputs[0].outputs[0].text if outputs else ''
+            
+            return {
+                'text': text,
+                'inference_time': inference_time,
+                'tokens': len(outputs[0].outputs[0].token_ids) if outputs else 0,
+                'adapter': self.loaded_adapter['name'] if self.loaded_adapter else None,
+            }
+            
+        except Exception as e:
+            logger.error(f"Chat completion failed: {e}")
+            return {
+                'text': '',
+                'error': str(e)
+            }
+    
+    def _format_chat_messages(self, messages: List[Dict[str, str]]) -> str:
+        """
+        Format chat messages into a prompt string.
+        
+        Args:
+            messages: List of message dicts
+            
+        Returns:
+            Formatted prompt string
+        """
+        prompt_parts = []
+        for msg in messages:
+            role = msg.get('role', 'user')
+            content = msg.get('content', '')
+            if role == 'system':
+                prompt_parts.append(f"System: {content}")
+            elif role == 'user':
+                prompt_parts.append(f"User: {content}")
+            elif role == 'assistant':
+                prompt_parts.append(f"Assistant: {content}")
+        
+        prompt_parts.append("Assistant:")
+        return "\n".join(prompt_parts)
+    
     def infer(
         self,
         prompt: str,
