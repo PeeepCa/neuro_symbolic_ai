@@ -19,14 +19,18 @@ logger = get_logger(__name__)
 class DocumentIngestion:
     """Pipeline for ingesting documents into the knowledge base."""
     
-    def __init__(self, config_path: str = "config.yaml"):
+    def __init__(self, config_path: Union[str, Dict] = "configs/runtime.yaml"):
         """
         Initialize the document ingestion pipeline.
         
         Args:
-            config_path: Path to configuration file
+            config_path: Path to configuration file OR configuration dictionary
         """
-        self.config = self._load_config(config_path)
+        if isinstance(config_path, dict):
+            self.config = config_path
+        else:
+            self.config = self._load_config(config_path)
+            
         self.kb_config = self.config['knowledge_base']
         self.documents_path = Path(self.kb_config['documents_path'])
         self.documents_path.mkdir(parents=True, exist_ok=True)

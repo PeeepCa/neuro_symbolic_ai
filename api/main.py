@@ -25,8 +25,8 @@ parser = argparse.ArgumentParser(description='Neuro-Symbolic AI REST API')
 parser.add_argument(
     '--config',
     type=str,
-    default=os.getenv('AI_CONFIG', 'config.yaml'),
-    help='Path to configuration file (default: config.yaml, use config_lowmem.yaml for low-memory systems)'
+    default=os.getenv('AI_CONFIG', 'configs/runtime.yaml'),
+    help='Path to configuration file (default: configs/runtime.yaml)'
 )
 args, unknown = parser.parse_known_args()  # Use parse_known_args to allow uvicorn args
 config_path = args.config

@@ -3,7 +3,7 @@
 import torch
 import torch.nn as nn
 from torchvision import models, transforms
-from typing import List, Dict, Tuple
+from typing import List, Dict, Tuple, Union
 import yaml
 from PIL import Image
 from utils.logging import get_logger
@@ -15,14 +15,17 @@ logger = get_logger(__name__)
 class VisionService:
     """Service for image classification using MobileNetV3."""
     
-    def __init__(self, config_path: str = "config.yaml"):
+    def __init__(self, config_path: Union[str, Dict] = "config.yaml"):
         """
         Initialize the vision service.
         
         Args:
-            config_path: Path to configuration file
+            config_path: Path to configuration file OR configuration dictionary
         """
-        self.config = self._load_config(config_path)
+        if isinstance(config_path, dict):
+            self.config = config_path
+        else:
+            self.config = self._load_config(config_path)
         self.model_config = self.config['models']['vision']
         self.device = self._get_device()
         self.model = None

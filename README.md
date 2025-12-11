@@ -120,13 +120,12 @@ You: What does the manual say about installation?
 
 ## 🔧 Configuration
 
-Edit `config.yaml` to customize:
+Configuration is split into:
+- **`configs/system.yaml`**: API settings, logging
+- **`configs/runtime.yaml`**: Model paths, memory limits, devices
+- **`configs/adapters.yaml`**: Adapter definitions
 
-- **Model paths and devices** (MPS/CUDA/CPU)
-- **API settings** (host, port, CORS)
-- **Vector database** configuration
-- **Training hyperparameters**
-- **Logging levels**
+Edit `configs/runtime.yaml` to change models or enable low-memory mode.
 
 ## 📚 Knowledge Base
 
@@ -287,7 +286,7 @@ neuro_symbolic_ai/
 │   ├── text_utils.py
 │   ├── pdf_utils.py
 │   └── image_utils.py
-└── config.yaml           # Configuration
+└── configs/              # Configuration files
 ```
 
 ### Running Tests
@@ -331,7 +330,7 @@ MIT License - see LICENSE file for details
 - Update to latest PyTorch: `pip install --upgrade torch`
 
 **2. Out of memory**
-- Reduce batch size in config.yaml
+- Enable low-memory mode in `configs/runtime.yaml`
 - Use smaller models
 - Enable model offloading
 

@@ -1,6 +1,6 @@
 """OCR service using PaddleOCR."""
 
-from typing import List, Dict, Tuple, Optional
+from typing import List, Dict, Tuple, Optional, Union
 import yaml
 import numpy as np
 from paddleocr import PaddleOCR
@@ -13,14 +13,17 @@ logger = get_logger(__name__)
 class OCRService:
     """Service for optical character recognition using PaddleOCR."""
     
-    def __init__(self, config_path: str = "config.yaml"):
+    def __init__(self, config_path: Union[str, Dict] = "config.yaml"):
         """
         Initialize the OCR service.
         
         Args:
-            config_path: Path to configuration file
+            config_path: Path to configuration file OR configuration dictionary
         """
-        self.config = self._load_config(config_path)
+        if isinstance(config_path, dict):
+            self.config = config_path
+        else:
+            self.config = self._load_config(config_path)
         self.model_config = self.config['models']['ocr']
         self.ocr = None
         

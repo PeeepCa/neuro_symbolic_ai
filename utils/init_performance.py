@@ -19,11 +19,15 @@ def init_performance_settings(num_threads: int = None, enable_mps_fallback: bool
                     If None, auto-detects based on CPU cores.
         enable_mps_fallback: Enable MPS fallback for unsupported operations
     """
-    # Auto-detect number of CPU cores if not specified
-    if num_threads is None:
+    # Auto-detect number of CPU cores if not specified or invalid
+    if num_threads is None or num_threads <= 0:
         try:
             import multiprocessing
             num_threads = multiprocessing.cpu_count()
+            # If 0 was passed (auto specific), maybe try to be smarter or just use all cores
+            # The comment in yaml said 75%, let's stick to full count for simplicity for now
+            # or respect the intention if it was meant to be partial.
+            # For now, safe default is all cores.
         except:
             num_threads = 8  # Default fallback
     

@@ -1,6 +1,6 @@
 """MCP Server implementation with plugin system."""
 
-from typing import Dict, List, Any, Callable, Optional
+from typing import Dict, List, Any, Callable, Optional, Union
 import yaml
 import importlib
 import inspect
@@ -13,14 +13,17 @@ logger = get_logger(__name__)
 class MCPServer:
     """Model Context Protocol Server for tool integration."""
     
-    def __init__(self, config_path: str = "config.yaml"):
+    def __init__(self, config_path: Union[str, Dict] = "config.yaml"):
         """
         Initialize the MCP server.
         
         Args:
-            config_path: Path to configuration file
+            config_path: Path to configuration file OR configuration dictionary
         """
-        self.config = self._load_config(config_path)
+        if isinstance(config_path, dict):
+            self.config = config_path
+        else:
+            self.config = self._load_config(config_path)
         self.mcp_config = self.config['mcp_server']
         self.tools = {}
         self.tool_schemas = {}

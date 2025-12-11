@@ -1,464 +1,248 @@
-"""Main orchestrator service for routing requests to specialist models."""
+"""
+Refactored orchestrator service using adapter-based architecture.
 
-import torch
-from transformers import AutoModelForCausalLM, AutoTokenizer
-from typing import Dict, List, Optional, Any
+Integrates:
+- Unified runtime (llama.cpp/vLLM)
+- Adapter management
+- Reasoning-based adapter selection
+- Backward compatibility with existing API
+"""
+
+import logging
+from typing import Dict, List, Optional, Any, Union
 import yaml
-import json
 from pathlib import Path
-from utils.logging import get_logger
-from utils.memory_monitor import get_memory_monitor, log_memory
-from utils.init_performance import clear_gpu_cache, optimize_model_for_inference
 
-# Import all services
-from model_services.summarizer_service import SummarizerService
-from model_services.code_service import CodeService
-from model_services.math_service import MathService
-from model_services.extraction_service import ExtractionService
-from model_services.ocr_service import OCRService
-from model_services.vision_service import VisionService
+# Import new runtime and adapter systems
+from runtime import UnifiedInference
+from orchestrator.adapter_manager import AdapterManager
+from orchestrator.adapter_selector import AdapterSelector
+
+# Import existing systems (preserved)
 from knowledge_base.ingest import DocumentIngestion
 from mcp_server.server import MCPServer
+from utils.logging import get_logger
+from utils.memory_monitor import get_memory_monitor, log_memory
 
 logger = get_logger(__name__)
 
 
 class OrchestratorService:
-    """Main orchestrator for routing requests to specialist models."""
+    """
+    Refactored orchestrator using adapter-based architecture.
     
-    def __init__(self, config_path: str = "config.yaml"):
+    Maintains backward compatibility while using new runtime system.
+    """
+    
+    def __init__(self, config_path: Union[str, Dict] = "configs/runtime.yaml"):
         """
-        Initialize the orchestrator service.
+        Initialize orchestrator service.
         
         Args:
-            config_path: Path to configuration file
+            config_path: Path to configuration file OR configuration dictionary
         """
-        self.config = self._load_config(config_path)
-        self.model_config = self.config['models']['orchestrator']
-        self.orch_config = self.config['orchestrator']
-        self.device = self._get_device()
+        # Load configuration
+        if isinstance(config_path, dict):
+            self.config = config_path
+            self.config_path = "merged_config" # Virtual path
+            self.use_new_config = True # Assuming dict implies new format
+            
+            # Initialize config attributes for dict input
+            self.orch_config = self.config.get('orchestrator', {})
+            self.runtime_config = self.config
+            self.base_model_config = self.config.get('base_model', {})
+            self.adapter_config = {
+                'config_path': 'configs/adapters.yaml',
+                'max_loaded': self.orch_config.get('max_loaded_models', 1),
+                'auto_unload': self.orch_config.get('auto_unload', True),
+            }
+        else:
+            self.config = self._load_config(config_path)
+            self.config_path = config_path
+            # Determine if using new multi-file config or old single file
+            self.use_new_config = self._is_new_config_format()
         
-        # Load orchestrator LLM
-        self.model = None
-        self.tokenizer = None
+        if self.use_new_config and isinstance(config_path, str):
+            logger.info("Using new multi-file configuration")
+            self._load_new_config()
+        elif not self.use_new_config:
+            logger.info("Using legacy single-file configuration")
+            self._load_legacy_config()
         
-        # Load system prompt
+        # Initialize unified runtime
+        self.runtime = UnifiedInference(self.runtime_config)
+        self.runtime.initialize()
+        
+        # Initialize adapter management
+        adapter_config_path = self.adapter_config.get('config_path', 'configs/adapters.yaml')
+        max_loaded = self.adapter_config.get('max_loaded', 1)
+        auto_unload = self.adapter_config.get('auto_unload', True)
+        
+        self.adapter_manager = AdapterManager(
+            runtime=self.runtime,
+            config_path=adapter_config_path,
+            max_loaded=max_loaded,
+            auto_unload=auto_unload
+        )
+        
+        self.adapter_selector = AdapterSelector(
+            runtime=self.runtime,
+            adapter_manager=self.adapter_manager
+        )
+        
+        # Load base model
+        self._load_base_model()
+        
+        # Load system prompt and routing rules
         self.system_prompt = self._load_system_prompt()
-        
-        # Load routing rules
         self.routing_rules = self._load_routing_rules()
         
-        # Initialize specialist services (lazy loading)
-        self.services = {}
-        self.currently_loaded_service = None  # Track currently loaded service
+        # Initialize knowledge base (preserved)
+        self.knowledge_base = DocumentIngestion(config_path)
         
-        # Lazy loading configuration
-        self.lazy_loading = self.orch_config.get('lazy_loading', False)
-        self.auto_unload = self.orch_config.get('auto_unload', False)
-        self.max_loaded_models = self.orch_config.get('max_loaded_models', 999)
+        # Initialize MCP Server (preserved)
+        self.mcp_server = MCPServer(config_path)
         
-        # Memory monitoring
+        # Memory monitoring (preserved)
         memory_threshold = self.orch_config.get('memory_threshold_mb', 6144)
         self.memory_monitor = get_memory_monitor(memory_threshold)
         self.log_memory = self.config.get('logging', {}).get('log_memory_usage', False)
         self.memory_log_interval = self.config.get('logging', {}).get('memory_log_interval', 10)
         self.operation_count = 0
         
-        # Initialize knowledge base
-        self.knowledge_base = DocumentIngestion(config_path)
+        # Track last active path for file operations (preserved)
+        self.last_active_path = None
         
-        # Initialize MCP Server
-        self.mcp_server = MCPServer(config_path)
-        
-        if self.log_memory:
-            log_memory(self.device, "[Orchestrator Init] ")
-        
-        logger.info(f"OrchestratorService initialized (lazy_loading={self.lazy_loading}, auto_unload={self.auto_unload})")
+        logger.info("OrchestratorService initialized with adapter system")
     
     def _load_config(self, config_path: str) -> dict:
         """Load configuration from YAML file."""
         with open(config_path, 'r') as f:
             return yaml.safe_load(f)
     
-    def _get_device(self) -> str:
-        """Determine the appropriate device for model execution."""
-        device_config = self.model_config.get('device', 'cpu')
-        
-        if device_config == 'mps' and torch.backends.mps.is_available():
-            return 'mps'
-        elif device_config == 'cuda' and torch.cuda.is_available():
-            return 'cuda'
+    def _is_new_config_format(self) -> bool:
+        """Check if using new multi-file config format."""
+        # New format has 'base_model' or references to configs/ directory
+        if 'base_model' in self.config:
+            return True
+        if 'runtime' in self.config and isinstance(self.config['runtime'], dict):
+            if 'base_model' in self.config['runtime']:
+                return True
+        return False
+    
+    def _load_new_config(self):
+        """Load new multi-file configuration."""
+        # Load system config
+        system_config_path = Path('configs/system.yaml')
+        if system_config_path.exists():
+            with open(system_config_path, 'r') as f:
+                system_config = yaml.safe_load(f)
+            self.orch_config = system_config.get('orchestrator', {})
         else:
-            return 'cpu'
+            self.orch_config = self.config.get('orchestrator', {})
+        
+        # Load runtime config
+        runtime_config_path = Path('configs/runtime.yaml')
+        if runtime_config_path.exists():
+            with open(runtime_config_path, 'r') as f:
+                runtime_config = yaml.safe_load(f)
+            self.runtime_config = runtime_config
+            self.base_model_config = runtime_config.get('base_model', {})
+        else:
+            self.runtime_config = {}
+            self.base_model_config = self.config.get('base_model', {})
+        
+        # Adapter config
+        self.adapter_config = {
+            'config_path': 'configs/adapters.yaml',
+            'max_loaded': self.orch_config.get('max_loaded_models', 1),
+            'auto_unload': self.orch_config.get('auto_unload', True),
+        }
+    
+    def _load_legacy_config(self):
+        """Load legacy single-file configuration."""
+        self.orch_config = self.config.get('orchestrator', {})
+        self.runtime_config = {}
+        
+        # Map old config to new runtime config
+        if 'models' in self.config and 'orchestrator' in self.config['models']:
+            old_model_config = self.config['models']['orchestrator']
+            self.base_model_config = {
+                'path': old_model_config.get('path', ''),
+                'context_length': old_model_config.get('max_length', 2048),
+            }
+        else:
+            self.base_model_config = {}
+        
+        # Adapter config from orchestrator settings
+        self.adapter_config = {
+            'config_path': 'configs/adapters.yaml',
+            'max_loaded': self.orch_config.get('max_loaded_models', 1),
+            'auto_unload': self.orch_config.get('auto_unload', True),
+        }
+    
+    def _load_base_model(self):
+        """Load base model into runtime."""
+        model_path = self.base_model_config.get('path', '')
+        context_length = self.base_model_config.get('context_length', 2048)
+        
+        if not model_path:
+            logger.warning("No base model path configured, using default")
+            model_path = "models/base/qwen2.5-7b/model.gguf"
+        
+        model_path = Path(model_path)
+        
+        if not model_path.exists():
+            logger.error(f"Base model not found: {model_path}")
+            logger.info("Please download or convert base model. See MIGRATION.md")
+            return False
+        
+        logger.info(f"Loading base model: {model_path}")
+        success = self.runtime.load_base_model(
+            str(model_path),
+            context_length=context_length
+        )
+        
+        if success:
+            logger.info("Base model loaded successfully")
+        else:
+            logger.error("Failed to load base model")
+        
+        return success
     
     def _load_system_prompt(self) -> str:
-        """Load the system prompt for orchestrator."""
-        prompt_path = Path(self.orch_config['system_prompt'])
-        with open(prompt_path, 'r') as f:
-            return f.read()
+        """Load system prompt for orchestrator."""
+        prompt_path = Path(self.orch_config.get('system_prompt', 'orchestrator/prompts/system_orchestrator_prompt.txt'))
+        if prompt_path.exists():
+            with open(prompt_path, 'r') as f:
+                return f.read()
+        return "You are a helpful AI assistant."
     
     def _load_routing_rules(self) -> dict:
         """Load routing rules from YAML."""
-        rules_path = Path(self.orch_config['routing_rules'])
-        with open(rules_path, 'r') as f:
-            return yaml.safe_load(f)
-    
-    def load_orchestrator_model(self) -> None:
-        """Load the orchestrator LLM."""
-        if self.model is not None:
-            return
-        
-        try:
-            import platform
-            model_name = self.model_config['name']
-            logger.info(f"Loading orchestrator model: {model_name}")
-            
-            if self.log_memory:
-                log_memory(self.device, "[Before Load Orchestrator] ")
-            
-            # Check if quantization is enabled
-            load_in_8bit = self.model_config.get('load_in_8bit', False)
-            
-            # Disable 8-bit quantization on macOS (no CUDA support)
-            if load_in_8bit and platform.system() == 'Darwin':
-                logger.warning("8-bit quantization requires CUDA and is not supported on macOS. Disabling quantization.")
-                load_in_8bit = False
-            
-            self.tokenizer = AutoTokenizer.from_pretrained(
-                model_name,
-                trust_remote_code=True
-            )
-            
-            if self.tokenizer.pad_token is None:
-                self.tokenizer.pad_token = self.tokenizer.eos_token
-            
-            model_kwargs = {
-                'trust_remote_code': True,
-                'low_cpu_mem_usage': True
-            }
-            
-            if load_in_8bit:
-                model_kwargs['load_in_8bit'] = True
-                logger.info("Loading model with 8-bit quantization")
-            else:
-                model_kwargs['torch_dtype'] = torch.float16 if self.device != 'cpu' else torch.float32
-            
-            self.model = AutoModelForCausalLM.from_pretrained(
-                model_name,
-                **model_kwargs
-            )
-            
-            if not load_in_8bit:
-                self.model.to(self.device)
-            
-            # Optimize model for inference
-            self.model = optimize_model_for_inference(self.model, self.device)
-            
-            # Clear GPU cache after loading
-            clear_gpu_cache(self.device)
-            
-            if self.log_memory:
-                log_memory(self.device, "[After Load Orchestrator] ")
-            
-            logger.info(f"Orchestrator model loaded on {self.device}")
-        
-        except Exception as e:
-            logger.error(f"Failed to load orchestrator model: {e}")
-            raise
-    
-    def _get_service(self, service_name: str) -> Any:
-        """Get or create a specialist service."""
-        # If service already exists and is loaded, return it
-        if service_name in self.services:
-            service = self.services[service_name]
-            # Check if it's a real service object (not string wrapper)
-            if service != 'file_tools_wrapper':
-                self.currently_loaded_service = service_name
-            return service
-        
-        # Auto-unload previous service if enabled
-        if self.auto_unload and self.currently_loaded_service:
-            self._unload_service(self.currently_loaded_service)
-        
-        # Lazy load services
-        service_map = {
-            'summarizer': SummarizerService,
-            'coder': CodeService,
-            'math': MathService,
-            'extractor': ExtractionService,
-            'ocr': OCRService,
-            'vision': VisionService,
-            'file_tools': 'file_tools_wrapper',  # Virtual service for file tools
-        }
-        
-        if service_name in service_map:
-            if service_map[service_name] == 'file_tools_wrapper':
-                self.services[service_name] = 'file_tools_wrapper'
-                return 'file_tools_wrapper'
-            
-            logger.info(f"Lazy loading service: {service_name}")
-            if self.log_memory:
-                log_memory(self.device, f"[Before Load {service_name}] ")
-            
-            self.services[service_name] = service_map[service_name]()
-            self.currently_loaded_service = service_name
-            
-            if self.log_memory:
-                log_memory(self.device, f"[After Load {service_name}] ")
-            
-            return self.services[service_name]
-        
-        return None
-    
-    def _unload_service(self, service_name: str) -> None:
-        """Unload a specialist service from memory."""
-        if service_name not in self.services:
-            return
-        
-        service = self.services[service_name]
-        
-        # Skip if it's a wrapper
-        if service == 'file_tools_wrapper':
-            return
-        
-        try:
-            logger.info(f"Unloading service: {service_name}")
-            if self.log_memory:
-                log_memory(self.device, f"[Before Unload {service_name}] ")
-            
-            # Call unload_model if available
-            if hasattr(service, 'unload_model'):
-                service.unload_model()
-            
-            # Remove from services dict
-            del self.services[service_name]
-            
-            if self.currently_loaded_service == service_name:
-                self.currently_loaded_service = None
-            
-            if self.log_memory:
-                log_memory(self.device, f"[After Unload {service_name}] ")
-            
-            logger.info(f"Service {service_name} unloaded successfully")
-        
-        except Exception as e:
-            logger.error(f"Error unloading service {service_name}: {e}")
-    
-    def unload_orchestrator_model(self) -> None:
-        """Unload the orchestrator model from memory."""
-        if self.model is not None:
-            logger.info("Unloading orchestrator model")
-            if self.log_memory:
-                log_memory(self.device, "[Before Unload Orchestrator] ")
-            
-            del self.model
-            del self.tokenizer
-            self.model = None
-            self.tokenizer = None
-            
-            if self.device == 'cuda':
-                torch.cuda.empty_cache()
-            elif self.device == 'mps':
-                torch.mps.empty_cache()
-            
-            if self.log_memory:
-                log_memory(self.device, "[After Unload Orchestrator] ")
-            
-            logger.info("Orchestrator model unloaded from memory")
-    
-    def unload_all_models(self) -> None:
-        """Unload all models from memory."""
-        logger.info("Unloading all models")
-        
-        # Unload orchestrator
-        self.unload_orchestrator_model()
-        
-        # Unload all services
-        service_names = list(self.services.keys())
-        for service_name in service_names:
-            self._unload_service(service_name)
-        
-        logger.info("All models unloaded")
-
+        rules_path = Path(self.orch_config.get('routing_rules', 'orchestrator/orchestration_rules.yaml'))
+        if rules_path.exists():
+            with open(rules_path, 'r') as f:
+                return yaml.safe_load(f)
+        return {}
     
     def route_request(self, user_query: str, context: Optional[Dict] = None) -> Dict:
         """
-        Route a user request to the appropriate model/tool.
+        Route user request to appropriate adapter.
         
         Args:
             user_query: User's query
-            context: Optional context (e.g., conversation history, file paths)
-        
+            context: Optional context
+            
         Returns:
-            Routing decision as dictionary
+            Routing decision
         """
-        if self.model is None:
-            self.load_orchestrator_model()
-        
-        # Construct prompt
-        prompt = f"""{self.system_prompt}
-
-User Query: {user_query}
-
-Routing Decision (JSON):"""
-        
-        try:
-            inputs = self.tokenizer(
-                prompt,
-                return_tensors="pt",
-                truncation=True,
-                max_length=2048
-            ).to(self.device)
-            
-            with torch.no_grad():
-                outputs = self.model.generate(
-                    **inputs,
-                    max_new_tokens=64,  # Reduced from 512 - routing decisions are small JSON objects
-                    temperature=0.3,
-                    top_p=0.9,
-                    do_sample=True,
-                    pad_token_id=self.tokenizer.pad_token_id,
-                    eos_token_id=self.tokenizer.eos_token_id
-                )
-            
-            response = self.tokenizer.decode(outputs[0], skip_special_tokens=True)
-            
-            # Extract JSON from response
-            json_start = response.find('{')
-            json_end = response.rfind('}') + 1
-            
-            if json_start != -1 and json_end > json_start:
-                json_str = response[json_start:json_end]
-                routing_decision = json.loads(json_str)
-                
-                logger.info(f"Routing decision: {routing_decision.get('intent', 'unknown')}")
-                return routing_decision
-            else:
-                logger.warning("Could not extract JSON from response")
-                return self._fallback_routing(user_query)
-        
-        except Exception as e:
-            logger.error(f"Error during routing: {e}")
-            return self._fallback_routing(user_query)
-    
-    def _fallback_routing(self, user_query: str) -> Dict:
-        """Fallback routing based on simple keyword matching."""
-        query_lower = user_query.lower()
-        
-        if any(word in query_lower for word in ['summarize', 'summary', 'tldr']):
-            return {'intent': 'summarize', 'routing_decision': {'model': 'summarizer', 'action': 'summarize'}}
-        elif any(word in query_lower for word in ['code', 'function', 'program', 'script']):
-            return {'intent': 'code', 'routing_decision': {'model': 'coder', 'action': 'generate'}}
-        elif any(word in query_lower for word in ['solve', 'calculate', 'math', 'equation']):
-            return {'intent': 'math', 'routing_decision': {'model': 'math', 'action': 'solve'}}
-        elif any(word in query_lower for word in ['ocr', 'extract text', 'read image']):
-            return {'intent': 'ocr', 'routing_decision': {'model': 'ocr', 'action': 'extract_text'}}
-        elif any(word in query_lower for word in ['classify image', 'what is in', 'identify']):
-            return {'intent': 'vision', 'routing_decision': {'model': 'vision', 'action': 'classify'}}
-        elif any(word in query_lower for word in ['hi', 'hello', 'hey', 'greetings', 'good morning', 'good afternoon', 'good evening', 'how are you', 'who are you', 'what is your name', 'tell me a joke']):
-            return {'intent': 'greeting', 'routing_decision': {'model': 'orchestrator', 'action': 'chat'}}
-        elif len(query_lower.split()) < 10 and any(word in query_lower for word in ['what', 'who', 'how', 'why']) and '?' in query_lower:
-             # Heuristic: Short questions starting with wh- words are often conversation if not specific
-             return {'intent': 'conversation', 'routing_decision': {'model': 'orchestrator', 'action': 'chat'}}
-        
-        # File operations fallback
-        elif 'list files' in query_lower or 'list directory' in query_lower or 'ls ' in query_lower:
-            path = self._extract_path(user_query)
-            return {
-                'intent': 'tool_use', 
-                'routing_decision': {
-                    'model': 'file_tools', 
-                    'action': 'list_directory',
-                    'parameters': {'path': path or '.'}
-                }
-            }
-        elif 'read file' in query_lower or 'cat ' in query_lower or 'show content' in query_lower:
-            path = self._extract_path(user_query)
-            if path:
-                return {
-                    'intent': 'tool_use', 
-                    'routing_decision': {
-                        'model': 'file_tools', 
-                        'action': 'read_file',
-                        'parameters': {'path': path}
-                    }
-                }
-        elif 'search in' in query_lower or 'find in' in query_lower or 'open the files' in query_lower or 'check the files' in query_lower:
-            # "Search for X in Y" or "Open files and find X"
-            path = self._extract_path(user_query)
-            
-            # If no path in query, try to find from context
-            if not path and hasattr(self, 'last_active_path'):
-                 path = self.last_active_path
-            
-            # If still no path, check history in context if available
-            # Note: context is passed to route_request but not directly to _fallback_routing in current signature
-            # We need to update the signature or rely on instance state
-            
-            content_search = None
-            if 'find' in query_lower:
-                parts = user_query.split('find')
-                if len(parts) > 1:
-                    content_search = parts[1].strip().split(' in ')[0].strip()
-            elif 'fail' in query_lower:
-                content_search = 'fail'
-            
-            return {
-                'intent': 'tool_use',
-                'routing_decision': {
-                    'model': 'file_tools',
-                    'action': 'search_files',
-                    'parameters': {
-                        'directory': path or '.', 
-                        'pattern': '*',
-                        'content_search': content_search
-                    }
-                }
-            }
-                
-        else:
-            return {'intent': 'answer_question', 'routing_decision': {'model': 'extractor', 'action': 'answer'}}
-
-    def _extract_path(self, text: str) -> Optional[str]:
-        """Extract file path from text."""
-        import re
-        # Try to find quoted path first
-        quoted = re.search(r'"([^"]+)"', text)
-        if quoted:
-            return quoted.group(1)
-        
-        quoted_single = re.search(r"'([^']+)'", text)
-        if quoted_single:
-            return quoted_single.group(1)
-            
-        # Try to find path at the end of string
-        # Look for common path indicators like /, \, C:, .
-        words = text.split()
-        for word in reversed(words):
-            if '/' in word or '\\' in word or ':' in word or '.' in word:
-                return word.strip('",\'')
-        
-        return None
-
-    def route_request(self, user_query: str, context: Optional[Dict] = None) -> Dict:
-        """
-        Route a user request to the appropriate model/tool.
-        
-        Args:
-            user_query: User's query
-            context: Optional context (e.g., conversation history, file paths)
-        
-        Returns:
-            Routing decision as dictionary
-        """
-        # Extract path from query and save as last active path
+        # Extract and track file paths (preserved functionality)
         path = self._extract_path(user_query)
         if path:
             self.last_active_path = path
-            
-        # Try to recover path from history if not in query
+        
         if not path and context and 'history' in context:
-            # Look backwards in history for a path
             for item in reversed(context['history']):
                 hist_query = item.get('query', '')
                 hist_path = self._extract_path(hist_query)
@@ -466,112 +250,85 @@ Routing Decision (JSON):"""
                     self.last_active_path = hist_path
                     break
         
-        if self.model is None:
-            self.load_orchestrator_model()
+        # Use adapter selector for intelligent routing
+        selection = self.adapter_selector.select_adapter(user_query, context)
         
-        # Construct prompt
-        prompt = f"""{self.system_prompt}
-
-User Query: {user_query}
-
-Routing Decision (JSON):"""
+        # Map adapter selection to routing decision format
+        adapter_name = selection.get('adapter')
         
-        try:
-            inputs = self.tokenizer(
-                prompt,
-                return_tensors="pt",
-                truncation=True,
-                max_length=2048
-            ).to(self.device)
+        if adapter_name:
+            # Map adapter to intent and action
+            adapter_to_intent = {
+                'summary': 'summarize',
+                'code': 'code',
+                'math': 'math',
+                'ocr': 'ocr',
+                'vision': 'vision',
+                'knowledge': 'answer_question',
+            }
             
-            with torch.no_grad():
-                outputs = self.model.generate(
-                    **inputs,
-                    max_new_tokens=64,  # Reduced from 512 - routing decisions are small JSON objects
-                    temperature=0.3,
-                    top_p=0.9,
-                    do_sample=True,
-                    pad_token_id=self.tokenizer.pad_token_id,
-                    eos_token_id=self.tokenizer.eos_token_id
-                )
+            intent = adapter_to_intent.get(adapter_name, adapter_name)
             
-            response = self.tokenizer.decode(outputs[0], skip_special_tokens=True)
-            
-            # Extract JSON from response
-            json_start = response.find('{')
-            json_end = response.rfind('}') + 1
-            
-            if json_start != -1 and json_end > json_start:
-                json_str = response[json_start:json_end]
-                routing_decision = json.loads(json_str)
-                
-                logger.info(f"Routing decision: {routing_decision.get('intent', 'unknown')}")
-                return routing_decision
-            else:
-                logger.warning("Could not extract JSON from response")
-                return self._fallback_routing(user_query)
-        
-        except Exception as e:
-            logger.error(f"Error during routing: {e}")
-            return self._fallback_routing(user_query)
-    
-    def _fallback_routing(self, user_query: str) -> Dict:
-        """Fallback routing based on simple keyword matching."""
-        query_lower = user_query.lower()
-        
-        if any(word in query_lower for word in ['summarize', 'summary', 'tldr']):
-            return {'intent': 'summarize', 'routing_decision': {'model': 'summarizer', 'action': 'summarize'}}
-        elif any(word in query_lower for word in ['code', 'function', 'program', 'script']):
-            return {'intent': 'code', 'routing_decision': {'model': 'coder', 'action': 'generate'}}
-        elif any(word in query_lower for word in ['solve', 'calculate', 'math', 'equation']):
-            return {'intent': 'math', 'routing_decision': {'model': 'math', 'action': 'solve'}}
-        elif any(word in query_lower for word in ['ocr', 'extract text', 'read image']):
-            return {'intent': 'ocr', 'routing_decision': {'model': 'ocr', 'action': 'extract_text'}}
-        elif any(word in query_lower for word in ['classify image', 'what is in', 'identify']):
-            return {'intent': 'vision', 'routing_decision': {'model': 'vision', 'action': 'classify'}}
-        elif any(word in query_lower for word in ['hi', 'hello', 'hey', 'greetings', 'good morning', 'good afternoon', 'good evening', 'how are you', 'who are you', 'what is your name', 'tell me a joke']):
-            return {'intent': 'greeting', 'routing_decision': {'model': 'orchestrator', 'action': 'chat'}}
-        elif len(query_lower.split()) < 10 and any(word in query_lower for word in ['what', 'who', 'how', 'why']) and '?' in query_lower:
-             # Heuristic: Short questions starting with wh- words are often conversation if not specific
-             return {'intent': 'conversation', 'routing_decision': {'model': 'orchestrator', 'action': 'chat'}}
-        
-        # File operations fallback
-        elif 'list files' in query_lower or 'list directory' in query_lower or 'ls ' in query_lower:
-            path = self._extract_path(user_query)
             return {
-                'intent': 'tool_use', 
+                'intent': intent,
+                'adapter': adapter_name,
+                'confidence': selection.get('confidence', 0.5),
+                'method': selection.get('method', 'unknown'),
                 'routing_decision': {
-                    'model': 'file_tools', 
-                    'action': 'list_directory',
-                    'parameters': {'path': path or '.'}
+                    'model': adapter_name,
+                    'action': self._get_action_for_adapter(adapter_name),
+                    'parameters': {}
                 }
             }
-        elif 'read file' in query_lower or 'cat ' in query_lower or 'show content' in query_lower:
+        else:
+            # No specific adapter needed - use fallback routing
+            return self._fallback_routing(user_query)
+    
+    def _get_action_for_adapter(self, adapter_name: str) -> str:
+        """Get default action for adapter."""
+        action_map = {
+            'summary': 'summarize',
+            'code': 'generate',
+            'math': 'solve',
+            'ocr': 'extract_text',
+            'vision': 'classify',
+            'knowledge': 'answer',
+        }
+        return action_map.get(adapter_name, 'process')
+    
+    def _fallback_routing(self, user_query: str) -> Dict:
+        """Fallback routing based on keyword matching (preserved)."""
+        query_lower = user_query.lower()
+        
+        # File operations
+        if 'list files' in query_lower or 'list directory' in query_lower:
+            path = self._extract_path(user_query) or '.'
+            return {
+                'intent': 'tool_use',
+                'routing_decision': {
+                    'model': 'file_tools',
+                    'action': 'list_directory',
+                    'parameters': {'path': path}
+                }
+            }
+        elif 'read file' in query_lower or 'cat ' in query_lower:
             path = self._extract_path(user_query)
             if path:
                 return {
-                    'intent': 'tool_use', 
+                    'intent': 'tool_use',
                     'routing_decision': {
-                        'model': 'file_tools', 
+                        'model': 'file_tools',
                         'action': 'read_file',
                         'parameters': {'path': path}
                     }
                 }
-        elif 'search in' in query_lower or 'find in' in query_lower or 'open the files' in query_lower or 'check the files' in query_lower:
-            # "Search for X in Y" or "Open files and find X"
-            path = self._extract_path(user_query)
-            
-            # If no path in query, try to find from context
-            if not path and hasattr(self, 'last_active_path'):
-                 path = self.last_active_path
-            
+        elif 'search in' in query_lower or 'find in' in query_lower:
+            path = self._extract_path(user_query) or getattr(self, 'last_active_path', '.')
             content_search = None
             if 'find' in query_lower:
                 parts = user_query.split('find')
                 if len(parts) > 1:
                     content_search = parts[1].strip().split(' in ')[0].strip()
-            elif 'fail' in query_lower:
-                content_search = 'fail'
             
             return {
                 'intent': 'tool_use',
@@ -579,43 +336,81 @@ Routing Decision (JSON):"""
                     'model': 'file_tools',
                     'action': 'search_files',
                     'parameters': {
-                        'directory': path or '.', 
+                        'directory': path,
                         'pattern': '*',
                         'content_search': content_search
                     }
                 }
             }
-                
+        
+        # Greetings/conversation
+        elif any(word in query_lower for word in ['hi', 'hello', 'hey', 'greetings']):
+            return {
+                'intent': 'greeting',
+                'routing_decision': {
+                    'model': 'orchestrator',
+                    'action': 'chat',
+                    'parameters': {}
+                }
+            }
+        
+        # Default to knowledge/QA
         else:
-            return {'intent': 'answer_question', 'routing_decision': {'model': 'extractor', 'action': 'answer'}}
-
+            return {
+                'intent': 'answer_question',
+                'adapter': 'knowledge',
+                'routing_decision': {
+                    'model': 'knowledge',
+                    'action': 'answer',
+                    'parameters': {}
+                }
+            }
+    
+    def _extract_path(self, text: str) -> Optional[str]:
+        """Extract file path from text (preserved)."""
+        import re
+        quoted = re.search(r'"([^"]+)"', text)
+        if quoted:
+            return quoted.group(1)
+        
+        quoted_single = re.search(r"'([^']+)'", text)
+        if quoted_single:
+            return quoted_single.group(1)
+        
+        words = text.split()
+        for word in reversed(words):
+            if '/' in word or '\\' in word or ':' in word or '.' in word:
+                return word.strip('",\'')
+        
+        return None
+    
     def execute(self, user_query: str, context: Optional[Dict] = None) -> Dict:
         """
-        Execute a user request end-to-end.
+        Execute user request end-to-end.
         
         Args:
             user_query: User's query
             context: Optional context
-        
+            
         Returns:
             Execution result
         """
         # Route the request
-        # Route the request
         routing = self.route_request(user_query, context)
         
-        # Execute based on routing decision
+        # Execute based on routing
         if routing.get('multi_step', False):
             return self._execute_multi_step(routing, user_query, context)
         else:
             return self._execute_single_step(routing, user_query, context)
     
     def _execute_single_step(self, routing: Dict, user_query: str, context: Optional[Dict]) -> Dict:
-        """Execute a single-step request."""
+        """Execute single-step request with adapter."""
         decision = routing.get('routing_decision', {})
         model_name = decision.get('model')
         action = decision.get('action')
         parameters = decision.get('parameters', {})
+        adapter_name = routing.get('adapter')
         
         try:
             # Handle knowledge base
@@ -628,28 +423,79 @@ Routing Decision (JSON):"""
                     'result': results
                 }
             
-            # Handle specialist models
-            service = self._get_service(model_name)
-            
-            if service is None:
-                # Handle orchestrator self-execution
-                if model_name == 'orchestrator':
-                    return self._execute_orchestrator_action(action, user_query, parameters)
-                    
+            # Handle file tools
+            if model_name == 'file_tools':
+                result = self._execute_file_tool(action, parameters)
                 return {
-                    'success': False,
-                    'error': f'Unknown model: {model_name}'
+                    'success': True,
+                    'intent': routing.get('intent'),
+                    'model': model_name,
+                    'action': action,
+                    'result': result
                 }
             
-            # Execute action based on model type
-            result = self._call_service_action(service, action, user_query, parameters, context)
+            # Handle orchestrator self-execution (chat/greeting)
+            if model_name == 'orchestrator':
+                return self._execute_orchestrator_action(action, user_query, parameters)
+            
+            # Handle adapter-based execution
+            if adapter_name:
+                # For knowledge adapter, automatically search and inject KB context (RAG)
+                if adapter_name == 'knowledge':
+                    try:
+                        kb_results = self.knowledge_base.search(user_query, top_k=3)
+                        if kb_results:
+                            # Build context from search results
+                            context_texts = []
+                            for r in kb_results:
+                                text = r.get('text', '')
+                                score = r.get('score', 0)
+                                if score > 0.3 and text:  # Only include relevant results
+                                    context_texts.append(text)
+                            
+                            if context_texts:
+                                kb_context = "\n\n---\n\n".join(context_texts)
+                                # Inject into context for prompt building
+                                if context is None:
+                                    context = {}
+                                context['kb_context'] = kb_context
+                                logger.info(f"RAG: Injected {len(context_texts)} context chunks for query")
+                    except Exception as e:
+                        logger.warning(f"RAG context retrieval failed: {e}")
+                
+                # Try to load adapter
+                adapter_loaded = self.adapter_manager.load_adapter(adapter_name)
+                
+                if adapter_loaded:
+                    # Execute with adapter
+                    result = self._execute_with_adapter(adapter_name, action, user_query, parameters, context)
+                    
+                    return {
+                        'success': True,
+                        'intent': routing.get('intent'),
+                        'model': adapter_name,
+                        'adapter': adapter_name,
+                        'action': action,
+                        'result': result
+                    }
+                else:
+                    # Adapter not available - fall back to base model
+                    logger.warning(f"Adapter '{adapter_name}' not available, using base model")
+                    result = self._execute_with_base_model(adapter_name, action, user_query, parameters, context)
+                    
+                    return {
+                        'success': True,
+                        'intent': routing.get('intent'),
+                        'model': 'base_model',
+                        'adapter': None,
+                        'action': action,
+                        'result': result,
+                        'fallback': True
+                    }
             
             return {
-                'success': True,
-                'intent': routing.get('intent'),
-                'model': model_name,
-                'action': action,
-                'result': result
+                'success': False,
+                'error': f'Unknown model: {model_name}'
             }
         
         except Exception as e:
@@ -659,8 +505,105 @@ Routing Decision (JSON):"""
                 'error': str(e)
             }
     
+    def _execute_with_adapter(
+        self,
+        adapter_name: str,
+        action: str,
+        query: str,
+        parameters: Dict,
+        context: Optional[Dict]
+    ) -> Any:
+        """Execute action using loaded adapter."""
+        # Build prompt based on adapter type and action
+        prompt = self._build_adapter_prompt(adapter_name, action, query, parameters, context)
+        
+        # Run inference
+        result = self.runtime.infer(
+            prompt=prompt,
+            max_tokens=parameters.get('max_tokens', 512),
+            temperature=parameters.get('temperature', 0.7),
+            top_p=parameters.get('top_p', 0.9)
+        )
+        
+        raw_text = result.get('text', '')
+        
+        # Strip thinking tokens for clean output
+        return self._strip_thinking_tokens(raw_text)
+    
+    def _build_adapter_prompt(
+        self,
+        adapter_name: str,
+        action: str,
+        query: str,
+        parameters: Dict,
+        context: Optional[Dict]
+    ) -> str:
+        """Build prompt for adapter based on action."""
+        if adapter_name == 'summary':
+            return f"Summarize the following text concisely:\n\n{query}\n\nSummary:"
+        
+        elif adapter_name == 'code':
+            return f"Write clean, well-documented code for the following request:\n\n{query}\n\nCode:"
+        
+        elif adapter_name == 'math':
+            return f"Solve the following mathematical problem step by step:\n\n{query}\n\nSolution:"
+        
+        elif adapter_name == 'knowledge':
+            # Check for RAG context (from knowledge base search)
+            kb_context = context.get('kb_context', '') if context else ''
+            context_text = context.get('context', '') if context else ''
+            
+            # Combine RAG context with any provided context
+            full_context = kb_context or context_text
+            
+            if full_context:
+                return f"""Use the following context to answer the question. If the answer is in the context, use it. If not, say you don't have that information.
+
+Context:
+{full_context}
+
+Question: {query}
+
+Answer:"""
+            else:
+                return f"Question: {query}\n\nAnswer:"
+        
+        else:
+            return query
+    
+    def _execute_with_base_model(
+        self,
+        intended_adapter: str,
+        action: str,
+        query: str,
+        parameters: Dict,
+        context: Optional[Dict]
+    ) -> Any:
+        """Execute action using base model (fallback when adapter unavailable)."""
+        # Build prompt for adapter based on action
+        prompt_content = self._build_adapter_prompt(intended_adapter, action, query, parameters, context)
+        
+        # Construct chat messages
+        messages = [
+            {"role": "system", "content": "You are a helpful AI assistant. Answer concisely and accurately."},
+            {"role": "user", "content": prompt_content}
+        ]
+        
+        # Run inference with chat templating
+        result = self.runtime.chat(
+            messages=messages,
+            max_tokens=parameters.get('max_tokens', 512),
+            temperature=parameters.get('temperature', 0.7),
+            top_p=parameters.get('top_p', 0.9)
+        )
+        
+        raw_text = result.get('text', '')
+        
+        # Strip thinking tokens for clean output
+        return self._strip_thinking_tokens(raw_text)
+    
     def _execute_multi_step(self, routing: Dict, user_query: str, context: Optional[Dict]) -> Dict:
-        """Execute a multi-step request."""
+        """Execute multi-step request (preserved)."""
         steps = routing.get('steps', [])
         results = []
         
@@ -670,12 +613,22 @@ Routing Decision (JSON):"""
             parameters = step.get('parameters', {})
             
             try:
-                service = self._get_service(model_name)
-                result = self._call_service_action(service, action, user_query, parameters, context)
+                # Create single-step routing for this step
+                step_routing = {
+                    'intent': step.get('intent', 'unknown'),
+                    'adapter': model_name,
+                    'routing_decision': {
+                        'model': model_name,
+                        'action': action,
+                        'parameters': parameters
+                    }
+                }
+                
+                result = self._execute_single_step(step_routing, user_query, context)
                 results.append({
                     'step': step.get('step'),
                     'model': model_name,
-                    'result': result
+                    'result': result.get('result')
                 })
             except Exception as e:
                 logger.error(f"Error in step {step.get('step')}: {e}")
@@ -691,101 +644,120 @@ Routing Decision (JSON):"""
             'results': results
         }
     
-    def _call_service_action(self, service: Any, action: str, query: str, parameters: Dict, context: Optional[Dict]) -> Any:
-        """Call a specific action on a service."""
-        # Map actions to service methods
-        if action == 'summarize':
-            return service.summarize(query, **parameters)
-        elif action == 'generate':
-            return service.generate_code(query, **parameters)
-        elif action == 'solve':
-            return service.solve_problem(query, **parameters)
-        elif action == 'extract_text':
-            image_path = context.get('image_path') if context else None
-            return service.extract_text(image_path, **parameters)
-        elif action == 'classify':
-            image_path = context.get('image_path') if context else None
-            return service.classify(image_path, **parameters)
-        elif action == 'answer':
-            context_text = context.get('context', '') if context else ''
-            return service.answer_question(query, context_text, **parameters)
-        elif service == 'file_tools_wrapper':
-            return self._execute_file_tool(action, parameters)
-        else:
-            raise ValueError(f"Unknown action: {action}")
-
     def _execute_file_tool(self, action: str, parameters: Dict) -> Any:
-        """Execute a file tool action via MCP Server."""
+        """Execute file tool via MCP Server (preserved)."""
         try:
-            # Map action to tool name if necessary, or use action directly
-            # The routing rules usually map action to the tool function name
             return self.mcp_server.call_tool(action, **parameters)
         except Exception as e:
             logger.error(f"Error executing file tool {action}: {e}")
             return f"Error: {str(e)}"
-
+    
     def _execute_orchestrator_action(self, action: str, query: str, parameters: Dict) -> Dict:
-        """Execute an action using the orchestrator model itself."""
+        """Execute action using orchestrator (chat/greeting)."""
         if action == 'chat':
             response = self._generate_chat_response(query, parameters)
             return {
                 'success': True,
-                'intent': 'greeting' if 'greeting' in str(parameters) else 'conversation',
+                'intent': 'conversation',
                 'model': 'orchestrator',
                 'action': 'chat',
                 'result': response
             }
         else:
             return {'success': False, 'error': f"Unknown orchestrator action: {action}"}
-
+    
+    def _strip_thinking_tokens(self, text: str) -> str:
+        """
+        Strip thinking/reasoning tokens from model output.
+        
+        Some models (like GLM-4) include internal reasoning with <think> tags or 
+        output their chain-of-thought before the actual response. This method
+        extracts only the actual response.
+        """
+        import re
+        
+        if not text:
+            return text
+        
+        # Strip <think>...</think> blocks (GLM-4 style)
+        text = re.sub(r'<think>.*?</think>', '', text, flags=re.DOTALL)
+        
+        # Strip [THINK]...[/THINK] blocks
+        text = re.sub(r'\[THINK\].*?\[/THINK\]', '', text, flags=re.DOTALL | re.IGNORECASE)
+        
+        # Strip thinking patterns like "Okay, the user..." or "Let me think..."
+        # Only if they appear at the start of a continuation after the actual response
+        lines = text.split('\n')
+        filtered_lines = []
+        found_response = False
+        
+        for line in lines:
+            stripped = line.strip()
+            # Skip empty lines at the start
+            if not stripped and not found_response:
+                continue
+            
+            # Check for thinking patterns that indicate internal reasoning
+            thinking_patterns = [
+                r'^Okay,\s+(the\s+user|so\s+)',
+                r'^Let\s+me\s+(think|check|see)',
+                r'^Wait,\s+',
+                r'^Hmm,\s+',
+                r'^So\s+the\s+(user|assistant)',
+                r'^The\s+assistant\s+should',
+                r'^I\s+(need|should|will)\s+',
+            ]
+            
+            is_thinking = any(re.match(pattern, stripped, re.IGNORECASE) for pattern in thinking_patterns)
+            
+            if is_thinking and found_response:
+                # Stop collecting after we hit thinking content following a response
+                break
+            elif not is_thinking:
+                found_response = True
+                filtered_lines.append(line)
+        
+        result = '\n'.join(filtered_lines).strip()
+        
+        # Fallback: if we stripped everything, return original (minus think tags)
+        if not result:
+            result = text.strip()
+        
+        return result
+    
     def _generate_chat_response(self, query: str, parameters: Dict) -> str:
-        """Generate a conversational response using the orchestrator model."""
-        if self.model is None:
-            self.load_orchestrator_model()
-            
-        # Simple chat prompt
-        system_prompt = "You are a helpful, friendly AI assistant. Respond to the user's message concisely and politely."
+        """Generate conversational response using base model."""
+        # Unload any adapter for chat
+        current_adapter = self.adapter_manager.get_current_adapter()
+        if current_adapter:
+            self.adapter_manager.unload_adapter(current_adapter)
         
-        # Format prompt for TinyLlama/Chat models
-        # <|system|>\n{system}</s>\n<|user|>\n{user}</s>\n<|assistant|>
-        prompt = f"<|system|>\n{system_prompt}</s>\n<|user|>\n{query}</s>\n<|assistant|>"
+        # Simple chat prompt - be explicit about response format
+        prompt = f"You are a helpful AI assistant. Respond concisely and politely. Only output your response, no internal reasoning.\n\nUser: {query}\n\nAssistant:"
         
-        try:
-            inputs = self.tokenizer(
-                prompt,
-                return_tensors="pt",
-                truncation=True,
-                max_length=2048
-            ).to(self.device)
-            
-            with torch.no_grad():
-                outputs = self.model.generate(
-                    **inputs,
-                    max_new_tokens=96,  # Reduced from 128 for faster chat responses
-                    temperature=0.7,
-                    top_p=0.9,
-                    do_sample=True,
-                    pad_token_id=self.tokenizer.pad_token_id,
-                    eos_token_id=self.tokenizer.eos_token_id
-                )
-            
-            # Decode with special tokens to split correctly
-            full_response = self.tokenizer.decode(outputs[0], skip_special_tokens=False)
-            if "<|assistant|>" in full_response:
-                response = full_response.split("<|assistant|>")[-1]
-                response = response.replace("</s>", "").strip()
-            else:
-                # Fallback if special tokens are stripped or missing
-                response = self.tokenizer.decode(outputs[0], skip_special_tokens=True)
-                # Try to remove system/user prompt if present in decoded text (unlikely with skip_special_tokens=True but possible)
-                if system_prompt in response:
-                    response = response.replace(system_prompt, "")
-                if query in response:
-                    response = response.replace(query, "")
-                response = response.strip()
-                
-            return response
-            
-        except Exception as e:
-            logger.error(f"Error generating chat response: {e}")
-            return "I'm sorry, I couldn't generate a response at the moment."
+        result = self.runtime.infer(
+            prompt=prompt,
+            max_tokens=96,
+            temperature=0.7,
+            top_p=0.9
+        )
+        
+        raw_text = result.get('text', "I'm sorry, I couldn't generate a response.")
+        
+        # Post-process to strip thinking tokens
+        return self._strip_thinking_tokens(raw_text)
+    
+    # Preserved methods for backward compatibility
+    def load_orchestrator_model(self):
+        """Load orchestrator model (backward compatibility)."""
+        # In new system, base model is already loaded
+        logger.info("Base model already loaded (adapter system)")
+    
+    def unload_orchestrator_model(self):
+        """Unload orchestrator model (backward compatibility)."""
+        self.runtime.unload_model()
+    
+    def unload_all_models(self):
+        """Unload all models (backward compatibility)."""
+        self.runtime.unload_model()
+        logger.info("All models unloaded")

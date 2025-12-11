@@ -33,8 +33,20 @@ class AIConsole:
         console.print("[bold cyan]Initializing performance settings...[/bold cyan]")
         
         # Load config to get performance settings
+        # We need to merge system.yaml (base) and runtime.yaml (specifics)
+        config = {}
+        
+        # 1. Load system config
+        system_config_path = Path("configs/system.yaml")
+        if system_config_path.exists():
+            with open(system_config_path, 'r') as f:
+                config.update(yaml.safe_load(f))
+        
+        # 2. Load runtime config (overrides system)
         with open(config_path, 'r') as f:
-            config = yaml.safe_load(f)
+            runtime_config = yaml.safe_load(f)
+            if runtime_config:
+                config.update(runtime_config)
         
         perf_config = config.get('performance', {})
         num_threads = perf_config.get('num_threads', None)
@@ -48,8 +60,12 @@ class AIConsole:
         
         # Initialize services
         console.print("[bold green]Initializing AI system...[/bold green]")
-        self.orchestrator = OrchestratorService(config_path=config_path)
-        self.knowledge_base = DocumentIngestion(config_path=config_path)
+        # Pass the merged configuration dictionary if supported, otherwise we have a problem
+        # resulting in services reloading only partial config.
+        # Let's temporarily revert to passing config_path but we KNOW it fails.
+        # I must check if they support dict. I will pause this edit and check configs first.
+        self.orchestrator = OrchestratorService(config)
+        self.knowledge_base = DocumentIngestion(config)
         
         self.conversation_history = []
         
@@ -60,11 +76,21 @@ class AIConsole:
         help_text = """
 # Available Commands
 
-- `/help` - Show this help message
-- `/ingest <file_path>` - Ingest a document into knowledge base
+## Knowledge Base
+- `/ingest <file_path>` - Ingest a document file into knowledge base
+- `/ingest-text <text>` - Ingest raw text directly into knowledge base
+- `/ingest-dir <directory>` - Ingest all documents from a directory
 - `/search <query>` - Search the knowledge base
 - `/stats` - Show system statistics
+
+## File Operations
+- `/read <file_path>` - Read and display file contents
+- `/list [directory]` - List directory contents (default: current directory)
+
+## System
+- `/tools` - List all available MCP tools
 - `/clear` - Clear conversation history
+- `/help` - Show this help message
 - `/exit` or `/quit` - Exit the console
 
 # Usage
@@ -107,6 +133,12 @@ Simply type your question or request, and the AI will route it to the appropriat
             else:
                 self.ingest_file(args)
         
+        elif cmd == '/ingest-text':
+            if not args:
+                console.print("[red]Error: Please provide text to ingest[/red]")
+            else:
+                self.ingest_text(args)
+        
         elif cmd == '/search':
             if not args:
                 console.print("[red]Error: Please provide a search query[/red]")
@@ -115,6 +147,24 @@ Simply type your question or request, and the AI will route it to the appropriat
         
         elif cmd == '/stats':
             self.show_stats()
+        
+        elif cmd == '/ingest-dir':
+            if not args:
+                console.print("[red]Error: Please provide a directory path[/red]")
+            else:
+                self.ingest_directory(args)
+        
+        elif cmd == '/tools':
+            self.list_tools()
+        
+        elif cmd == '/read':
+            if not args:
+                console.print("[red]Error: Please provide a file path[/red]")
+            else:
+                self.read_file(args)
+        
+        elif cmd == '/list':
+            self.list_directory(args if args else ".")
         
         elif cmd == '/clear':
             self.conversation_history.clear()
@@ -147,6 +197,28 @@ Simply type your question or request, and the AI will route it to the appropriat
         
         except Exception as e:
             console.print(f"[red]Error ingesting file: {e}[/red]")
+    
+    def ingest_text(self, text: str):
+        """Ingest raw text into the knowledge base."""
+        try:
+            console.print(f"[yellow]Ingesting text ({len(text)} characters)...[/yellow]")
+            
+            result = self.knowledge_base.ingest_text(text)
+            
+            if result['success']:
+                console.print(Panel(
+                    f"✓ Text ingested successfully\n"
+                    f"Document ID: {result['doc_id']}\n"
+                    f"Chunks: {result['chunks']}\n"
+                    f"Characters: {result['characters']}",
+                    title="Ingestion Result",
+                    border_style="green"
+                ))
+            else:
+                console.print(f"[red]Error: {result.get('error')}[/red]")
+        
+        except Exception as e:
+            console.print(f"[red]Error ingesting text: {e}[/red]")
     
     def search_knowledge_base(self, query: str):
         """Search the knowledge base."""
@@ -191,6 +263,105 @@ Simply type your question or request, and the AI will route it to the appropriat
         
         except Exception as e:
             console.print(f"[red]Error getting stats: {e}[/red]")
+    
+    def ingest_directory(self, directory_path: str):
+        """Ingest all documents from a directory."""
+        try:
+            console.print(f"[yellow]Ingesting directory: {directory_path}[/yellow]")
+            
+            results = self.knowledge_base.ingest_directory(directory_path, recursive=True)
+            
+            success_count = sum(1 for r in results if r.get('success'))
+            fail_count = len(results) - success_count
+            
+            console.print(Panel(
+                f"✓ Directory ingestion complete\n"
+                f"Files processed: {len(results)}\n"
+                f"Successful: {success_count}\n"
+                f"Failed: {fail_count}",
+                title="Ingestion Result",
+                border_style="green" if fail_count == 0 else "yellow"
+            ))
+            
+            if fail_count > 0:
+                for r in results:
+                    if not r.get('success'):
+                        console.print(f"[red]  Failed: {r.get('file', 'unknown')} - {r.get('error', 'Unknown error')}[/red]")
+        
+        except Exception as e:
+            console.print(f"[red]Error ingesting directory: {e}[/red]")
+    
+    def list_tools(self):
+        """List all available MCP tools."""
+        try:
+            tools = self.orchestrator.mcp_server.list_tools()
+            
+            if tools:
+                tool_lines = []
+                for tool in tools:
+                    name = tool.get('name', 'unknown')
+                    schema = tool.get('schema', {})
+                    desc = schema.get('description', 'No description')[:60]
+                    tool_lines.append(f"• [bold cyan]{name}[/bold cyan]: {desc}")
+                
+                console.print(Panel(
+                    "\n".join(tool_lines),
+                    title=f"Available MCP Tools ({len(tools)})",
+                    border_style="cyan"
+                ))
+            else:
+                console.print("[yellow]No tools available[/yellow]")
+        
+        except Exception as e:
+            console.print(f"[red]Error listing tools: {e}[/red]")
+    
+    def read_file(self, file_path: str):
+        """Read and display file contents."""
+        try:
+            result = self.orchestrator.mcp_server.call_tool('read_file', path=file_path)
+            
+            if result:
+                # Truncate long files for display
+                content = result if len(result) <= 2000 else result[:2000] + "\n... [truncated]"
+                console.print(Panel(
+                    content,
+                    title=f"File: {file_path}",
+                    border_style="blue"
+                ))
+            else:
+                console.print("[yellow]File is empty[/yellow]")
+        
+        except Exception as e:
+            console.print(f"[red]Error reading file: {e}[/red]")
+    
+    def list_directory(self, directory_path: str):
+        """List directory contents."""
+        try:
+            result = self.orchestrator.mcp_server.call_tool('list_directory', path=directory_path)
+            
+            if result:
+                lines = []
+                for item in result:
+                    name = item.get('name', 'unknown')
+                    is_dir = item.get('is_dir', False)
+                    size = item.get('size', 0)
+                    
+                    if is_dir:
+                        lines.append(f"📁 [bold blue]{name}/[/bold blue]")
+                    else:
+                        size_str = f"{size:,} bytes" if size else ""
+                        lines.append(f"📄 {name}  [dim]{size_str}[/dim]")
+                
+                console.print(Panel(
+                    "\n".join(sorted(lines)),
+                    title=f"Directory: {directory_path} ({len(result)} items)",
+                    border_style="blue"
+                ))
+            else:
+                console.print("[yellow]Directory is empty[/yellow]")
+        
+        except Exception as e:
+            console.print(f"[red]Error listing directory: {e}[/red]")
     
     def process_query(self, query: str):
         """Process a user query."""
@@ -281,8 +452,8 @@ def main():
     parser.add_argument(
         '--config',
         type=str,
-        default='config.yaml',
-        help='Path to configuration file (default: config.yaml, use config_lowmem.yaml for low-memory systems)'
+        default='configs/runtime.yaml',
+        help='Path to configuration file (default: configs/runtime.yaml)'
     )
     
     args = parser.parse_args()

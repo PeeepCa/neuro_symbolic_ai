@@ -1,0 +1,84 @@
+# Adapter Configuration
+# Registry of available LoRA adapters
+
+adapters:
+  ocr:
+    path: "models/adapters/ocr/adapter.gguf"
+    description: "OCR specialist for text extraction from images"
+    specialty: "optical_character_recognition"
+    version: "1.0"
+    size_mb: 15.0
+    preload: false
+    priority: 3
+    
+  vision:
+    path: "models/adapters/vision/adapter.gguf"
+    description: "Vision classifier for image understanding and classification"
+    specialty: "image_classification"
+    version: "1.0"
+    size_mb: 20.0
+    preload: false
+    priority: 3
+    
+  code:
+    path: "models/adapters/code/adapter.gguf"
+    description: "Code generation and analysis specialist"
+    specialty: "code_generation"
+    version: "1.0"
+    size_mb: 25.0
+    preload: true  # Commonly used
+    priority: 1
+    
+  math:
+    path: "models/adapters/math/adapter.gguf"
+    description: "Mathematical reasoning and problem solving"
+    specialty: "mathematical_reasoning"
+    version: "1.0"
+    size_mb: 18.0
+    preload: false
+    priority: 2
+    
+  knowledge:
+    path: "models/adapters/knowledge/adapter.gguf"
+    description: "Knowledge retrieval and reasoning with RAG integration"
+    specialty: "knowledge_reasoning"
+    version: "1.0"
+    size_mb: 22.0
+    preload: true  # Commonly used
+    priority: 1
+    
+  summary:
+    path: "models/adapters/summary/adapter.gguf"
+    description: "Text summarization specialist"
+    specialty: "summarization"
+    version: "1.0"
+    size_mb: 16.0
+    preload: false
+    priority: 2
+
+# Adapter Management Settings
+management:
+  max_loaded: 1  # Maximum adapters in memory (1 for low-memory systems)
+  auto_unload: true  # Automatically unload unused adapters
+  unload_timeout_seconds: 60  # Unload after 60s of inactivity
+  cache_adapters: true  # Cache adapter metadata
+  
+  # Memory thresholds
+  memory_threshold_mb: 6144  # Warn if memory exceeds 6GB
+  force_unload_threshold_mb: 7168  # Force unload if exceeds 7GB
+  
+  # Performance targets
+  target_load_time_ms: 50  # Target adapter load time
+  warn_load_time_ms: 100  # Warn if load time exceeds this
+
+# Adapter Selection
+selection:
+  use_reasoning: true  # Use base model for adapter selection
+  fallback_to_patterns: true  # Fall back to pattern matching
+  confidence_threshold: 0.5  # Minimum confidence for selection
+  
+  # Pattern matching weights
+  pattern_weights:
+    exact_match: 1.0
+    partial_match: 0.5
+    keyword_match: 0.3

@@ -119,3 +119,372 @@
 2025-12-09 22:27:31,560 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base/vectorstore/faiss_index.bin
 2025-12-09 22:27:31,649 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base/vectorstore/faiss_index.bin
 2025-12-09 22:27:49,813 - orchestrator.orchestrator_service - ERROR - Error during routing: Extra data: line 15 column 1 (char 395)
+2025-12-11 09:09:49,084 - runtime.runtime_llamacpp - WARNING - llama-cpp-python not installed. Install with: pip install llama-cpp-python
+2025-12-11 09:09:49,090 - orchestrator.orchestrator_service - ERROR - Base model not found: models\orchestrator
+2025-12-11 09:09:49,136 - models.embeddings.embedding_service - WARNING - Requested device 'mps' not available, using CPU
+2025-12-11 09:09:49,146 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-11 09:09:49,788 - models.embeddings.embedding_service - WARNING - Requested device 'mps' not available, using CPU
+2025-12-11 09:09:49,797 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-11 09:13:42,950 - runtime.runtime_llamacpp - WARNING - llama-cpp-python not installed. Install with: pip install llama-cpp-python
+2025-12-11 09:13:42,954 - orchestrator.orchestrator_service - ERROR - Base model not found: models\orchestrator
+2025-12-11 09:13:42,990 - models.embeddings.embedding_service - WARNING - Requested device 'mps' not available, using CPU
+2025-12-11 09:13:42,997 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-11 09:13:43,089 - models.embeddings.embedding_service - WARNING - Requested device 'mps' not available, using CPU
+2025-12-11 09:13:43,095 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-11 09:15:55,342 - orchestrator.orchestrator_service - ERROR - Base model not found: models\orchestrator
+2025-12-11 09:15:55,358 - models.embeddings.embedding_service - WARNING - Requested device 'mps' not available, using CPU
+2025-12-11 09:15:55,364 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-11 09:15:55,505 - models.embeddings.embedding_service - WARNING - Requested device 'mps' not available, using CPU
+2025-12-11 09:15:55,511 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-11 09:16:24,599 - runtime.runtime_llamacpp - ERROR - Base model not loaded
+2025-12-11 09:16:24,600 - orchestrator.adapter_manager - ERROR - Failed to load adapter 'knowledge'
+2025-12-11 09:16:24,600 - orchestrator.orchestrator_service - WARNING - Adapter 'knowledge' not available, using base model
+2025-12-11 09:18:24,284 - root - INFO - Logging system initialized
+2025-12-11 09:18:24,299 - orchestrator.orchestrator_service - INFO - Using legacy single-file configuration
+2025-12-11 09:18:24,310 - runtime.runtime_auto - INFO - Hardware detected: HardwareInfo(platform=Windows, cuda=False, mps=False, arc=False, cpu_count=8, memory_gb=31.6)
+2025-12-11 09:18:24,310 - runtime.unified_inference - INFO - Initializing unified inference API
+2025-12-11 09:18:24,310 - runtime.unified_inference - INFO - Hardware: HardwareInfo(platform=Windows, cuda=False, mps=False, arc=False, cpu_count=8, memory_gb=31.6)
+2025-12-11 09:18:24,318 - runtime.runtime_auto - INFO - Hardware detected: HardwareInfo(platform=Windows, cuda=False, mps=False, arc=False, cpu_count=8, memory_gb=31.6)
+2025-12-11 09:18:24,319 - runtime.runtime_auto - INFO - No GPU detected - using llama.cpp CPU runtime
+2025-12-11 09:18:24,321 - runtime.runtime_auto - INFO - Initializing llama.cpp runtime for CPU
+2025-12-11 09:18:24,322 - runtime.runtime_llamacpp - WARNING - llama-cpp-python not installed. Install with: pip install llama-cpp-python
+2025-12-11 09:18:24,322 - runtime.unified_inference - INFO - Runtime initialized: llama.cpp
+2025-12-11 09:18:24,326 - orchestrator.adapter_manager - INFO - Loaded 6 adapters from registry
+2025-12-11 09:18:24,326 - orchestrator.orchestrator_service - ERROR - Base model not found: models\orchestrator
+2025-12-11 09:18:24,326 - orchestrator.orchestrator_service - INFO - Please download or convert base model. See MIGRATION.md
+2025-12-11 09:18:24,342 - models.embeddings.embedding_service - WARNING - Requested device 'mps' not available, using CPU
+2025-12-11 09:18:24,342 - models.embeddings.embedding_service - INFO - EmbeddingService initialized
+2025-12-11 09:18:24,347 - knowledge_base.vectorstore - INFO - VectorStore initialized
+2025-12-11 09:18:24,347 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-11 09:18:24,348 - knowledge_base.vectorstore - INFO - Created FAISS index: IndexFlatL2 (dimension=384)
+2025-12-11 09:18:24,348 - knowledge_base.ingest - INFO - DocumentIngestion initialized
+2025-12-11 09:18:24,354 - mcp_server.server - INFO - Registered tool: delete_file
+2025-12-11 09:18:24,354 - mcp_server.server - INFO - Registered tool: list_directory
+2025-12-11 09:18:24,354 - mcp_server.server - INFO - Registered tool: read_file
+2025-12-11 09:18:24,354 - mcp_server.server - INFO - Registered tool: search_files
+2025-12-11 09:18:24,354 - mcp_server.server - INFO - Registered tool: write_file
+2025-12-11 09:18:24,354 - mcp_server.server - INFO - Loaded tools from file_tools
+2025-12-11 09:18:24,423 - mcp_server.server - INFO - Registered tool: download_file
+2025-12-11 09:18:24,423 - mcp_server.server - INFO - Registered tool: fetch_webpage
+2025-12-11 09:18:24,423 - mcp_server.server - INFO - Registered tool: http_get
+2025-12-11 09:18:24,423 - mcp_server.server - INFO - Registered tool: http_post
+2025-12-11 09:18:24,424 - mcp_server.server - INFO - Loaded tools from http_tools
+2025-12-11 09:18:24,433 - mcp_server.server - INFO - Registered tool: create_sqlite_table
+2025-12-11 09:18:24,433 - mcp_server.server - INFO - Registered tool: get_sqlite_schema
+2025-12-11 09:18:24,433 - mcp_server.server - INFO - Registered tool: insert_sqlite_data
+2025-12-11 09:18:24,434 - mcp_server.server - INFO - Registered tool: query_sqlite
+2025-12-11 09:18:24,434 - mcp_server.server - INFO - Loaded tools from db_tools
+2025-12-11 09:18:24,434 - mcp_server.server - INFO - MCPServer initialized with 13 tools
+2025-12-11 09:18:24,434 - orchestrator.orchestrator_service - INFO - OrchestratorService initialized with adapter system
+2025-12-11 09:18:24,446 - models.embeddings.embedding_service - WARNING - Requested device 'mps' not available, using CPU
+2025-12-11 09:18:24,446 - models.embeddings.embedding_service - INFO - EmbeddingService initialized
+2025-12-11 09:18:24,451 - knowledge_base.vectorstore - INFO - VectorStore initialized
+2025-12-11 09:18:24,451 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-11 09:18:24,451 - knowledge_base.vectorstore - INFO - Created FAISS index: IndexFlatL2 (dimension=384)
+2025-12-11 09:18:24,451 - knowledge_base.ingest - INFO - DocumentIngestion initialized
+2025-12-11 09:19:24,964 - root - INFO - Logging system initialized
+2025-12-11 09:19:24,983 - orchestrator.orchestrator_service - INFO - Using legacy single-file configuration
+2025-12-11 09:19:24,991 - runtime.runtime_auto - INFO - Hardware detected: HardwareInfo(platform=Windows, cuda=False, mps=False, arc=False, cpu_count=8, memory_gb=31.6)
+2025-12-11 09:19:24,992 - runtime.unified_inference - INFO - Initializing unified inference API
+2025-12-11 09:19:24,992 - runtime.unified_inference - INFO - Hardware: HardwareInfo(platform=Windows, cuda=False, mps=False, arc=False, cpu_count=8, memory_gb=31.6)
+2025-12-11 09:19:25,001 - runtime.runtime_auto - INFO - Hardware detected: HardwareInfo(platform=Windows, cuda=False, mps=False, arc=False, cpu_count=8, memory_gb=31.6)
+2025-12-11 09:19:25,001 - runtime.runtime_auto - INFO - No GPU detected - using llama.cpp CPU runtime
+2025-12-11 09:19:25,004 - runtime.runtime_auto - INFO - Initializing llama.cpp runtime for CPU
+2025-12-11 09:19:25,004 - runtime.runtime_llamacpp - WARNING - llama-cpp-python not installed. Install with: pip install llama-cpp-python
+2025-12-11 09:19:25,005 - runtime.unified_inference - INFO - Runtime initialized: llama.cpp
+2025-12-11 09:19:25,009 - orchestrator.adapter_manager - INFO - Loaded 6 adapters from registry
+2025-12-11 09:19:25,009 - orchestrator.orchestrator_service - INFO - Loading base model: models\base\tinyllama-1.1b\model.gguf
+2025-12-11 09:19:25,009 - runtime.unified_inference - INFO - Loading base model: models\base\tinyllama-1.1b\model.gguf
+2025-12-11 09:19:25,009 - runtime.runtime_llamacpp - ERROR - llama-cpp-python not available
+2025-12-11 09:19:25,009 - orchestrator.orchestrator_service - ERROR - Failed to load base model
+2025-12-11 09:19:25,029 - models.embeddings.embedding_service - WARNING - Requested device 'mps' not available, using CPU
+2025-12-11 09:19:25,029 - models.embeddings.embedding_service - INFO - EmbeddingService initialized
+2025-12-11 09:19:25,035 - knowledge_base.vectorstore - INFO - VectorStore initialized
+2025-12-11 09:19:25,035 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-11 09:19:25,035 - knowledge_base.vectorstore - INFO - Created FAISS index: IndexFlatL2 (dimension=384)
+2025-12-11 09:19:25,035 - knowledge_base.ingest - INFO - DocumentIngestion initialized
+2025-12-11 09:19:25,044 - mcp_server.server - INFO - Registered tool: delete_file
+2025-12-11 09:19:25,044 - mcp_server.server - INFO - Registered tool: list_directory
+2025-12-11 09:19:25,044 - mcp_server.server - INFO - Registered tool: read_file
+2025-12-11 09:19:25,044 - mcp_server.server - INFO - Registered tool: search_files
+2025-12-11 09:19:25,044 - mcp_server.server - INFO - Registered tool: write_file
+2025-12-11 09:19:25,044 - mcp_server.server - INFO - Loaded tools from file_tools
+2025-12-11 09:19:25,112 - mcp_server.server - INFO - Registered tool: download_file
+2025-12-11 09:19:25,113 - mcp_server.server - INFO - Registered tool: fetch_webpage
+2025-12-11 09:19:25,113 - mcp_server.server - INFO - Registered tool: http_get
+2025-12-11 09:19:25,113 - mcp_server.server - INFO - Registered tool: http_post
+2025-12-11 09:19:25,114 - mcp_server.server - INFO - Loaded tools from http_tools
+2025-12-11 09:19:25,147 - mcp_server.server - INFO - Registered tool: create_sqlite_table
+2025-12-11 09:19:25,147 - mcp_server.server - INFO - Registered tool: get_sqlite_schema
+2025-12-11 09:19:25,147 - mcp_server.server - INFO - Registered tool: insert_sqlite_data
+2025-12-11 09:19:25,147 - mcp_server.server - INFO - Registered tool: query_sqlite
+2025-12-11 09:19:25,147 - mcp_server.server - INFO - Loaded tools from db_tools
+2025-12-11 09:19:25,147 - mcp_server.server - INFO - MCPServer initialized with 13 tools
+2025-12-11 09:19:25,147 - orchestrator.orchestrator_service - INFO - OrchestratorService initialized with adapter system
+2025-12-11 09:19:25,161 - models.embeddings.embedding_service - WARNING - Requested device 'mps' not available, using CPU
+2025-12-11 09:19:25,161 - models.embeddings.embedding_service - INFO - EmbeddingService initialized
+2025-12-11 09:19:25,168 - knowledge_base.vectorstore - INFO - VectorStore initialized
+2025-12-11 09:19:25,168 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-11 09:19:25,168 - knowledge_base.vectorstore - INFO - Created FAISS index: IndexFlatL2 (dimension=384)
+2025-12-11 09:19:25,168 - knowledge_base.ingest - INFO - DocumentIngestion initialized
+2025-12-11 09:21:01,462 - root - INFO - Logging system initialized
+2025-12-11 09:21:01,480 - orchestrator.orchestrator_service - INFO - Using legacy single-file configuration
+2025-12-11 09:21:01,487 - runtime.runtime_auto - INFO - Hardware detected: HardwareInfo(platform=Windows, cuda=False, mps=False, arc=False, cpu_count=8, memory_gb=31.6)
+2025-12-11 09:21:01,488 - runtime.unified_inference - INFO - Initializing unified inference API
+2025-12-11 09:21:01,488 - runtime.unified_inference - INFO - Hardware: HardwareInfo(platform=Windows, cuda=False, mps=False, arc=False, cpu_count=8, memory_gb=31.6)
+2025-12-11 09:21:01,496 - runtime.runtime_auto - INFO - Hardware detected: HardwareInfo(platform=Windows, cuda=False, mps=False, arc=False, cpu_count=8, memory_gb=31.6)
+2025-12-11 09:21:01,496 - runtime.runtime_auto - INFO - No GPU detected - using llama.cpp CPU runtime
+2025-12-11 09:21:01,498 - runtime.runtime_auto - INFO - Initializing llama.cpp runtime for CPU
+2025-12-11 09:21:01,584 - runtime.runtime_llamacpp - INFO - llama-cpp-python imported successfully
+2025-12-11 09:21:01,584 - runtime.unified_inference - INFO - Runtime initialized: llama.cpp
+2025-12-11 09:21:01,588 - orchestrator.adapter_manager - INFO - Loaded 6 adapters from registry
+2025-12-11 09:21:01,588 - orchestrator.orchestrator_service - INFO - Loading base model: models\base\tinyllama-1.1b\model.gguf
+2025-12-11 09:21:01,588 - runtime.unified_inference - INFO - Loading base model: models\base\tinyllama-1.1b\model.gguf
+2025-12-11 09:21:01,589 - runtime.runtime_llamacpp - INFO - Loading base model from models\base\tinyllama-1.1b\model.gguf
+2025-12-11 09:21:01,589 - runtime.runtime_llamacpp - INFO - Config: quantization=q4_k_m, threads=4, metal=False, gpu=False
+2025-12-11 09:21:02,681 - runtime.runtime_llamacpp - INFO - Base model loaded successfully (GPU layers: 0)
+2025-12-11 09:21:02,682 - orchestrator.orchestrator_service - INFO - Base model loaded successfully
+2025-12-11 09:21:02,699 - models.embeddings.embedding_service - WARNING - Requested device 'mps' not available, using CPU
+2025-12-11 09:21:02,699 - models.embeddings.embedding_service - INFO - EmbeddingService initialized
+2025-12-11 09:21:02,706 - knowledge_base.vectorstore - INFO - VectorStore initialized
+2025-12-11 09:21:02,706 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-11 09:21:02,707 - knowledge_base.vectorstore - INFO - Created FAISS index: IndexFlatL2 (dimension=384)
+2025-12-11 09:21:02,707 - knowledge_base.ingest - INFO - DocumentIngestion initialized
+2025-12-11 09:21:02,715 - mcp_server.server - INFO - Registered tool: delete_file
+2025-12-11 09:21:02,715 - mcp_server.server - INFO - Registered tool: list_directory
+2025-12-11 09:21:02,715 - mcp_server.server - INFO - Registered tool: read_file
+2025-12-11 09:21:02,715 - mcp_server.server - INFO - Registered tool: search_files
+2025-12-11 09:21:02,715 - mcp_server.server - INFO - Registered tool: write_file
+2025-12-11 09:21:02,715 - mcp_server.server - INFO - Loaded tools from file_tools
+2025-12-11 09:21:02,783 - mcp_server.server - INFO - Registered tool: download_file
+2025-12-11 09:21:02,783 - mcp_server.server - INFO - Registered tool: fetch_webpage
+2025-12-11 09:21:02,783 - mcp_server.server - INFO - Registered tool: http_get
+2025-12-11 09:21:02,783 - mcp_server.server - INFO - Registered tool: http_post
+2025-12-11 09:21:02,783 - mcp_server.server - INFO - Loaded tools from http_tools
+2025-12-11 09:21:02,785 - mcp_server.server - INFO - Registered tool: create_sqlite_table
+2025-12-11 09:21:02,785 - mcp_server.server - INFO - Registered tool: get_sqlite_schema
+2025-12-11 09:21:02,785 - mcp_server.server - INFO - Registered tool: insert_sqlite_data
+2025-12-11 09:21:02,785 - mcp_server.server - INFO - Registered tool: query_sqlite
+2025-12-11 09:21:02,785 - mcp_server.server - INFO - Loaded tools from db_tools
+2025-12-11 09:21:02,785 - mcp_server.server - INFO - MCPServer initialized with 13 tools
+2025-12-11 09:21:02,785 - orchestrator.orchestrator_service - INFO - OrchestratorService initialized with adapter system
+2025-12-11 09:21:02,794 - models.embeddings.embedding_service - WARNING - Requested device 'mps' not available, using CPU
+2025-12-11 09:21:02,794 - models.embeddings.embedding_service - INFO - EmbeddingService initialized
+2025-12-11 09:21:02,799 - knowledge_base.vectorstore - INFO - VectorStore initialized
+2025-12-11 09:21:02,799 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-11 09:21:02,799 - knowledge_base.vectorstore - INFO - Created FAISS index: IndexFlatL2 (dimension=384)
+2025-12-11 09:21:02,799 - knowledge_base.ingest - INFO - DocumentIngestion initialized
+2025-12-11 09:23:04,347 - root - INFO - Logging system initialized
+2025-12-11 09:23:04,362 - orchestrator.orchestrator_service - INFO - Using legacy single-file configuration
+2025-12-11 09:23:04,370 - runtime.runtime_auto - INFO - Hardware detected: HardwareInfo(platform=Windows, cuda=False, mps=False, arc=False, cpu_count=8, memory_gb=31.6)
+2025-12-11 09:23:04,371 - runtime.unified_inference - INFO - Initializing unified inference API
+2025-12-11 09:23:04,371 - runtime.unified_inference - INFO - Hardware: HardwareInfo(platform=Windows, cuda=False, mps=False, arc=False, cpu_count=8, memory_gb=31.6)
+2025-12-11 09:23:04,378 - runtime.runtime_auto - INFO - Hardware detected: HardwareInfo(platform=Windows, cuda=False, mps=False, arc=False, cpu_count=8, memory_gb=31.6)
+2025-12-11 09:23:04,378 - runtime.runtime_auto - INFO - No GPU detected - using llama.cpp CPU runtime
+2025-12-11 09:23:04,380 - runtime.runtime_auto - INFO - Initializing llama.cpp runtime for CPU
+2025-12-11 09:23:04,429 - runtime.runtime_llamacpp - INFO - llama-cpp-python imported successfully
+2025-12-11 09:23:04,430 - runtime.unified_inference - INFO - Runtime initialized: llama.cpp
+2025-12-11 09:23:04,433 - orchestrator.adapter_manager - INFO - Loaded 6 adapters from registry
+2025-12-11 09:23:04,433 - orchestrator.orchestrator_service - INFO - Loading base model: models\base\tinyllama-1.1b\model.gguf
+2025-12-11 09:23:04,434 - runtime.unified_inference - INFO - Loading base model: models\base\tinyllama-1.1b\model.gguf
+2025-12-11 09:23:04,434 - runtime.runtime_llamacpp - INFO - Loading base model from models\base\tinyllama-1.1b\model.gguf
+2025-12-11 09:23:04,434 - runtime.runtime_llamacpp - INFO - Config: quantization=q4_k_m, threads=4, metal=False, gpu=False
+2025-12-11 09:23:05,382 - runtime.runtime_llamacpp - INFO - Base model loaded successfully (GPU layers: 0)
+2025-12-11 09:23:05,383 - orchestrator.orchestrator_service - INFO - Base model loaded successfully
+2025-12-11 09:23:05,411 - models.embeddings.embedding_service - WARNING - Requested device 'mps' not available, using CPU
+2025-12-11 09:23:05,411 - models.embeddings.embedding_service - INFO - EmbeddingService initialized
+2025-12-11 09:23:05,418 - knowledge_base.vectorstore - INFO - VectorStore initialized
+2025-12-11 09:23:05,418 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-11 09:23:05,419 - knowledge_base.vectorstore - INFO - Created FAISS index: IndexFlatL2 (dimension=384)
+2025-12-11 09:23:05,419 - knowledge_base.ingest - INFO - DocumentIngestion initialized
+2025-12-11 09:23:05,428 - mcp_server.server - INFO - Registered tool: delete_file
+2025-12-11 09:23:05,429 - mcp_server.server - INFO - Registered tool: list_directory
+2025-12-11 09:23:05,429 - mcp_server.server - INFO - Registered tool: read_file
+2025-12-11 09:23:05,429 - mcp_server.server - INFO - Registered tool: search_files
+2025-12-11 09:23:05,429 - mcp_server.server - INFO - Registered tool: write_file
+2025-12-11 09:23:05,429 - mcp_server.server - INFO - Loaded tools from file_tools
+2025-12-11 09:23:05,507 - mcp_server.server - INFO - Registered tool: download_file
+2025-12-11 09:23:05,508 - mcp_server.server - INFO - Registered tool: fetch_webpage
+2025-12-11 09:23:05,508 - mcp_server.server - INFO - Registered tool: http_get
+2025-12-11 09:23:05,508 - mcp_server.server - INFO - Registered tool: http_post
+2025-12-11 09:23:05,508 - mcp_server.server - INFO - Loaded tools from http_tools
+2025-12-11 09:23:05,510 - mcp_server.server - INFO - Registered tool: create_sqlite_table
+2025-12-11 09:23:05,511 - mcp_server.server - INFO - Registered tool: get_sqlite_schema
+2025-12-11 09:23:05,511 - mcp_server.server - INFO - Registered tool: insert_sqlite_data
+2025-12-11 09:23:05,511 - mcp_server.server - INFO - Registered tool: query_sqlite
+2025-12-11 09:23:05,511 - mcp_server.server - INFO - Loaded tools from db_tools
+2025-12-11 09:23:05,511 - mcp_server.server - INFO - MCPServer initialized with 13 tools
+2025-12-11 09:23:05,511 - orchestrator.orchestrator_service - INFO - OrchestratorService initialized with adapter system
+2025-12-11 09:23:05,525 - models.embeddings.embedding_service - WARNING - Requested device 'mps' not available, using CPU
+2025-12-11 09:23:05,525 - models.embeddings.embedding_service - INFO - EmbeddingService initialized
+2025-12-11 09:23:05,530 - knowledge_base.vectorstore - INFO - VectorStore initialized
+2025-12-11 09:23:05,530 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-11 09:23:05,530 - knowledge_base.vectorstore - INFO - Created FAISS index: IndexFlatL2 (dimension=384)
+2025-12-11 09:23:05,530 - knowledge_base.ingest - INFO - DocumentIngestion initialized
+2025-12-11 09:23:06,452 - orchestrator.adapter_selector - INFO - Selected adapter 'ocr' with confidence 0.90
+2025-12-11 09:23:06,453 - runtime.runtime_llamacpp - ERROR - Adapter file not found: models\adapters\ocr\adapter.gguf
+2025-12-11 09:23:06,453 - orchestrator.adapter_manager - ERROR - Failed to load adapter 'ocr'
+2025-12-11 09:23:06,453 - orchestrator.orchestrator_service - WARNING - Adapter 'ocr' not available, using base model
+2025-12-11 09:23:06,453 - orchestrator.orchestrator_service - ERROR - Error executing request: 'OrchestratorService' object has no attribute '_execute_with_base_model'
+2025-12-11 09:24:12,009 - root - INFO - Logging system initialized
+2025-12-11 09:24:12,029 - orchestrator.orchestrator_service - INFO - Using legacy single-file configuration
+2025-12-11 09:24:12,038 - runtime.runtime_auto - INFO - Hardware detected: HardwareInfo(platform=Windows, cuda=False, mps=False, arc=False, cpu_count=8, memory_gb=31.6)
+2025-12-11 09:24:12,038 - runtime.unified_inference - INFO - Initializing unified inference API
+2025-12-11 09:24:12,038 - runtime.unified_inference - INFO - Hardware: HardwareInfo(platform=Windows, cuda=False, mps=False, arc=False, cpu_count=8, memory_gb=31.6)
+2025-12-11 09:24:12,046 - runtime.runtime_auto - INFO - Hardware detected: HardwareInfo(platform=Windows, cuda=False, mps=False, arc=False, cpu_count=8, memory_gb=31.6)
+2025-12-11 09:24:12,047 - runtime.runtime_auto - INFO - No GPU detected - using llama.cpp CPU runtime
+2025-12-11 09:24:12,049 - runtime.runtime_auto - INFO - Initializing llama.cpp runtime for CPU
+2025-12-11 09:24:12,099 - runtime.runtime_llamacpp - INFO - llama-cpp-python imported successfully
+2025-12-11 09:24:12,099 - runtime.unified_inference - INFO - Runtime initialized: llama.cpp
+2025-12-11 09:24:12,103 - orchestrator.adapter_manager - INFO - Loaded 6 adapters from registry
+2025-12-11 09:24:12,104 - orchestrator.orchestrator_service - INFO - Loading base model: models\base\tinyllama-1.1b\model.gguf
+2025-12-11 09:24:12,104 - runtime.unified_inference - INFO - Loading base model: models\base\tinyllama-1.1b\model.gguf
+2025-12-11 09:24:12,104 - runtime.runtime_llamacpp - INFO - Loading base model from models\base\tinyllama-1.1b\model.gguf
+2025-12-11 09:24:12,104 - runtime.runtime_llamacpp - INFO - Config: quantization=q4_k_m, threads=4, metal=False, gpu=False
+2025-12-11 09:24:13,073 - runtime.runtime_llamacpp - INFO - Base model loaded successfully (GPU layers: 0)
+2025-12-11 09:24:13,074 - orchestrator.orchestrator_service - INFO - Base model loaded successfully
+2025-12-11 09:24:13,094 - models.embeddings.embedding_service - WARNING - Requested device 'mps' not available, using CPU
+2025-12-11 09:24:13,094 - models.embeddings.embedding_service - INFO - EmbeddingService initialized
+2025-12-11 09:24:13,100 - knowledge_base.vectorstore - INFO - VectorStore initialized
+2025-12-11 09:24:13,101 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-11 09:24:13,101 - knowledge_base.vectorstore - INFO - Created FAISS index: IndexFlatL2 (dimension=384)
+2025-12-11 09:24:13,101 - knowledge_base.ingest - INFO - DocumentIngestion initialized
+2025-12-11 09:24:13,110 - mcp_server.server - INFO - Registered tool: delete_file
+2025-12-11 09:24:13,110 - mcp_server.server - INFO - Registered tool: list_directory
+2025-12-11 09:24:13,110 - mcp_server.server - INFO - Registered tool: read_file
+2025-12-11 09:24:13,111 - mcp_server.server - INFO - Registered tool: search_files
+2025-12-11 09:24:13,111 - mcp_server.server - INFO - Registered tool: write_file
+2025-12-11 09:24:13,111 - mcp_server.server - INFO - Loaded tools from file_tools
+2025-12-11 09:24:13,184 - mcp_server.server - INFO - Registered tool: download_file
+2025-12-11 09:24:13,184 - mcp_server.server - INFO - Registered tool: fetch_webpage
+2025-12-11 09:24:13,184 - mcp_server.server - INFO - Registered tool: http_get
+2025-12-11 09:24:13,184 - mcp_server.server - INFO - Registered tool: http_post
+2025-12-11 09:24:13,184 - mcp_server.server - INFO - Loaded tools from http_tools
+2025-12-11 09:24:13,186 - mcp_server.server - INFO - Registered tool: create_sqlite_table
+2025-12-11 09:24:13,186 - mcp_server.server - INFO - Registered tool: get_sqlite_schema
+2025-12-11 09:24:13,187 - mcp_server.server - INFO - Registered tool: insert_sqlite_data
+2025-12-11 09:24:13,187 - mcp_server.server - INFO - Registered tool: query_sqlite
+2025-12-11 09:24:13,187 - mcp_server.server - INFO - Loaded tools from db_tools
+2025-12-11 09:24:13,187 - mcp_server.server - INFO - MCPServer initialized with 13 tools
+2025-12-11 09:24:13,187 - orchestrator.orchestrator_service - INFO - OrchestratorService initialized with adapter system
+2025-12-11 09:24:13,196 - models.embeddings.embedding_service - WARNING - Requested device 'mps' not available, using CPU
+2025-12-11 09:24:13,196 - models.embeddings.embedding_service - INFO - EmbeddingService initialized
+2025-12-11 09:24:13,202 - knowledge_base.vectorstore - INFO - VectorStore initialized
+2025-12-11 09:24:13,202 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-11 09:24:13,202 - knowledge_base.vectorstore - INFO - Created FAISS index: IndexFlatL2 (dimension=384)
+2025-12-11 09:24:13,203 - knowledge_base.ingest - INFO - DocumentIngestion initialized
+2025-12-11 09:24:18,053 - orchestrator.adapter_selector - INFO - Selected adapter 'ocr' with confidence 0.90
+2025-12-11 09:24:18,054 - runtime.runtime_llamacpp - ERROR - Adapter file not found: models\adapters\ocr\adapter.gguf
+2025-12-11 09:24:18,054 - orchestrator.adapter_manager - ERROR - Failed to load adapter 'ocr'
+2025-12-11 09:24:18,054 - orchestrator.orchestrator_service - WARNING - Adapter 'ocr' not available, using base model
+2025-12-11 09:24:18,054 - orchestrator.orchestrator_service - INFO - Fallback execution prompt: How are you?
+2025-12-11 09:24:18,533 - orchestrator.orchestrator_service - INFO - Fallback execution result: ' Can you provide me with some information on the historical and cultural significance of the Ganges River in India?'
+2025-12-11 09:27:17,882 - models.embeddings.embedding_service - WARNING - Requested device 'mps' not available, using CPU
+2025-12-11 09:27:17,888 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-11 09:27:17,978 - models.embeddings.embedding_service - WARNING - Requested device 'mps' not available, using CPU
+2025-12-11 09:27:17,983 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-11 09:27:22,997 - runtime.runtime_llamacpp - ERROR - Adapter file not found: models\adapters\ocr\adapter.gguf
+2025-12-11 09:27:22,998 - orchestrator.adapter_manager - ERROR - Failed to load adapter 'ocr'
+2025-12-11 09:27:22,998 - orchestrator.orchestrator_service - WARNING - Adapter 'ocr' not available, using base model
+2025-12-11 09:27:55,404 - runtime.runtime_llamacpp - ERROR - Adapter file not found: models\adapters\ocr\adapter.gguf
+2025-12-11 09:27:55,404 - orchestrator.adapter_manager - ERROR - Failed to load adapter 'ocr'
+2025-12-11 09:27:55,405 - orchestrator.orchestrator_service - WARNING - Adapter 'ocr' not available, using base model
+2025-12-11 09:32:11,248 - runtime.runtime_llamacpp - ERROR - Adapter file not found: models\adapters\knowledge\adapter.gguf
+2025-12-11 09:32:11,248 - orchestrator.adapter_manager - ERROR - Failed to load adapter 'knowledge'
+2025-12-11 09:32:11,249 - orchestrator.orchestrator_service - WARNING - Adapter 'knowledge' not available, using base model
+2025-12-11 09:41:25,883 - models.embeddings.embedding_service - WARNING - Requested device 'mps' not available, using CPU
+2025-12-11 09:41:25,890 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-11 09:41:26,075 - models.embeddings.embedding_service - WARNING - Requested device 'mps' not available, using CPU
+2025-12-11 09:41:26,081 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-11 09:41:31,741 - runtime.runtime_llamacpp - ERROR - Adapter file not found: models\adapters\ocr\adapter.gguf
+2025-12-11 09:41:31,742 - orchestrator.adapter_manager - ERROR - Failed to load adapter 'ocr'
+2025-12-11 09:41:31,743 - orchestrator.orchestrator_service - WARNING - Adapter 'ocr' not available, using base model
+2025-12-11 09:41:40,406 - runtime.runtime_llamacpp - ERROR - Adapter file not found: models\adapters\ocr\adapter.gguf
+2025-12-11 09:41:40,406 - orchestrator.adapter_manager - ERROR - Failed to load adapter 'ocr'
+2025-12-11 09:41:40,407 - orchestrator.orchestrator_service - WARNING - Adapter 'ocr' not available, using base model
+2025-12-11 09:42:16,234 - runtime.runtime_llamacpp - ERROR - Adapter file not found: models\adapters\ocr\adapter.gguf
+2025-12-11 09:42:16,235 - orchestrator.adapter_manager - ERROR - Failed to load adapter 'ocr'
+2025-12-11 09:42:16,235 - orchestrator.orchestrator_service - WARNING - Adapter 'ocr' not available, using base model
+2025-12-11 09:42:37,468 - runtime.runtime_llamacpp - ERROR - Adapter file not found: models\adapters\code\adapter.gguf
+2025-12-11 09:42:37,469 - orchestrator.adapter_manager - ERROR - Failed to load adapter 'code'
+2025-12-11 09:42:37,469 - orchestrator.orchestrator_service - WARNING - Adapter 'code' not available, using base model
+2025-12-11 09:43:03,378 - runtime.runtime_llamacpp - ERROR - Adapter file not found: models\adapters\ocr\adapter.gguf
+2025-12-11 09:43:03,379 - orchestrator.adapter_manager - ERROR - Failed to load adapter 'ocr'
+2025-12-11 09:43:03,379 - orchestrator.orchestrator_service - WARNING - Adapter 'ocr' not available, using base model
+2025-12-11 09:43:45,285 - runtime.runtime_llamacpp - ERROR - Adapter file not found: models\adapters\ocr\adapter.gguf
+2025-12-11 09:43:45,286 - orchestrator.adapter_manager - ERROR - Failed to load adapter 'ocr'
+2025-12-11 09:43:45,286 - orchestrator.orchestrator_service - WARNING - Adapter 'ocr' not available, using base model
+2025-12-11 09:50:42,445 - models.embeddings.embedding_service - WARNING - Requested device 'mps' not available, using CPU
+2025-12-11 09:50:42,452 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-11 09:50:42,605 - models.embeddings.embedding_service - WARNING - Requested device 'mps' not available, using CPU
+2025-12-11 09:50:42,610 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-11 09:52:16,412 - runtime.runtime_llamacpp - ERROR - Adapter file not found: ocr
+2025-12-11 09:52:16,413 - orchestrator.adapter_manager - ERROR - Failed to load adapter 'ocr'
+2025-12-11 09:52:16,413 - orchestrator.orchestrator_service - WARNING - Adapter 'ocr' not available, using base model
+2025-12-11 09:52:57,767 - runtime.runtime_llamacpp - ERROR - Adapter file not found: ocr
+2025-12-11 09:52:57,767 - orchestrator.adapter_manager - ERROR - Failed to load adapter 'ocr'
+2025-12-11 09:52:57,768 - orchestrator.orchestrator_service - WARNING - Adapter 'ocr' not available, using base model
+2025-12-11 09:53:58,041 - models.embeddings.embedding_service - WARNING - Requested device 'mps' not available, using CPU
+2025-12-11 09:53:58,049 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-11 09:53:58,167 - models.embeddings.embedding_service - WARNING - Requested device 'mps' not available, using CPU
+2025-12-11 09:53:58,173 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-11 09:54:03,440 - runtime.runtime_llamacpp - ERROR - Adapter file not found: ocr
+2025-12-11 09:54:03,440 - orchestrator.adapter_manager - ERROR - Failed to load adapter 'ocr'
+2025-12-11 09:54:03,440 - orchestrator.orchestrator_service - WARNING - Adapter 'ocr' not available, using base model
+2025-12-11 09:57:22,479 - models.embeddings.embedding_service - WARNING - Requested device 'mps' not available, using CPU
+2025-12-11 09:57:22,485 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-11 09:57:22,592 - models.embeddings.embedding_service - WARNING - Requested device 'mps' not available, using CPU
+2025-12-11 09:57:22,598 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-11 09:57:26,637 - runtime.runtime_llamacpp - ERROR - Adapter file not found: ocr
+2025-12-11 09:57:26,637 - orchestrator.adapter_manager - ERROR - Failed to load adapter 'ocr'
+2025-12-11 09:57:26,638 - orchestrator.orchestrator_service - WARNING - Adapter 'ocr' not available, using base model
+2025-12-11 09:57:45,522 - runtime.runtime_llamacpp - ERROR - Adapter file not found: ocr
+2025-12-11 09:57:45,523 - orchestrator.adapter_manager - ERROR - Failed to load adapter 'ocr'
+2025-12-11 09:57:45,523 - orchestrator.orchestrator_service - WARNING - Adapter 'ocr' not available, using base model
+2025-12-11 09:58:00,546 - runtime.runtime_llamacpp - ERROR - Adapter file not found: ocr
+2025-12-11 09:58:00,546 - orchestrator.adapter_manager - ERROR - Failed to load adapter 'ocr'
+2025-12-11 09:58:00,547 - orchestrator.orchestrator_service - WARNING - Adapter 'ocr' not available, using base model
+2025-12-11 10:06:32,368 - models.embeddings.embedding_service - WARNING - Requested device 'mps' not available, using CPU
+2025-12-11 10:06:32,374 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-11 10:06:32,456 - models.embeddings.embedding_service - WARNING - Requested device 'mps' not available, using CPU
+2025-12-11 10:06:32,461 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-11 10:08:11,145 - orchestrator.adapter_selector - WARNING - Invalid router response: 'response how are you
+response'
+2025-12-11 10:08:11,147 - runtime.runtime_llamacpp - ERROR - Adapter file not found: knowledge
+2025-12-11 10:08:11,147 - orchestrator.adapter_manager - ERROR - Failed to load adapter 'knowledge'
+2025-12-11 10:08:11,147 - orchestrator.orchestrator_service - WARNING - Adapter 'knowledge' not available, using base model
+2025-12-11 10:11:45,950 - models.embeddings.embedding_service - WARNING - Requested device 'mps' not available, using CPU
+2025-12-11 10:11:45,956 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-11 10:11:46,085 - models.embeddings.embedding_service - WARNING - Requested device 'mps' not available, using CPU
+2025-12-11 10:11:46,093 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-11 10:13:06,004 - orchestrator.adapter_selector - WARNING - Invalid router response: 'answer: 'i am fine, thank you.''
+2025-12-11 10:13:06,009 - runtime.runtime_llamacpp - ERROR - Adapter file not found: knowledge
+2025-12-11 10:13:06,009 - orchestrator.adapter_manager - ERROR - Failed to load adapter 'knowledge'
+2025-12-11 10:13:06,009 - orchestrator.orchestrator_service - WARNING - Adapter 'knowledge' not available, using base model
+2025-12-11 10:16:26,321 - models.embeddings.embedding_service - WARNING - Requested device 'mps' not available, using CPU
+2025-12-11 10:16:26,328 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-11 10:16:26,422 - models.embeddings.embedding_service - WARNING - Requested device 'mps' not available, using CPU
+2025-12-11 10:16:26,428 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-11 10:16:51,693 - runtime.runtime_llamacpp - ERROR - Adapter file not found: knowledge
+2025-12-11 10:16:51,694 - orchestrator.adapter_manager - ERROR - Failed to load adapter 'knowledge'
+2025-12-11 10:16:51,694 - orchestrator.orchestrator_service - WARNING - Adapter 'knowledge' not available, using base model
+2025-12-11 11:37:36,208 - models.embeddings.embedding_service - WARNING - Requested device 'cpu' not available, using CPU
+2025-12-11 11:38:28,673 - models.embeddings.embedding_service - WARNING - Requested device 'cpu' not available, using CPU
+2025-12-11 11:40:26,917 - models.embeddings.embedding_service - WARNING - Requested device 'cpu' not available, using CPU
+2025-12-11 11:41:11,523 - models.embeddings.embedding_service - WARNING - Requested device 'cpu' not available, using CPU
+2025-12-11 11:43:00,244 - models.embeddings.embedding_service - WARNING - Requested device 'cpu' not available, using CPU
+2025-12-11 11:45:14,517 - models.embeddings.embedding_service - WARNING - Requested device 'cpu' not available, using CPU
+2025-12-11 11:48:30,077 - models.embeddings.embedding_service - WARNING - Requested device 'cpu' not available, using CPU
+2025-12-11 11:49:59,160 - models.embeddings.embedding_service - WARNING - Requested device 'cpu' not available, using CPU
+2025-12-11 11:52:19,478 - models.embeddings.embedding_service - WARNING - Requested device 'cpu' not available, using CPU
+2025-12-11 11:52:19,489 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-11 11:52:19,870 - models.embeddings.embedding_service - WARNING - Requested device 'cpu' not available, using CPU
+2025-12-11 11:52:19,871 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-11 11:55:34,828 - models.embeddings.embedding_service - WARNING - Requested device 'cpu' not available, using CPU
+2025-12-11 11:55:34,830 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-11 11:55:34,922 - models.embeddings.embedding_service - WARNING - Requested device 'cpu' not available, using CPU
+2025-12-11 11:55:34,922 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-11 12:07:24,368 - models.embeddings.embedding_service - WARNING - Requested device 'cpu' not available, using CPU
+2025-12-11 12:07:24,373 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-11 12:07:24,599 - models.embeddings.embedding_service - WARNING - Requested device 'cpu' not available, using CPU
+2025-12-11 12:07:24,599 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base\vectorstore\faiss_index.bin

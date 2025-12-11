@@ -1,0 +1,199 @@
+# System Configuration
+# Global settings for the hybrid neuro-symbolic AI system
+
+# API Settings
+api:
+  host: "0.0.0.0"
+  port: 8000
+  reload: false  # Set to true for development
+  workers: 1
+  timeout: 300  # Request timeout in seconds
+  
+  # CORS settings
+  cors_origins:
+    - "http://localhost:3000"
+    - "http://localhost:8000"
+  cors_methods:
+    - "GET"
+    - "POST"
+    - "PUT"
+    - "DELETE"
+  cors_headers:
+    - "*"
+
+# MCP Server Settings
+mcp_server:
+  enabled: true
+  host: "localhost"
+  port: 8001
+  tools_path: "mcp_server/tools"
+  auto_discover: true  # Automatically discover tools
+  
+  # Enabled tool categories
+  enabled_tools:
+    - "file_tools"
+    - "http_tools"
+    - "db_tools"
+  
+  # Tool execution settings
+  timeout_seconds: 30
+  max_retries: 3
+  sandbox_mode: false  # Run tools in sandbox
+
+# Knowledge Base Settings
+knowledge_base:
+  documents_path: "knowledge_base/documents"
+  vectorstore_path: "knowledge_base/vectorstore"
+  
+  # Chunking settings
+  chunk_size: 512
+  chunk_overlap: 50
+  
+  # Supported formats
+  supported_formats:
+    - "pdf"
+    - "docx"
+    - "txt"
+    - "md"
+    - "png"
+    - "jpg"
+    - "jpeg"
+  
+  # Vector database
+  vectordb:
+    type: "faiss"  # faiss, chroma, lancedb
+    index_type: "IndexFlatL2"
+    similarity_metric: "cosine"
+    top_k: 5
+  
+  # RAG settings
+  rag:
+    enabled: true
+    context_window: 3  # Number of chunks to retrieve
+    rerank: true  # Re-rank retrieved chunks
+    min_similarity: 0.5  # Minimum similarity threshold
+
+# Orchestrator Settings
+orchestrator:
+  routing_rules: "orchestrator/orchestration_rules.yaml"
+  system_prompt: "orchestrator/prompts/system_orchestrator_prompt.txt"
+  routing_examples: "orchestrator/prompts/routing_examples.jsonl"
+  
+  # Routing settings
+  confidence_threshold: 0.7
+  max_retries: 3
+  enable_symbolic_reasoning: true
+  
+  # Adapter settings (references configs/adapters.yaml)
+  use_adapters: true
+  adapter_config: "configs/adapters.yaml"
+  
+  # Memory management
+  lazy_loading: true
+  auto_unload: true
+  max_loaded_models: 1
+  memory_threshold_mb: 6144
+
+# Symbolic Engine Settings
+symbolic_engine:
+  enabled: true
+  rules_path: "orchestrator/symbolic_rules"
+  max_iterations: 10
+  validation_enabled: true
+  
+  # Rule types
+  rule_types:
+    - "logic"
+    - "constraint"
+    - "validation"
+
+# Logging Configuration
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/app.log"
+  max_bytes: 10485760  # 10MB
+  backup_count: 5
+  console_output: true
+  colored_output: true
+  
+  # Memory logging
+  log_memory_usage: true
+  memory_log_interval: 10  # Log every 10 operations
+  
+  # Performance logging
+  log_inference_time: true
+  log_adapter_switches: true
+
+# Performance Settings
+performance:
+  num_threads: 0  # 0 = auto-detect
+  enable_mps_fallback: true
+  use_torch_compile: false  # Experimental
+  batch_inference: false
+  
+  # Caching
+  cache_embeddings: true
+  cache_size_mb: 512
+  
+  # Optimization
+  optimize_memory: true
+  aggressive_gc: true  # Aggressive garbage collection
+
+# Security Settings
+security:
+  enable_auth: false  # Enable API authentication
+  api_key: null  # Set API key if auth enabled
+  rate_limiting: false
+  max_requests_per_minute: 60
+  
+  # File upload limits
+  max_upload_size_mb: 50
+  allowed_extensions:
+    - "pdf"
+    - "docx"
+    - "txt"
+    - "md"
+    - "png"
+    - "jpg"
+    - "jpeg"
+
+# Feature Flags
+features:
+  enable_vision: true
+  enable_ocr: true
+  enable_code_generation: true
+  enable_math_reasoning: true
+  enable_knowledge_base: true
+  enable_mcp_tools: true
+  enable_training: true
+
+# Models Configuration
+models:
+  embeddings:
+    name: "BAAI/bge-small-en-v1.5"
+    dimension: 384
+    device: "cpu"  # cpu, cuda, mps
+    cache_folder: "models/embeddings"
+
+# Training Configuration
+training:
+  output_dir: "models/adapters"
+  lora_r: 8
+  lora_alpha: 16
+  lora_dropout: 0.05
+  batch_size: 4
+  learning_rate: 0.0002
+  num_epochs: 3
+  
+  # Optimization
+  gradient_accumulation_steps: 4
+  warmup_steps: 100
+  weight_decay: 0.01
+
+# Development Settings
+development:
+  debug_mode: false
+  profile_performance: false
+  save_intermediate_results: false
+  verbose_errors: true

@@ -2,7 +2,7 @@
 
 import torch
 from sentence_transformers import SentenceTransformer
-from typing import List, Union
+from typing import List, Union, Dict
 import yaml
 import numpy as np
 from utils.logging import get_logger
@@ -13,14 +13,18 @@ logger = get_logger(__name__)
 class EmbeddingService:
     """Service for generating text embeddings using BGE-small-en."""
     
-    def __init__(self, config_path: str = "config.yaml"):
+    def __init__(self, config_path: Union[str, Dict] = "configs/runtime.yaml"):
         """
         Initialize the embedding service.
         
         Args:
-            config_path: Path to configuration file
+            config_path: Path to configuration file OR configuration dictionary
         """
-        self.config = self._load_config(config_path)
+        if isinstance(config_path, dict):
+            self.config = config_path
+        else:
+            self.config = self._load_config(config_path)
+            
         self.model_config = self.config['models']['embeddings']
         self.device = self._get_device()
         self.model = None

@@ -4,7 +4,7 @@ import faiss
 import numpy as np
 import pickle
 from pathlib import Path
-from typing import List, Tuple, Optional, Dict
+from typing import List, Tuple, Optional, Dict, Union
 import yaml
 from utils.logging import get_logger
 
@@ -14,20 +14,34 @@ logger = get_logger(__name__)
 class VectorStore:
     """FAISS-based vector store for document embeddings."""
     
-    def __init__(self, config_path: str = "config.yaml"):
+    def __init__(self, config_path: Union[str, Dict] = "config.yaml"):
         """
         Initialize the vector store.
         
         Args:
-            config_path: Path to configuration file
+            config_path: Path to configuration file OR configuration dictionary
         """
-        self.config = self._load_config(config_path)
-        self.vectordb_config = self.config['vectordb']
-        self.dimension = self.config['models']['embeddings']['dimension']
+        if isinstance(config_path, dict):
+            self.config = config_path
+        else:
+            self.config = self._load_config(config_path)
+        # Handle nested config structure
+        if 'knowledge_base' in self.config and 'vectordb' in self.config['knowledge_base']:
+            self.vectordb_config = self.config['knowledge_base']['vectordb']
+            # Get the vectorstore path from knowledge_base level, not from vectordb
+            vectorstore_path = self.config['knowledge_base'].get('vectorstore_path', 'knowledge_base/vectorstore')
+        else:
+            self.vectordb_config = self.config.get('vectordb', {})
+            # Fallback for old config format
+            vectorstore_path = self.vectordb_config.get('path', 'knowledge_base/vectorstore')
+            
+        # Get dimension with fallback
+        embeddings_config = self.config.get('models', {}).get('embeddings', {})
+        self.dimension = embeddings_config.get('dimension', 384)  # Default to 384 (BGE-small)
         
         self.index = None
         self.metadata = []  # Store document metadata
-        self.index_path = Path(self.vectordb_config['path'])
+        self.index_path = Path(vectorstore_path)
         self.index_path.mkdir(parents=True, exist_ok=True)
         
         logger.info("VectorStore initialized")

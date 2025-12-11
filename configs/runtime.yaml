@@ -1,0 +1,132 @@
+# Runtime Configuration
+# Hardware-specific settings for different platforms
+
+# Base Model Configuration
+base_model:
+  # Recommended models (choose one):
+  # - "models/base/glm-4.6v-flash/model.gguf" (vision + reasoning, recommended)
+  # - "models/base/qwen2.5-7b/model.gguf" (strong general performance)
+  # - "models/base/llama-3.1-8b/model.gguf" (most compatible)
+  
+  path: "models/base/glm-4.6v-flash/model.gguf"
+  context_length: 2048
+  
+  # Low-memory variant (for 8GB systems)
+  # low_memory_path: "models/base/tinyllama-1.1b/model.gguf"
+  low_memory_path: "models/base/glm-4.6v-flash/model.gguf"
+  low_memory_context: 1024
+
+# Runtime Selection
+runtime:
+  auto_detect: true  # Automatically detect hardware
+  preferred_runtime: "auto"  # auto, llamacpp, vllm, cpu
+  
+  # Override auto-detection (optional)
+  force_runtime: null  # null, "llamacpp_metal", "llamacpp_cpu", "vllm"
+
+# Platform-Specific Settings
+
+# Apple Silicon (M1/M2/M3)
+apple_silicon:
+  use_metal: true
+  quantization: "q4_k_m"  # q4_k_m for 16GB+, q4_k_s for 8GB
+  gpu_layers: -1  # -1 = all layers, or specify number
+  threads: 8
+  batch_size: 512
+  
+  # Low-memory mode (8GB)
+  low_memory:
+    quantization: "q4_k_s"
+    gpu_layers: 20  # Partial offload
+    threads: 8
+    batch_size: 256
+
+# NVIDIA CUDA
+cuda:
+  use_vllm: true
+  quantization: "q4_k_m"
+  gpu_memory_utilization: 0.9
+  tensor_parallel_size: 1  # Number of GPUs
+  enable_tensorrt: true
+  max_model_len: 2048
+  
+  # Multi-GPU settings
+  multi_gpu:
+    tensor_parallel_size: 2
+    pipeline_parallel_size: 1
+
+# Intel ARC
+intel_arc:
+  use_llama_cpp: true
+  quantization: "q4_k_m"
+  use_gpu: false  # ARC support via CPU path for now
+  threads: 8
+  enable_bf16: true  # If supported
+
+# CPU Fallback
+cpu:
+  quantization: "q3_k_s"  # Aggressive quantization
+  threads: 0  # 0 = auto-detect
+  use_mlock: true  # Lock memory
+  use_mmap: true  # Memory-map model file
+  batch_size: 256
+  
+  # High-memory CPU (16GB+)
+  high_memory:
+    quantization: "q4_k_m"
+    batch_size: 512
+
+# Memory Management
+memory:
+  # Memory limits (MB)
+  max_memory_mb: 8192  # Maximum memory usage
+  warning_threshold_mb: 6144  # Warn at 6GB
+  critical_threshold_mb: 7168  # Critical at 7GB
+  
+  # Cleanup settings
+  auto_cleanup: true
+  cleanup_interval_seconds: 300  # Cleanup every 5 minutes
+  force_gc: true  # Force garbage collection
+
+# Performance Optimization
+performance:
+  # KV cache settings
+  kv_cache_type: "f16"  # f16, f32, q8_0, q4_0
+  kv_cache_size_mb: 2048
+  
+  # Inference optimization
+  use_flash_attention: true  # If supported
+  use_cuda_graph: true  # CUDA only
+  batch_inference: false  # Enable batch processing
+  
+  # Thread settings
+  num_threads: 0  # 0 = auto-detect (75% of cores)
+  thread_affinity: false  # Pin threads to cores
+
+# Quantization Settings
+quantization:
+  # Available formats:
+  # - q3_k_s: Most aggressive, smallest size
+  # - q4_k_s: Balanced, good for 8GB
+  # - q4_k_m: Recommended, good quality
+  # - q5_k_m: Higher quality
+  # - q8_0: Highest quality, larger size
+  
+  default: "q4_k_m"
+  low_memory: "q3_k_s"
+  high_quality: "q5_k_m"
+  
+  # Per-platform defaults
+  platform_defaults:
+    apple_silicon_8gb: "q4_k_s"
+    apple_silicon_16gb: "q4_k_m"
+    cuda: "q4_k_m"
+    cpu_8gb: "q3_k_s"
+    cpu_16gb: "q4_k_m"
+
+# Logging
+logging:
+  log_inference_time: true
+  log_memory_usage: true
+  log_adapter_switches: true
+  verbose: false
