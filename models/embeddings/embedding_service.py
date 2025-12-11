@@ -37,15 +37,34 @@ class EmbeddingService:
             return yaml.safe_load(f)
     
     def _get_device(self) -> str:
-        """Determine the appropriate device for model execution."""
+        """Determine the appropriate device for model execution.
+        
+        Supports 'auto' mode which automatically detects the best available device.
+        Priority: CUDA → MPS (Apple Silicon) → CPU
+        """
         device_config = self.model_config.get('device', 'cpu')
         
+        # Auto-detect best available device
+        if device_config == 'auto':
+            if torch.cuda.is_available():
+                logger.info("Auto-detected CUDA GPU, using cuda")
+                return 'cuda'
+            elif torch.backends.mps.is_available():
+                logger.info("Auto-detected Apple Silicon, using MPS")
+                return 'mps'
+            else:
+                logger.info("No GPU detected, using CPU")
+                return 'cpu'
+        
+        # Explicit device selection with fallback
         if device_config == 'mps' and torch.backends.mps.is_available():
             return 'mps'
         elif device_config == 'cuda' and torch.cuda.is_available():
             return 'cuda'
+        elif device_config == 'cpu':
+            return 'cpu'
         else:
-            logger.warning(f"Requested device '{device_config}' not available, using CPU")
+            logger.warning(f"Requested device '{device_config}' not available, falling back to CPU")
             return 'cpu'
     
     def load_model(self) -> None:

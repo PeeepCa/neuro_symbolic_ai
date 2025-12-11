@@ -5,9 +5,11 @@ from pathlib import Path
 from typing import Optional
 import yaml
 from rich.console import Console
+from rich.markup import escape
 from rich.markdown import Markdown
 from rich.panel import Panel
 from rich.prompt import Prompt
+from rich.text import Text
 
 # Add parent directory to path
 sys.path.insert(0, str(Path(__file__).parent.parent))
@@ -389,25 +391,26 @@ Simply type your question or request, and the AI will route it to the appropriat
                 result_data = result.get('result')
                 
                 if isinstance(result_data, str):
-                    console.print(Panel(result_data, border_style="green"))
+                    # Use Text to avoid markup interpretation of LLM output
+                    console.print(Panel(Text(result_data), border_style="green"))
                 elif isinstance(result_data, dict):
                     # Pretty print dict
                     import json
                     console.print(Panel(
-                        json.dumps(result_data, indent=2),
+                        Text(json.dumps(result_data, indent=2)),
                         border_style="green"
                     ))
                 elif isinstance(result_data, list):
                     for item in result_data:
-                        console.print(f"• {item}")
+                        console.print(Text(f"• {item}"))
                 else:
-                    console.print(Panel(str(result_data), border_style="green"))
+                    console.print(Panel(Text(str(result_data)), border_style="green"))
             else:
                 error = result.get('error', 'Unknown error')
-                console.print(f"[red]Error: {error}[/red]")
+                console.print(f"[red]Error: {escape(str(error))}[/red]")
         
         except Exception as e:
-            console.print(f"[red]Error processing query: {e}[/red]")
+            console.print(f"[red]Error processing query: {escape(str(e))}[/red]")
     
     def run(self):
         """Run the interactive console."""
@@ -462,7 +465,7 @@ def main():
         console_app = AIConsole(config_path=args.config)
         console_app.run()
     except Exception as e:
-        console.print(f"[red]Fatal error: {e}[/red]")
+        console.print(f"[red]Fatal error: {escape(str(e))}[/red]")
         sys.exit(1)
 
 

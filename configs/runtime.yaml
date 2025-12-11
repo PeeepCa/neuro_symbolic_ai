@@ -55,13 +55,28 @@ cuda:
     tensor_parallel_size: 2
     pipeline_parallel_size: 1
 
-# Intel ARC
+# Intel ARC / Core Ultra
 intel_arc:
   use_llama_cpp: true
   quantization: "q4_k_m"
-  use_gpu: false  # ARC support via CPU path for now
-  threads: 8
-  enable_bf16: true  # If supported
+  use_gpu: false  # SYCL GPU support coming in future versions
+  threads: 0  # 0 = auto-detect (uses all P-cores)
+  enable_bf16: true  # Core Ultra supports BF16
+  batch_size: 256
+
+# Intel Core Ultra specific settings
+intel_core_ultra:
+  # Thread distribution for hybrid architecture (P-cores + E-cores)
+  use_performance_cores: true  # Prefer P-cores for inference
+  threads: 8  # Adjust based on your Core Ultra variant
+  batch_size: 256
+  quantization: "q4_k_m"
+  
+  # NPU support (experimental - requires OpenVINO)
+  npu:
+    enabled: false  # Enable when OpenVINO integration is ready
+    backend: "openvino"  # Future NPU acceleration
+    fallback_to_cpu: true
 
 # CPU Fallback
 cpu:
@@ -78,10 +93,10 @@ cpu:
 
 # Memory Management
 memory:
-  # Memory limits (MB)
-  max_memory_mb: 8192  # Maximum memory usage
-  warning_threshold_mb: 6144  # Warn at 6GB
-  critical_threshold_mb: 7168  # Critical at 7GB
+  # Memory limits (MB) - optimized for 8GB systems
+  max_memory_mb: 6144  # Maximum memory usage (leaves 2GB headroom)
+  warning_threshold_mb: 4096  # Warn at 4GB
+  critical_threshold_mb: 5120  # Critical at 5GB
   
   # Cleanup settings
   auto_cleanup: true
@@ -90,9 +105,9 @@ memory:
 
 # Performance Optimization
 performance:
-  # KV cache settings
+  # KV cache settings - reduced for 8GB systems
   kv_cache_type: "f16"  # f16, f32, q8_0, q4_0
-  kv_cache_size_mb: 2048
+  kv_cache_size_mb: 1024  # Reduced from 2048 for 8GB RAM
   
   # Inference optimization
   use_flash_attention: true  # If supported

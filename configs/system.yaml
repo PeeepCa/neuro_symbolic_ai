@@ -173,7 +173,7 @@ models:
   embeddings:
     name: "BAAI/bge-small-en-v1.5"
     dimension: 384
-    device: "cpu"  # cpu, cuda, mps
+    device: "auto"  # cpu, cuda, mps
     cache_folder: "models/embeddings"
 
 # Training Configuration
