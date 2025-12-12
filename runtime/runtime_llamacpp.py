@@ -13,6 +13,13 @@ import logging
 from typing import Optional, Dict, Any, List
 from pathlib import Path
 import time
+import os
+import shutil
+
+try:
+    from huggingface_hub import hf_hub_download
+except ImportError:
+    hf_hub_download = None
 
 logger = logging.getLogger(__name__)
 
@@ -30,11 +37,6 @@ class LlamaCppRuntime:
         
         Args:
             config: Runtime configuration
-                - quantization: Quantization format (q4_k_m, q3_k_s, etc.)
-                - threads: Number of CPU threads
-                - use_metal: Enable Metal acceleration (Apple Silicon)
-                - use_gpu: Enable GPU acceleration
-                - memory_gb: Available system memory
         """
         self.config = config
         self.quantization = config.get('quantization', 'q4_k_m')
@@ -44,9 +46,17 @@ class LlamaCppRuntime:
         self.memory_gb = config.get('memory_gb', 8.0)
         
         self.model = None
-        self.tokenizer = None
+        self.tokenizer = None  # Built into Llama object
         self.base_model_path = None
         self.loaded_adapter = None
+        
+        # Multi-model setup
+        self.multi_model_enabled = False
+        self.router_model = None
+        self.specialist_models = {}  # {type: model_path}
+        self.current_specialist = None
+        self.current_specialist_type = None
+        self.model_metadata = {}
         
         # Try to import llama-cpp-python
         try:
@@ -59,6 +69,12 @@ class LlamaCppRuntime:
                 "Install with: pip install llama-cpp-python"
             )
             self.Llama = None
+            
+        # Initialize multi-model if enabled
+        multi_model_config = config.get('multi_model', {})
+        if multi_model_config.get('enabled', False) and self.Llama is not None:
+            self.multi_model_enabled = True
+            self._initialize_multi_model(multi_model_config)
     
     def load_base_model(
         self,
@@ -218,6 +234,17 @@ class LlamaCppRuntime:
         Returns:
             Dictionary with 'text' and metadata
         """
+        # Use multi-model system if enabled
+        if self.multi_model_enabled:
+            # Extract last user message for routing
+            user_msg = next((m['content'] for m in reversed(messages) if m.get('role') == 'user'), '')
+            return self.infer_multi_model(
+                prompt=user_msg,
+                max_tokens=max_tokens,
+                temperature=temperature,
+                **kwargs
+            )
+
         if self.model is None:
             return {
                 'text': '',
@@ -279,6 +306,21 @@ class LlamaCppRuntime:
         Returns:
             Dictionary with 'text' and metadata
         """
+        # Use multi-model system if enabled
+        if self.multi_model_enabled:
+            result = self.infer_multi_model(
+                prompt=prompt,
+                max_tokens=max_tokens,
+                temperature=temperature,
+                **kwargs
+            )
+            # Apply stop sequences
+            if stop and 'text' in result:
+                for stop_seq in stop:
+                    if stop_seq in result['text']:
+                        result['text'] = result['text'][:result['text'].index(stop_seq)]
+            return result
+
         if self.model is None:
             return {
                 'text': '',
@@ -396,13 +438,285 @@ class LlamaCppRuntime:
         Returns:
             Dictionary with runtime info
         """
-        return {
+        info = {
             'runtime': 'llama.cpp',
             'quantization': self.quantization,
             'threads': self.threads,
             'use_metal': self.use_metal,
             'use_gpu': self.use_gpu,
-            'model_loaded': self.model is not None,
-            'base_model': self.base_model_path,
-            'loaded_adapter': self.loaded_adapter['name'] if self.loaded_adapter else None,
+        }
+        
+        if self.multi_model_enabled:
+            info['multi_model'] = True
+            info['router_loaded'] = self.router_model is not None
+            info['current_specialist'] = self.current_specialist_type
+            info['model_metadata'] = self.model_metadata
+        else:
+            info['model_loaded'] = self.model is not None
+            info['base_model'] = self.base_model_path
+            info['loaded_adapter'] = self.loaded_adapter['name'] if self.loaded_adapter else None
+            
+        return info
+
+    def _initialize_multi_model(self, config: Dict[str, Any]):
+        """Initialize multi-model system."""
+        try:
+            logger.info("Initializing multi-model system for llama.cpp...")
+            
+            # Load router
+            router_config = config.get('router', {})
+            self.load_router_model(router_config)
+            
+            # Register specialists (don't load yet)
+            specialists = config.get('specialists', {})
+            for name, spec in specialists.items():
+                self.model_metadata[name] = spec
+                
+            logger.info(f"Multi-model initialized. Specialists: {list(specialists.keys())}")
+            
+        except Exception as e:
+            logger.error(f"Failed to initialize multi-model system: {e}")
+            self.multi_model_enabled = False
+
+    def load_router_model(self, config: Dict[str, Any]) -> bool:
+        """Load persistent router model."""
+        try:
+            logger.info("Loading router model...")
+            
+            model_path = self._download_model_if_needed(config)
+            if not model_path:
+                return False
+            
+            # Load with minimal context for speed
+            self.router_model = self.Llama(
+                model_path=model_path,
+                n_ctx=config.get('max_tokens', 128) + 64,
+                n_threads=self.threads,
+                verbose=False
+            )
+            
+            # Store metadata
+            self.model_metadata['router'] = config
+            return True
+            
+        except Exception as e:
+            logger.error(f"Failed to load router model: {e}")
+            return False
+
+    def load_specialist_model(self, specialist_type: str) -> bool:
+        """Load specialist model (swapping if needed)."""
+        if specialist_type == self.current_specialist_type and self.current_specialist is not None:
+            return True
+            
+        try:
+            logger.info(f"Loading specialist model: {specialist_type}")
+            spec_config = self.model_metadata.get(specialist_type)
+            if not spec_config:
+                logger.error(f"Unknown specialist type: {specialist_type}")
+                return False
+            
+            # Optimization: Use loaded router model if specialist uses same GGUF
+            router_config = self.model_metadata.get('router', {})
+            # Check if GGUF details match
+            is_same_model = (
+                spec_config.get('gguf_repo_id') == router_config.get('gguf_repo_id') and
+                spec_config.get('gguf_filename') == router_config.get('gguf_filename')
+            )
+            
+            if self.router_model is not None and is_same_model:
+                logger.info(f"Using loaded router model for specialist: {specialist_type} (Zero-Copy Swap)")
+                
+                # Unload current specialist if it's NOT the router
+                if self.current_specialist is not None and self.current_specialist != self.router_model:
+                    self.current_specialist = None
+                
+                self.current_specialist = self.router_model
+                self.current_specialist_type = specialist_type
+                return True
+            
+            # Unload current specialist to free memory
+            if self.current_specialist is not None:
+                # Don't unload router if it was acting as specialist
+                if self.current_specialist != self.router_model:
+                    self.current_specialist = None
+                # Force garbage collection if helpful
+            
+            # Download/get path
+            model_path = self._download_model_if_needed(spec_config)
+            if not model_path:
+                return False
+            
+            # GPU layers config
+            n_gpu_layers = 0
+            if self.use_metal or self.use_gpu:
+                if self.memory_gb >= 16: n_gpu_layers = -1
+                elif self.memory_gb >= 8: n_gpu_layers = 30
+                else: n_gpu_layers = 10
+            
+            # Load model
+            self.current_specialist = self.Llama(
+                model_path=model_path,
+                n_ctx=spec_config.get('max_tokens', 2048),
+                n_threads=self.threads,
+                n_gpu_layers=n_gpu_layers,
+                verbose=False
+            )
+            
+            self.current_specialist_type = specialist_type
+            return True
+            
+        except Exception as e:
+            logger.error(f"Failed to load specialist {specialist_type}: {e}")
+            return False
+
+    def _download_model_if_needed(self, config: Dict[str, Any]) -> Optional[str]:
+        """Download GGUF model from HuggingFace to models/gguf/."""
+        repo_id = config.get('gguf_repo_id')
+        filename = config.get('gguf_filename')
+        
+        if not repo_id or not filename:
+            # Fallback to local path if specified
+            if 'path' in config:
+                return config['path']
+            logger.error("No gguf_repo_id/filename or path specified")
+            return None
+            
+        if hf_hub_download is None:
+            logger.error("huggingface_hub not installed. Cannot download models.")
+            return None
+            
+        try:
+            # Define local storage path
+            target_dir = Path("models/gguf")
+            target_dir.mkdir(parents=True, exist_ok=True)
+            target_path = target_dir / filename
+            
+            # 1. Check if exists in models/gguf
+            if target_path.exists():
+                logger.info(f"Model found locally: {target_path}")
+                return str(target_path)
+            
+            logger.info(f"Model {filename} not found in {target_dir}, checking cache...")
+            
+            # 2. Check if exists in HF cache (to avoid re-download)
+            try:
+                # local_files_only=True will raise error if not in cache
+                cache_path = hf_hub_download(
+                    repo_id=repo_id, 
+                    filename=filename, 
+                    local_files_only=True
+                )
+                logger.info(f"Found in cache. Copying to {target_path}...")
+                shutil.copy2(cache_path, target_path)
+                return str(target_path)
+            except Exception:
+                # Not in cache, proceed to download
+                pass
+
+            # 3. Download to models/gguf
+            logger.info(f"Downloading {repo_id}/{filename} to {target_dir}...")
+            return hf_hub_download(
+                repo_id=repo_id,
+                filename=filename,
+                local_dir=str(target_dir),
+                local_dir_use_symlinks=False # Ensure we get the actual file
+            )
+            
+        except Exception as e:
+            logger.error(f"Failed to download model: {e}")
+            return None
+
+    def route_query(self, query: str) -> str:
+        """Determines which specialist model should handle the query."""
+        rules = self.config.get('multi_model', {})
+        
+        # 1. Simple Task Detection
+        simple_keywords = rules.get('simple_task_keywords', ['hi', 'hello', 'thanks', 'bye'])
+        if any(w in query.lower().split() for w in simple_keywords):
+            if len(query.split()) < rules.get('short_query_threshold', 10):
+                return 'fallback'
+        
+        # 2. Code Detection
+        code_keywords = rules.get('code_task_keywords', ['function', 'code', 'python', 'script', 'algorithm'])
+        if any(w in query.lower() for w in code_keywords):
+            return 'code'
+        
+        # 3. Router Model Classification
+        if self.router_model:
+            try:
+                system_prompt = "Classify the following user query into one of these categories: [code, general, simple]. Return only the category name."
+                messages = [
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": query}
+                ]
+                
+                response = self.router_model.create_chat_completion(
+                    messages=messages,
+                    max_tokens=10,
+                    temperature=0.0
+                )
+                
+                category = response['choices'][0]['message']['content'].strip().lower()
+                
+                if 'code' in category: return 'code'
+                if 'simple' in category: return 'fallback'
+                return 'main'
+                
+            except Exception as e:
+                logger.warning(f"Router classification failed: {e}")
+                return 'main'
+        
+        return 'main'
+
+    def infer_multi_model(
+        self,
+        prompt: str,
+        max_tokens: int = 512,
+        temperature: float = 0.7,
+        **kwargs
+    ) -> Dict[str, Any]:
+        """Run inference using multi-model system."""
+        # 1. Route
+        specialist_type = self.route_query(prompt)
+        
+        # 2. Load specialist
+        if not self.load_specialist_model(specialist_type):
+            return {'text': '', 'error': f'Failed to load specialist {specialist_type}'}
+        
+        # 3. Infer
+        start_time = time.time()
+        
+        # Construct messages for chat-tuned models
+        messages = [
+            {"role": "system", "content": "You are a helpful AI assistant."},
+            {"role": "user", "content": prompt}
+        ]
+        
+        try:
+            response = self.current_specialist.create_chat_completion(
+                messages=messages,
+                max_tokens=max_tokens,
+                temperature=temperature,
+                **kwargs
+            )
+            
+            text = response['choices'][0]['message']['content']
+            
+            return {
+                'text': text,
+                'inference_time': time.time() - start_time,
+                'specialist': specialist_type,
+                'tokens': response.get('usage', {}).get('completion_tokens', 0)
+            }
+            
+        except Exception as e:
+            logger.error(f"Inference failed with specialist {specialist_type}: {e}")
+            return {'text': '', 'error': str(e)}
+
+    def get_loaded_models(self) -> Dict[str, Any]:
+        """Get information about currently loaded models."""
+        return {
+            'router': self.model_metadata.get('router', {}).get('model_id'),
+            'specialist_active': self.current_specialist_type,
+            'specialist_model': self.model_metadata.get(self.current_specialist_type, {}).get('model_id') if self.current_specialist_type else None
         }

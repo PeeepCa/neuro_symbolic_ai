@@ -22,6 +22,63 @@ base_model:
   low_memory_path: "models/base/glm-4.6v-flash/model.gguf"
   low_memory_context: 1024
 
+# Multi-Model Configuration (for low-VRAM systems)
+# This approach keeps a small router model always loaded and swaps specialist models on-demand
+multi_model:
+  enabled: true
+  # Router (Always loaded)
+  # Uses Qwen 0.5B for fast classification (~500MB)
+  router:
+    model_id: "Qwen/Qwen2.5-0.5B-Instruct"
+    gguf_repo_id: "Qwen/Qwen2.5-0.5B-Instruct-GGUF"
+    gguf_filename: "qwen2.5-0.5b-instruct-q4_k_m.gguf"
+    quantization: "4bit"
+    max_tokens: 128
+    temperature: 0.0
+    
+  # Specialist Models (Loaded on-demand)
+  specialists:
+    # Main conversational model (~1.8GB)
+    main:
+      model_id: "Qwen/Qwen2.5-1.5B-Instruct"
+      gguf_repo_id: "Qwen/Qwen2.5-1.5B-Instruct-GGUF"
+      gguf_filename: "qwen2.5-1.5b-instruct-q4_k_m.gguf"
+      quantization: "4bit"
+      max_tokens: 2048
+      temperature: 0.7
+      
+    # Fallback for simple/fast tasks (~500MB)
+    # Using Qwen 0.5B to meet <1GB memory constraint (Phi-3 Mini is ~2.3GB)
+    fallback:
+      model_id: "Qwen/Qwen2.5-0.5B-Instruct"
+      gguf_repo_id: "Qwen/Qwen2.5-0.5B-Instruct-GGUF"
+      gguf_filename: "qwen2.5-0.5b-instruct-q4_k_m.gguf"
+      quantization: "4bit"
+      max_tokens: 1024
+      temperature: 0.7
+      
+    # Code specialist (~1GB)
+    code:
+      model_id: "Qwen/Qwen2.5-Coder-1.5B-Instruct"
+      gguf_repo_id: "Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF"
+      gguf_filename: "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf"
+      quantization: "4bit"
+      max_tokens: 2048
+      temperature: 0.2
+      description: "Code generation and debugging specialist"
+  
+  # Memory management
+  keep_router_loaded: true
+  max_loaded_specialists: 1
+  auto_unload_timeout: 60  # seconds of inactivity before unloading
+  
+  # Routing rules
+  routing:
+    simple_task_keywords: ["hi", "hello", "thanks", "bye", "yes", "no"]
+    code_task_keywords: ["code", "function", "class", "debug", "implement"]
+    use_fallback_for_short_queries: true
+    short_query_threshold: 10  # words
+
 # Runtime Selection
 runtime:
   auto_detect: true  # Automatically detect hardware

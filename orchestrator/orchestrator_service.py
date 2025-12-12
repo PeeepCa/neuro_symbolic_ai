@@ -183,6 +183,14 @@ class OrchestratorService:
     
     def _load_base_model(self):
         """Load base model into runtime."""
+        # Check if multi-model mode is enabled
+        multi_model_config = self.runtime_config.get('multi_model', {})
+        if multi_model_config.get('enabled', False):
+            logger.info("Multi-model mode is enabled - router will be loaded automatically")
+            logger.info("Skipping base model loading")
+            return True
+        
+        # Legacy single-model mode
         import platform
         
         # Detect if we should use HuggingFace model (Windows + CUDA)
@@ -228,6 +236,7 @@ class OrchestratorService:
             logger.error("Failed to load base model")
         
         return success
+
     
     def _load_system_prompt(self) -> str:
         """Load system prompt for orchestrator."""
