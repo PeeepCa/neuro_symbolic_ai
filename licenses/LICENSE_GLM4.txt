@@ -1,0 +1,31 @@
+GLM-4 Model License Agreement
+
+1. Definitions
+"Licensor" refers to the glm-4-9b Model Team.
+"Software" refers to the glm-4-9b model parameters and related code.
+
+2. License Grant
+The Licensor grants you a non-exclusive, worldwide, non-transferable, non-sublicensable, revocable, royalty-free copyright license to use the Software for academic research.
+
+3. Commercial Use
+Users wishing to use the Software for commercial purposes must register with the Licensor.
+Upon registration and approval, You are granted a license to use the Software for commercial purposes, subject to the terms of this Agreement.
+(Note: Please ensure you have completed any required registration at https://github.com/THUDM/GLM-4)
+
+4. Restrictions
+You shall not use the Software:
+a. For any military or illegal purposes.
+b. To harm national security, social stability, or public interest.
+c. To infringe on the rights of others, including intellectual property, reputation, or privacy rights.
+
+5. Attribution
+If You distribute the Software or any product/service based on it:
+a. You must include a copy of this Agreement.
+b. You must prominently display "Built with glm-4" on your website, UI, or documentation.
+c. Any AI model you train or improve using the Software must include "glm-4" in its name.
+
+6. Disclaimer
+The Software is provided "AS IS", without warranty of any kind. The Licensor shall not be liable for any claims or damages arising from the use of the Software.
+
+7. Governing Law
+This Agreement is governed by the laws of the People's Republic of China.
