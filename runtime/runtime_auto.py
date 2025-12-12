@@ -273,6 +273,11 @@ def get_runtime(config: Optional[Dict[str, Any]] = None):
         
         # Set device-specific config
         if runtime_type == "llamacpp_metal":
+            # Merge Apple Silicon specific config
+            if 'apple_silicon' in config:
+                logger.info("Applying Apple Silicon configuration")
+                config.update(config['apple_silicon'])
+                
             config['use_metal'] = True
             config['use_gpu'] = True
             logger.info("Initializing llama.cpp runtime with Metal acceleration")

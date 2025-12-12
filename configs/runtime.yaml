@@ -93,8 +93,8 @@ runtime:
 apple_silicon:
   use_metal: true
   quantization: "q4_k_m"  # q4_k_m for 16GB+, q4_k_s for 8GB
-  gpu_layers: -1  # -1 = all layers, or specify number
-  threads: 8
+  gpu_layers: -1  # -1 = all layers (Best for Unified Memory)
+  threads: 6      # 6 threads for 8-core CPU (prevents UI lag)
   batch_size: 512
   
   # Low-memory mode (8GB)

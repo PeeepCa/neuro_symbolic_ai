@@ -107,16 +107,8 @@ class LlamaCppRuntime:
             logger.info(f"Config: quantization={self.quantization}, threads={self.threads}, "
                        f"metal={self.use_metal}, gpu={self.use_gpu}")
             
-            # Calculate GPU layers based on memory
-            n_gpu_layers = 0
-            if self.use_metal or self.use_gpu:
-                # Estimate layers based on memory
-                if self.memory_gb >= 16:
-                    n_gpu_layers = -1  # All layers
-                elif self.memory_gb >= 8:
-                    n_gpu_layers = 20  # Partial offload
-                else:
-                    n_gpu_layers = 10  # Minimal offload
+            # Calculate GPU layers
+            n_gpu_layers = self._get_gpu_layers()
             
             # Initialize llama.cpp model
             self.model = self.Llama(
@@ -487,11 +479,15 @@ class LlamaCppRuntime:
             if not model_path:
                 return False
             
+            # Calculate GPU layers
+            n_gpu_layers = self._get_gpu_layers()
+            
             # Load with minimal context for speed
             self.router_model = self.Llama(
                 model_path=model_path,
                 n_ctx=config.get('max_tokens', 128) + 64,
                 n_threads=self.threads,
+                n_gpu_layers=n_gpu_layers,
                 verbose=False
             )
             
@@ -547,11 +543,7 @@ class LlamaCppRuntime:
                 return False
             
             # GPU layers config
-            n_gpu_layers = 0
-            if self.use_metal or self.use_gpu:
-                if self.memory_gb >= 16: n_gpu_layers = -1
-                elif self.memory_gb >= 8: n_gpu_layers = 30
-                else: n_gpu_layers = 10
+            n_gpu_layers = self._get_gpu_layers()
             
             # Load model
             self.current_specialist = self.Llama(
@@ -720,3 +712,18 @@ class LlamaCppRuntime:
             'specialist_active': self.current_specialist_type,
             'specialist_model': self.model_metadata.get(self.current_specialist_type, {}).get('model_id') if self.current_specialist_type else None
         }
+
+    def _get_gpu_layers(self) -> int:
+        """Get optimal number of GPU layers."""
+        # 1. Respect explicit config
+        if self.config.get('gpu_layers') is not None:
+            return int(self.config['gpu_layers'])
+            
+        # 2. Default heuristic if GPU enabled
+        if self.use_metal or self.use_gpu:
+            # For 8GB+ RAM, small models (under 3B) fit entirely in VRAM
+            if self.memory_gb >= 8:
+                return -1
+            return 20 # Partial
+            
+        return 0
