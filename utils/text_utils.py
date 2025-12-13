@@ -108,8 +108,6 @@ def count_tokens(text: str, approximate: bool = True) -> int:
         words = len(text.split())
         return int(words * 1.3)
     else:
-        # For actual token counting, you'd need to load a tokenizer
-        # This is left as a placeholder for future implementation
         raise NotImplementedError("Exact token counting requires a tokenizer")
 
 

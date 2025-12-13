@@ -62,10 +62,6 @@ class AIConsole:
         
         # Initialize services
         console.print("[bold green]Initializing AI system...[/bold green]")
-        # Pass the merged configuration dictionary if supported, otherwise we have a problem
-        # resulting in services reloading only partial config.
-        # Let's temporarily revert to passing config_path but we KNOW it fails.
-        # I must check if they support dict. I will pause this edit and check configs first.
         self.orchestrator = OrchestratorService(config)
         self.knowledge_base = DocumentIngestion(config)
         
