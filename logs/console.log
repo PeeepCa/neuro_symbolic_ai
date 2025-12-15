@@ -603,3 +603,58 @@ response'
 2025-12-15 12:23:18,550 - orchestrator.orchestrator_service - WARNING - Adapter 'knowledge' not available, using base model
 2025-12-15 12:31:50,171 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base\vectorstore\faiss_index.bin
 2025-12-15 12:31:50,235 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-15 13:00:47,498 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-15 13:00:47,564 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-15 13:00:57,273 - knowledge_base.vectorstore - WARNING - Index is empty
+2025-12-15 13:00:57,273 - runtime.runtime_llamacpp - ERROR - Base model not loaded
+2025-12-15 13:00:57,274 - orchestrator.adapter_manager - ERROR - Failed to load adapter 'knowledge'
+2025-12-15 13:00:57,274 - orchestrator.orchestrator_service - WARNING - Adapter 'knowledge' not available, using base model
+2025-12-15 13:01:01,040 - orchestrator.orchestrator_service - ERROR - Error executing request: 'OrchestratorService' object has no attribute '_strip_thinking_tokens'
+2025-12-15 13:04:50,018 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-15 13:04:50,093 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-15 13:04:57,608 - knowledge_base.vectorstore - WARNING - Index is empty
+2025-12-15 13:04:57,608 - runtime.runtime_llamacpp - ERROR - Base model not loaded
+2025-12-15 13:04:57,608 - orchestrator.adapter_manager - ERROR - Failed to load adapter 'knowledge'
+2025-12-15 13:04:57,608 - orchestrator.orchestrator_service - WARNING - Adapter 'knowledge' not available, using base model
+2025-12-15 13:05:46,825 - runtime.runtime_llamacpp - ERROR - Base model not loaded
+2025-12-15 13:05:46,825 - orchestrator.adapter_manager - ERROR - Failed to load adapter 'math'
+2025-12-15 13:05:46,825 - orchestrator.orchestrator_service - WARNING - Adapter 'math' not available, using base model
+2025-12-15 13:06:18,563 - runtime.runtime_llamacpp - ERROR - Base model not loaded
+2025-12-15 13:06:18,563 - orchestrator.adapter_manager - ERROR - Failed to load adapter 'math'
+2025-12-15 13:06:18,564 - orchestrator.orchestrator_service - WARNING - Adapter 'math' not available, using base model
+2025-12-15 13:09:02,113 - knowledge_base.vectorstore - WARNING - Index is empty
+2025-12-15 13:09:02,114 - runtime.runtime_llamacpp - ERROR - Base model not loaded
+2025-12-15 13:09:02,114 - orchestrator.adapter_manager - ERROR - Failed to load adapter 'knowledge'
+2025-12-15 13:09:02,114 - orchestrator.orchestrator_service - WARNING - Adapter 'knowledge' not available, using base model
+2025-12-15 13:09:47,889 - runtime.runtime_llamacpp - ERROR - Base model not loaded
+2025-12-15 13:09:47,889 - orchestrator.adapter_manager - ERROR - Failed to load adapter 'math'
+2025-12-15 13:09:47,890 - orchestrator.orchestrator_service - WARNING - Adapter 'math' not available, using base model
+2025-12-15 13:10:01,641 - runtime.runtime_llamacpp - ERROR - Base model not loaded
+2025-12-15 13:10:01,642 - orchestrator.adapter_manager - ERROR - Failed to load adapter 'math'
+2025-12-15 13:10:01,642 - orchestrator.orchestrator_service - WARNING - Adapter 'math' not available, using base model
+2025-12-15 13:11:13,164 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-15 13:11:13,239 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-15 13:11:21,421 - runtime.runtime_llamacpp - ERROR - Base model not loaded
+2025-12-15 13:11:21,421 - orchestrator.adapter_manager - ERROR - Failed to load adapter 'math'
+2025-12-15 13:11:21,422 - orchestrator.orchestrator_service - WARNING - Adapter 'math' not available, using base model
+2025-12-15 13:11:38,106 - runtime.runtime_llamacpp - ERROR - Base model not loaded
+2025-12-15 13:11:38,106 - orchestrator.adapter_manager - ERROR - Failed to load adapter 'math'
+2025-12-15 13:11:38,106 - orchestrator.orchestrator_service - WARNING - Adapter 'math' not available, using base model
+2025-12-15 13:12:24,112 - knowledge_base.vectorstore - WARNING - Index is empty
+2025-12-15 13:12:24,113 - runtime.runtime_llamacpp - ERROR - Base model not loaded
+2025-12-15 13:12:24,113 - orchestrator.adapter_manager - ERROR - Failed to load adapter 'knowledge'
+2025-12-15 13:12:24,113 - orchestrator.orchestrator_service - WARNING - Adapter 'knowledge' not available, using base model
+2025-12-15 13:12:34,465 - knowledge_base.vectorstore - WARNING - Index is empty
+2025-12-15 13:12:34,466 - runtime.runtime_llamacpp - ERROR - Base model not loaded
+2025-12-15 13:12:34,466 - orchestrator.adapter_manager - ERROR - Failed to load adapter 'knowledge'
+2025-12-15 13:12:34,466 - orchestrator.orchestrator_service - WARNING - Adapter 'knowledge' not available, using base model
+2025-12-15 13:15:27,634 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-15 13:15:27,710 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-15 13:15:36,317 - knowledge_base.vectorstore - WARNING - Index is empty
+2025-12-15 13:15:36,317 - runtime.runtime_llamacpp - ERROR - Base model not loaded
+2025-12-15 13:15:36,317 - orchestrator.adapter_manager - ERROR - Failed to load adapter 'knowledge'
+2025-12-15 13:15:36,317 - orchestrator.orchestrator_service - WARNING - Adapter 'knowledge' not available, using base model
+2025-12-15 13:15:53,633 - knowledge_base.vectorstore - WARNING - Index is empty
+2025-12-15 13:15:53,633 - runtime.runtime_llamacpp - ERROR - Base model not loaded
+2025-12-15 13:15:53,633 - orchestrator.adapter_manager - ERROR - Failed to load adapter 'knowledge'
+2025-12-15 13:15:53,633 - orchestrator.orchestrator_service - WARNING - Adapter 'knowledge' not available, using base model

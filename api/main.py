@@ -85,12 +85,14 @@ logger.info(f"FastAPI application initialized with config: {config_path}")
 class ChatRequest(BaseModel):
     message: str
     context: Optional[Dict[str, Any]] = None
+    show_thoughts: Optional[bool] = False
 
 
 class ChatResponse(BaseModel):
     success: bool
     intent: Optional[str] = None
     result: Any
+    thought: Optional[str] = None
     error: Optional[str] = None
 
 
@@ -145,12 +147,18 @@ async def chat(request: ChatRequest):
     try:
         logger.info(f"Chat request: {request.message[:100]}...")
         
-        result = orchestrator.execute(request.message, request.context)
+        # Prepare context with flags
+        context = request.context or {}
+        if request.show_thoughts:
+            context['show_thoughts'] = True
+            
+        result = orchestrator.execute(request.message, context)
         
         return ChatResponse(
             success=result.get('success', True),
             intent=result.get('intent'),
             result=result.get('result'),
+            thought=result.get('thought'),
             error=result.get('error')
         )
     

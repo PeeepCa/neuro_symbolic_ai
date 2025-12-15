@@ -86,6 +86,7 @@ class AIConsole:
 - `/list [directory]` - List directory contents (default: current directory)
 
 ## System
+- `/think <query>` - Run a query with visible step-by-step reasoning
 - `/tools` - List all available MCP tools
 - `/clear` - Clear conversation history
 - `/help` - Show this help message
@@ -101,6 +102,7 @@ Simply type your question or request, and the AI will route it to the appropriat
 - "Write a Python function to calculate prime numbers"
 - "Solve: 3x + 7 = 22"
 - "What does the documentation say about API keys?"
+- "/think Explain how neural networks work"
 """
         console.print(Markdown(help_text))
     
@@ -124,6 +126,12 @@ Simply type your question or request, and the AI will route it to the appropriat
         
         elif cmd == '/help':
             self.print_help()
+            
+        elif cmd == '/think':
+            if not args:
+                console.print("[red]Error: Please provide a query to think about[/red]")
+            else:
+                self.process_query(args, show_thoughts=True)
         
         elif cmd == '/ingest':
             if not args:
@@ -361,13 +369,16 @@ Simply type your question or request, and the AI will route it to the appropriat
         except Exception as e:
             console.print(f"[red]Error listing directory: {e}[/red]")
     
-    def process_query(self, query: str):
+    def process_query(self, query: str, show_thoughts: bool = False):
         """Process a user query."""
         try:
             console.print("[yellow]Processing...[/yellow]")
             
             # Execute query
             context = {'history': self.conversation_history}
+            if show_thoughts:
+                context['show_thoughts'] = True
+                
             result = self.orchestrator.execute(query, context)
             
             # Add to history
@@ -383,12 +394,24 @@ Simply type your question or request, and the AI will route it to the appropriat
                 
                 console.print(f"\n[dim]Intent: {intent} | Model: {model}[/dim]\n")
                 
+                # Show thoughts if present
+                thought = result.get('thought')
+                if thought:
+                    console.print(Panel(
+                        Text(thought, style="italic"),
+                        title="Reasoning Process",
+                        border_style="magenta",
+                        expand=False
+                    ))
+                    console.print() # spacer
+                
                 # Format result based on type
                 result_data = result.get('result')
                 
                 if isinstance(result_data, str):
                     # Use Text to avoid markup interpretation of LLM output
-                    console.print(Panel(Text(result_data), border_style="green"))
+                    if result_data.strip():
+                        console.print(Panel(Text(result_data), border_style="green"))
                 elif isinstance(result_data, dict):
                     # Pretty print dict
                     import json

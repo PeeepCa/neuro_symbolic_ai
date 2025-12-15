@@ -458,7 +458,11 @@ class OrchestratorService:
         decision = routing.get('routing_decision', {})
         model_name = decision.get('model')
         action = decision.get('action')
-        parameters = decision.get('parameters', {})
+        parameters = decision.get('parameters', {}).copy() # Copy to avoid mutating original dict
+        
+        # Propagate flags from context to parameters
+        if context and context.get('show_thoughts'):
+            parameters['show_thoughts'] = True
         adapter_name = routing.get('adapter')
         
         try:
@@ -517,28 +521,40 @@ class OrchestratorService:
                 
                 if adapter_loaded:
                     # Execute with adapter
-                    result = self._execute_with_adapter(adapter_name, action, user_query, parameters, context)
+                    raw_result = self._execute_with_adapter(adapter_name, action, user_query, parameters, context)
                     
+                    if isinstance(raw_result, tuple):
+                        content, thought = raw_result
+                    else:
+                        content, thought = raw_result, None
+
                     return {
                         'success': True,
                         'intent': routing.get('intent'),
                         'model': adapter_name,
                         'adapter': adapter_name,
                         'action': action,
-                        'result': result
+                        'result': content,
+                        'thought': thought
                     }
                 else:
                     # Adapter not available - fall back to base model
                     logger.warning(f"Adapter '{adapter_name}' not available, using base model")
-                    result = self._execute_with_base_model(adapter_name, action, user_query, parameters, context)
+                    raw_result = self._execute_with_base_model(adapter_name, action, user_query, parameters, context)
                     
+                    if isinstance(raw_result, tuple):
+                        content, thought = raw_result
+                    else:
+                        content, thought = raw_result, None
+
                     return {
                         'success': True,
                         'intent': routing.get('intent'),
                         'model': 'base_model',
                         'adapter': None,
                         'action': action,
-                        'result': result,
+                        'result': content,
+                        'thought': thought,
                         'fallback': True
                     }
             
@@ -561,23 +577,28 @@ class OrchestratorService:
         query: str,
         parameters: Dict,
         context: Optional[Dict]
-    ) -> Any:
-        """Execute action using loaded adapter."""
+    ) -> tuple[str, Optional[str]]:
+        """Execute action using loaded adapter. Returns (content, thought)."""
         # Build prompt based on adapter type and action
         prompt = self._build_adapter_prompt(adapter_name, action, query, parameters, context)
         
+        # Adjust tokens for reasoning
+        max_tokens = parameters.get('max_tokens', 512)
+        if parameters.get('show_thoughts'):
+            max_tokens = max(max_tokens, 1024)
+            
         # Run inference
         result = self.runtime.infer(
             prompt=prompt,
-            max_tokens=parameters.get('max_tokens', 512),
+            max_tokens=max_tokens,
             temperature=parameters.get('temperature', 0.7),
             top_p=parameters.get('top_p', 0.9)
         )
         
         raw_text = result.get('text', '')
         
-        # Strip thinking tokens for clean output
-        return self._strip_thinking_tokens(raw_text)
+        # Extract thoughts
+        return self._extract_thoughts(raw_text)
     
     def _build_adapter_prompt(
         self,
@@ -588,14 +609,19 @@ class OrchestratorService:
         context: Optional[Dict]
     ) -> str:
         """Build prompt for adapter based on action."""
+        # Inject reasoning instruction
+        reasoning_instruction = ""
+        if parameters.get('show_thoughts'):
+            reasoning_instruction = "\nIMPORTANT: Explain your reasoning in <think> tags. Then, provide your final answer clearly."
+            
         if adapter_name == 'summary':
-            return f"Summarize the following text concisely:\n\n{query}\n\nSummary:"
+            return f"Summarize the following text concisely:{reasoning_instruction}\n\n{query}\n\nSummary:"
         
         elif adapter_name == 'code':
-            return f"Write clean, well-documented code for the following request:\n\n{query}\n\nCode:"
+            return f"Write clean, well-documented code for the following request:{reasoning_instruction}\n\n{query}\n\nCode:"
         
         elif adapter_name == 'math':
-            return f"Solve the following mathematical problem step by step:\n\n{query}\n\nSolution:"
+            return f"Solve the following mathematical problem step by step:{reasoning_instruction}\n\n{query}\n\nSolution:"
         
         elif adapter_name == 'knowledge':
             # Check for RAG context (from knowledge base search)
@@ -607,6 +633,7 @@ class OrchestratorService:
             
             if full_context:
                 return f"""Use the following context to answer the question. If the answer is in the context, use it. If not, say you don't have that information.
+{reasoning_instruction}
 
 Context:
 {full_context}
@@ -615,10 +642,10 @@ Question: {query}
 
 Answer:"""
             else:
-                return f"Question: {query}\n\nAnswer:"
+                return f"Question: {query}{reasoning_instruction}\n\nAnswer:"
         
         else:
-            return query
+            return f"{query}{reasoning_instruction}"
     
     def _execute_with_base_model(
         self,
@@ -627,29 +654,37 @@ Answer:"""
         query: str,
         parameters: Dict,
         context: Optional[Dict]
-    ) -> Any:
+    ) -> tuple[str, Optional[str]]:
         """Execute action using base model (fallback when adapter unavailable)."""
         # Build prompt for adapter based on action
         prompt_content = self._build_adapter_prompt(intended_adapter, action, query, parameters, context)
         
         # Construct chat messages
+        system_msg = "You are a helpful AI assistant. Answer concisely and accurately."
+        if parameters.get('show_thoughts'):
+            system_msg += " Explain your reasoning in <think> tags."
+            
         messages = [
-            {"role": "system", "content": "You are a helpful AI assistant. Answer concisely and accurately."},
+            {"role": "system", "content": system_msg},
             {"role": "user", "content": prompt_content}
         ]
         
         # Run inference with chat templating
+        max_tokens = parameters.get('max_tokens', 512)
+        if parameters.get('show_thoughts'):
+            max_tokens = max(max_tokens, 1024)
+            
         result = self.runtime.chat(
             messages=messages,
-            max_tokens=parameters.get('max_tokens', 512),
+            max_tokens=max_tokens,
             temperature=parameters.get('temperature', 0.7),
             top_p=parameters.get('top_p', 0.9)
         )
         
         raw_text = result.get('text', '')
         
-        # Strip thinking tokens for clean output
-        return self._strip_thinking_tokens(raw_text)
+        # Extract thoughts
+        return self._extract_thoughts(raw_text)
     
     def _execute_multi_step(self, routing: Dict, user_query: str, context: Optional[Dict]) -> Dict:
         """Execute multi-step request (preserved)."""
@@ -715,86 +750,98 @@ Answer:"""
         else:
             return {'success': False, 'error': f"Unknown orchestrator action: {action}"}
     
-    def _strip_thinking_tokens(self, text: str) -> str:
+    def _extract_thoughts(self, text: str) -> tuple[str, Optional[str]]:
         """
-        Strip thinking/reasoning tokens from model output.
-        
-        Some models (like GLM-4) include internal reasoning with <think> tags or 
-        output their chain-of-thought before the actual response. This method
-        extracts only the actual response.
+        Extract thinking/reasoning from model output.
+        Returns: (cleaned_content, thought_content)
         """
         import re
         
         if not text:
-            return text
+            return text, None
         
-        # Strip <think>...</think> blocks (GLM-4 style)
-        text = re.sub(r'<think>.*?</think>', '', text, flags=re.DOTALL)
+        thought = None
         
-        # Strip [THINK]...[/THINK] blocks
-        text = re.sub(r'\[THINK\].*?\[/THINK\]', '', text, flags=re.DOTALL | re.IGNORECASE)
+        # 1. Check for explicit <think> tags (GLM-4 / reasoning style)
+        think_match = re.search(r'<think>(.*?)</think>', text, flags=re.DOTALL)
+        if think_match:
+            thought = think_match.group(1).strip()
+            text = re.sub(r'<think>.*?</think>', '', text, flags=re.DOTALL)
         
-        # Strip thinking patterns like "Okay, the user..." or "Let me think..."
-        # Only if they appear at the start of a continuation after the actual response
+        # 2. Check for [THINK] tags (Reference implementation style)
+        elif '[THINK]' in text:
+            think_match = re.search(r'\[THINK\](.*?)\[/THINK\]', text, flags=re.DOTALL | re.IGNORECASE)
+            if think_match:
+                thought = think_match.group(1).strip()
+                text = re.sub(r'\[THINK\].*?\[/THINK\]', '', text, flags=re.DOTALL | re.IGNORECASE)
+        
+        # 3. Fallback: Check for common thinking patterns at start
+        # This is riskier as it might catch real text, so we only do it if the user enabled explicit reasoning
+        # ... logic preserved from _strip_thinking_tokens but capturing the thought ...
+        # For now, let's stick to explicit tags to be robust. 
+        # The old method aggressively stripped patterns. Let's keep a cleanup pass.
+        
+        # Cleanup any residual thinking patterns from the content
+        cleaned_text = self._strip_thinking_patterns(text)
+        
+        return cleaned_text.strip(), thought
+
+    def _strip_thinking_patterns(self, text: str) -> str:
+        """Helper to strip conversational thinking fillers."""
+        import re
         lines = text.split('\n')
         filtered_lines = []
         found_response = False
         
         for line in lines:
             stripped = line.strip()
-            # Skip empty lines at the start
             if not stripped and not found_response:
                 continue
             
-            # Check for thinking patterns that indicate internal reasoning
             thinking_patterns = [
                 r'^Okay,\s+(the\s+user|so\s+)',
                 r'^Let\s+me\s+(think|check|see)',
                 r'^Wait,\s+',
                 r'^Hmm,\s+',
                 r'^So\s+the\s+(user|assistant)',
-                r'^The\s+assistant\s+should',
-                r'^I\s+(need|should|will)\s+',
             ]
             
             is_thinking = any(re.match(pattern, stripped, re.IGNORECASE) for pattern in thinking_patterns)
             
             if is_thinking and found_response:
-                # Stop collecting after we hit thinking content following a response
                 break
             elif not is_thinking:
                 found_response = True
                 filtered_lines.append(line)
         
-        result = '\n'.join(filtered_lines).strip()
-        
-        # Fallback: if we stripped everything, return original (minus think tags)
-        if not result:
-            result = text.strip()
-        
-        return result
-    
-    def _generate_chat_response(self, query: str, parameters: Dict) -> str:
-        """Generate conversational response using base model."""
-        # Unload any adapter for chat
+        return '\n'.join(filtered_lines).strip() or text.strip()
+
+    def _generate_chat_response(self, query: str, parameters: Dict) -> tuple[str, Optional[str]]:
+        """Generate conversational response. Returns (content, thought)."""
+        # Unload adapters
         current_adapter = self.adapter_manager.get_current_adapter()
         if current_adapter:
             self.adapter_manager.unload_adapter(current_adapter)
         
-        # Simple chat prompt - be explicit about response format
-        prompt = f"You are a helpful AI assistant. Respond concisely and politely. Only output your response, no internal reasoning.\n\nUser: {query}\n\nAssistant:"
+        # Build prompt
+        system_instruction = "You are a helpful AI assistant. Respond concisely."
+        if parameters.get('show_thoughts'):
+            system_instruction += " You MUST strictly use <think> tags to explain your reasoning step-by-step before answering."
+        else:
+            system_instruction += " Only output your response, no internal reasoning."
+            
+        prompt = f"{system_instruction}\n\nUser: {query}\n\nAssistant:"
         
         result = self.runtime.infer(
             prompt=prompt,
-            max_tokens=96,
+            max_tokens=parameters.get('max_tokens', 256), # Increased for reasoning
             temperature=0.7,
             top_p=0.9
         )
         
         raw_text = result.get('text', "I'm sorry, I couldn't generate a response.")
         
-        # Post-process to strip thinking tokens
-        return self._strip_thinking_tokens(raw_text)
+        return self._extract_thoughts(raw_text)
     
     # Preserved methods for backward compatibility
     def load_orchestrator_model(self):
