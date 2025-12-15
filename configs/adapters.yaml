@@ -3,56 +3,56 @@
 
 adapters:
   ocr:
-    path: "models/adapters/ocr/adapter.gguf"
-    description: "OCR specialist for text extraction from images"
+    path: "models/gguf/qwen2.5-1.5b-instruct-q4_k_m.gguf" # Fallback to main model
+    description: "OCR specialist (using vision capabilities)"
     specialty: "optical_character_recognition"
     version: "1.0"
-    size_mb: 15.0
+    size_mb: 1800.0
     preload: false
     priority: 3
     
   vision:
-    path: "models/adapters/vision/adapter.gguf"
-    description: "Vision classifier for image understanding and classification"
+    path: "models/gguf/qwen2.5-1.5b-instruct-q4_k_m.gguf" # Fallback to main model
+    description: "Vision classifier"
     specialty: "image_classification"
     version: "1.0"
-    size_mb: 20.0
+    size_mb: 1800.0
     preload: false
     priority: 3
     
   code:
-    path: "models/adapters/code/adapter.gguf"
+    path: "models/gguf/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf"
     description: "Code generation and analysis specialist"
     specialty: "code_generation"
     version: "1.0"
-    size_mb: 25.0
-    preload: true  # Commonly used
+    size_mb: 1800.0
+    preload: false
     priority: 1
     
   math:
-    path: "models/adapters/math/adapter.gguf"
-    description: "Mathematical reasoning and problem solving"
+    path: "models/gguf/qwen2.5-1.5b-instruct-q4_k_m.gguf" # Use main model
+    description: "Mathematical reasoning"
     specialty: "mathematical_reasoning"
     version: "1.0"
-    size_mb: 18.0
+    size_mb: 1800.0
     preload: false
     priority: 2
     
   knowledge:
-    path: "models/adapters/knowledge/adapter.gguf"
-    description: "Knowledge retrieval and reasoning with RAG integration"
+    path: "models/gguf/qwen2.5-1.5b-instruct-q4_k_m.gguf"
+    description: "Knowledge retrieval and reasoning"
     specialty: "knowledge_reasoning"
     version: "1.0"
-    size_mb: 22.0
-    preload: true  # Commonly used
+    size_mb: 1800.0
+    preload: false
     priority: 1
     
   summary:
-    path: "models/adapters/summary/adapter.gguf"
+    path: "models/gguf/qwen2.5-1.5b-instruct-q4_k_m.gguf"
     description: "Text summarization specialist"
     specialty: "summarization"
     version: "1.0"
-    size_mb: 16.0
+    size_mb: 1800.0
     preload: false
     priority: 2
 

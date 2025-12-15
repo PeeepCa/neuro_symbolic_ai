@@ -3,24 +3,13 @@
 
 # Base Model Configuration
 base_model:
-  # GGUF models for llama.cpp (Mac/CPU/Intel):
-  # - "models/base/glm-4.6v-flash/model.gguf" (vision + reasoning, recommended)
-  # - "models/base/qwen2.5-7b/model.gguf" (strong general performance)
-  # - "models/base/llama-3.1-8b/model.gguf" (most compatible)
-  
-  # Default path for llama.cpp runtimes (Mac, CPU, Intel)
-  path: "models/base/glm-4.6v-flash/model.gguf"
+  # Default path for llama.cpp runtimes
+  path: "models/gguf/qwen2.5-1.5b-instruct-q4_k_m.gguf"
   context_length: 2048
   
   # HuggingFace models for CUDA/Windows (transformers format):
   # These are used automatically on Windows with NVIDIA GPU
   cuda_path: "Qwen/Qwen2.5-3B-Instruct"  # Good balance of speed/quality
-  # cuda_path: "microsoft/Phi-3-mini-4k-instruct"  # Smaller, faster
-  # cuda_path: "mistralai/Mistral-7B-Instruct-v0.3"  # Larger, better quality
-  
-  # Low-memory variant (for 8GB systems)
-  low_memory_path: "models/base/glm-4.6v-flash/model.gguf"
-  low_memory_context: 1024
 
 # Multi-Model Configuration (for low-VRAM systems)
 # This approach keeps a small router model always loaded and swaps specialist models on-demand

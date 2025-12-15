@@ -561,3 +561,45 @@ response'
 2025-12-12 13:32:14,496 - runtime.runtime_llamacpp - ERROR - Base model not loaded
 2025-12-12 13:32:14,497 - orchestrator.adapter_manager - ERROR - Failed to load adapter 'knowledge'
 2025-12-12 13:32:14,497 - orchestrator.orchestrator_service - WARNING - Adapter 'knowledge' not available, using base model
+2025-12-15 12:17:47,387 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-15 12:17:47,508 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-15 12:18:16,499 - knowledge_base.vectorstore - WARNING - Index is empty
+2025-12-15 12:18:16,499 - runtime.runtime_llamacpp - ERROR - Base model not loaded
+2025-12-15 12:18:16,499 - orchestrator.adapter_manager - ERROR - Failed to load adapter 'knowledge'
+2025-12-15 12:18:16,500 - orchestrator.orchestrator_service - WARNING - Adapter 'knowledge' not available, using base model
+2025-12-15 12:20:08,616 - knowledge_base.vectorstore - WARNING - Index is empty
+2025-12-15 12:20:08,617 - runtime.runtime_llamacpp - ERROR - Base model not loaded
+2025-12-15 12:20:08,617 - orchestrator.adapter_manager - ERROR - Failed to load adapter 'knowledge'
+2025-12-15 12:20:08,617 - orchestrator.orchestrator_service - WARNING - Adapter 'knowledge' not available, using base model
+2025-12-15 12:21:07,257 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-15 12:21:07,324 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-15 12:21:20,555 - knowledge_base.vectorstore - WARNING - Index is empty
+2025-12-15 12:21:20,556 - runtime.runtime_llamacpp - ERROR - Base model not loaded
+2025-12-15 12:21:20,556 - orchestrator.adapter_manager - ERROR - Failed to load adapter 'knowledge'
+2025-12-15 12:21:20,556 - orchestrator.orchestrator_service - WARNING - Adapter 'knowledge' not available, using base model
+2025-12-15 12:21:29,745 - knowledge_base.vectorstore - WARNING - Index is empty
+2025-12-15 12:21:29,746 - runtime.runtime_llamacpp - ERROR - Base model not loaded
+2025-12-15 12:21:29,746 - orchestrator.adapter_manager - ERROR - Failed to load adapter 'knowledge'
+2025-12-15 12:21:29,746 - orchestrator.orchestrator_service - WARNING - Adapter 'knowledge' not available, using base model
+2025-12-15 12:22:07,106 - knowledge_base.vectorstore - WARNING - Index is empty
+2025-12-15 12:22:07,106 - runtime.runtime_llamacpp - ERROR - Base model not loaded
+2025-12-15 12:22:07,106 - orchestrator.adapter_manager - ERROR - Failed to load adapter 'knowledge'
+2025-12-15 12:22:07,107 - orchestrator.orchestrator_service - WARNING - Adapter 'knowledge' not available, using base model
+2025-12-15 12:22:23,811 - knowledge_base.vectorstore - WARNING - Index is empty
+2025-12-15 12:22:23,811 - runtime.runtime_llamacpp - ERROR - Base model not loaded
+2025-12-15 12:22:23,811 - orchestrator.adapter_manager - ERROR - Failed to load adapter 'knowledge'
+2025-12-15 12:22:23,812 - orchestrator.orchestrator_service - WARNING - Adapter 'knowledge' not available, using base model
+2025-12-15 12:22:39,170 - knowledge_base.vectorstore - WARNING - Index is empty
+2025-12-15 12:22:39,171 - runtime.runtime_llamacpp - ERROR - Base model not loaded
+2025-12-15 12:22:39,171 - orchestrator.adapter_manager - ERROR - Failed to load adapter 'knowledge'
+2025-12-15 12:22:39,171 - orchestrator.orchestrator_service - WARNING - Adapter 'knowledge' not available, using base model
+2025-12-15 12:23:02,632 - knowledge_base.vectorstore - WARNING - Index is empty
+2025-12-15 12:23:02,633 - runtime.runtime_llamacpp - ERROR - Base model not loaded
+2025-12-15 12:23:02,633 - orchestrator.adapter_manager - ERROR - Failed to load adapter 'knowledge'
+2025-12-15 12:23:02,633 - orchestrator.orchestrator_service - WARNING - Adapter 'knowledge' not available, using base model
+2025-12-15 12:23:18,550 - knowledge_base.vectorstore - WARNING - Index is empty
+2025-12-15 12:23:18,550 - runtime.runtime_llamacpp - ERROR - Base model not loaded
+2025-12-15 12:23:18,550 - orchestrator.adapter_manager - ERROR - Failed to load adapter 'knowledge'
+2025-12-15 12:23:18,550 - orchestrator.orchestrator_service - WARNING - Adapter 'knowledge' not available, using base model
+2025-12-15 12:31:50,171 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base\vectorstore\faiss_index.bin
+2025-12-15 12:31:50,235 - knowledge_base.vectorstore - WARNING - Index file not found: knowledge_base\vectorstore\faiss_index.bin

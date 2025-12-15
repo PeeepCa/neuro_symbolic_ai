@@ -146,6 +146,18 @@ mcp_tool_rules:
       - "db query"
       - "sqlite"
 
+  - trigger: "time info"
+    tool_category: "time_tools"
+    examples:
+      - "what time is it"
+      - "current time"
+      - "get date"
+      - "todays date"
+      - "check time"
+      - "time in london"
+      - "date and time"
+      - "current datetime"
+
 # Symbolic Reasoning Triggers
 symbolic_triggers:
   - pattern: "validate|verify|check"

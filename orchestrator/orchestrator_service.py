@@ -248,7 +248,7 @@ class OrchestratorService:
     
     def _load_routing_rules(self) -> dict:
         """Load routing rules from YAML."""
-        rules_path = Path(self.orch_config.get('routing_rules', 'orchestrator/orchestration_rules.yaml'))
+        rules_path = Path(self.orch_config.get('routing_rules', 'configs/orchestration_rules.yaml'))
         if rules_path.exists():
             with open(rules_path, 'r') as f:
                 return yaml.safe_load(f)
@@ -358,6 +358,7 @@ class OrchestratorService:
                 if len(parts) > 1:
                     content_search = parts[1].strip().split(' in ')[0].strip()
             
+
             return {
                 'intent': 'tool_use',
                 'routing_decision': {
@@ -368,6 +369,26 @@ class OrchestratorService:
                         'pattern': '*',
                         'content_search': content_search
                     }
+                }
+            }
+        
+        # Time and Date
+        elif any(word in query_lower for word in ['time', 'clock']) and 'what' in query_lower:
+             return {
+                'intent': 'tool_use',
+                'routing_decision': {
+                    'model': 'time_tools',
+                    'action': 'get_current_time',
+                    'parameters': {}
+                }
+            }
+        elif 'date' in query_lower and ('what' in query_lower or 'current' in query_lower or 'today' in query_lower):
+             return {
+                'intent': 'tool_use',
+                'routing_decision': {
+                    'model': 'time_tools',
+                    'action': 'get_current_date',
+                    'parameters': {}
                 }
             }
         
@@ -452,7 +473,7 @@ class OrchestratorService:
                 }
             
             # Handle file tools
-            if model_name == 'file_tools':
+            if model_name == 'file_tools' or model_name == 'time_tools':
                 result = self._execute_file_tool(action, parameters)
                 return {
                     'success': True,

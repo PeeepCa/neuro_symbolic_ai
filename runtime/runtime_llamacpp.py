@@ -151,9 +151,40 @@ class LlamaCppRuntime:
         
         try:
             start_time = time.time()
-            adapter_path = Path(adapter_path)
+            adapter_path_obj = Path(adapter_path)
+            name = adapter_name or adapter_path_obj.stem
             
-            if not adapter_path.exists():
+            # Check if this is actually a request for a specialist model (Multi-Model)
+            # This allows AdapterManager to control Multi-Model switching
+            if self.multi_model_enabled:
+                # Check if name matches a specialist or if path matches a specialist's GGUF
+                specialist_type = None
+                
+                # Check by name 'code', 'math', etc.
+                if name in self.model_metadata and name != 'router':
+                    specialist_type = name
+                
+                # Check by filename match
+                if not specialist_type:
+                    for s_name, s_config in self.model_metadata.items():
+                        if s_config.get('gguf_filename') == adapter_path_obj.name:
+                            specialist_type = s_name
+                            break
+                
+                if specialist_type:
+                    logger.info(f"Request to load adapter '{name}' mapped to specialist model '{specialist_type}'")
+                    success = self.load_specialist_model(specialist_type)
+                    if success:
+                        self.loaded_adapter = {
+                            'path': str(adapter_path),
+                            'name': specialist_type,
+                            'type': 'specialist'
+                        }
+                        return True
+                    return False
+            
+            # Standard LoRA loading
+            if not adapter_path_obj.exists():
                 logger.error(f"Adapter file not found: {adapter_path}")
                 return False
             
@@ -169,7 +200,8 @@ class LlamaCppRuntime:
             # For now, we'll track the adapter path
             self.loaded_adapter = {
                 'path': str(adapter_path),
-                'name': adapter_name or adapter_path.stem,
+                'name': name,
+                'type': 'lora'
             }
             
             load_time = (time.time() - start_time) * 1000  # Convert to ms

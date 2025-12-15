@@ -47,8 +47,20 @@ class MCPServer:
             logger.warning(f"Tools path does not exist: {tools_path}")
             return
         
-        # Load each enabled tool module
-        for tool_module in enabled_tools:
+        # Determine which modules to load
+        modules_to_load = []
+        
+        if enabled_tools:
+            # Load explicitly enabled tools
+            modules_to_load = enabled_tools
+        else:
+            # Auto-discover tools
+            logger.info(f"Auto-discovering tools in {tools_path}")
+            for file_path in tools_path.glob("*_tools.py"):
+                modules_to_load.append(file_path.stem)
+        
+        # Load each tool module
+        for tool_module in modules_to_load:
             try:
                 module_path = f"mcp_server.tools.{tool_module}"
                 module = importlib.import_module(module_path)

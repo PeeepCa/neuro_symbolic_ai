@@ -144,6 +144,7 @@ class UnifiedInference:
             return False
         
         start_time = time.time()
+        # Correct argument order: (adapter_path, adapter_name)
         success = self.runtime.load_adapter(adapter_path, adapter_name)
         load_time = (time.time() - start_time) * 1000  # ms
         

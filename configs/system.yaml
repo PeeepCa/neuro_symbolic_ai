@@ -30,10 +30,8 @@ mcp_server:
   auto_discover: true  # Automatically discover tools
   
   # Enabled tool categories
-  enabled_tools:
-    - "file_tools"
-    - "http_tools"
-    - "db_tools"
+  # Leave empty or comment out to auto-discover all tools in tools_path
+  # enabled_tools: []
   
   # Tool execution settings
   timeout_seconds: 30
@@ -75,7 +73,7 @@ knowledge_base:
 
 # Orchestrator Settings
 orchestrator:
-  routing_rules: "orchestrator/orchestration_rules.yaml"
+  routing_rules: "configs/orchestration_rules.yaml"
   system_prompt: "orchestrator/prompts/system_orchestrator_prompt.txt"
   routing_examples: "orchestrator/prompts/routing_examples.jsonl"
   
