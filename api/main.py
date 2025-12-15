@@ -204,8 +204,8 @@ async def ingest_file(file: UploadFile = File(...)):
         raise HTTPException(status_code=500, detail=str(e))
 
 
-@app.post("/ingest/text", response_model=IngestResponse)
-async def ingest_text(text: str = Form(...), metadata: Optional[str] = Form(None)):
+@app.post("/learn", response_model=IngestResponse)
+async def learn(text: str = Form(...), metadata: Optional[str] = Form(None)):
     """
     Ingest raw text into the knowledge base.
     

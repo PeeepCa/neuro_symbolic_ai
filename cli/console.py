@@ -74,9 +74,9 @@ class AIConsole:
         help_text = """
 # Available Commands
 
-## Knowledge Base
+## Memory & Learning
+- `/learn <text>` - Teach the AI a new fact (saves to long-term memory)
 - `/ingest <file_path>` - Ingest a document file into knowledge base
-- `/ingest-text <text>` - Ingest raw text directly into knowledge base
 - `/ingest-dir <directory>` - Ingest all documents from a directory
 - `/search <query>` - Search the knowledge base
 - `/stats` - Show system statistics
@@ -133,17 +133,17 @@ Simply type your question or request, and the AI will route it to the appropriat
             else:
                 self.process_query(args, show_thoughts=True)
         
+        elif cmd == '/learn':
+            if not args:
+                console.print("[red]Error: Please provide text to learn[/red]")
+            else:
+                self.ingest_text(args)
+        
         elif cmd == '/ingest':
             if not args:
                 console.print("[red]Error: Please provide a file path[/red]")
             else:
                 self.ingest_file(args)
-        
-        elif cmd == '/ingest-text':
-            if not args:
-                console.print("[red]Error: Please provide text to ingest[/red]")
-            else:
-                self.ingest_text(args)
         
         elif cmd == '/search':
             if not args:
