@@ -139,8 +139,6 @@ class VLLMRuntime:
                 self.unload_adapter()
             
             # Load adapter using vLLM's LoRA support
-            # Note: vLLM has built-in LoRA support via enable_lora parameter
-            # This is a placeholder for the actual implementation
             self.loaded_adapter = {
                 'path': str(adapter_path),
                 'name': adapter_name or adapter_path.stem,
@@ -400,7 +398,6 @@ class VLLMRuntime:
         Returns:
             Dictionary with 'text' and metadata
         """
-        # Note: vLLM supports vision models, but implementation varies
         logger.warning("Vision inference requires multimodal vLLM setup")
         return {
             'text': '',

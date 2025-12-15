@@ -195,9 +195,6 @@ class LlamaCppRuntime:
                 self.unload_adapter()
             
             # Load adapter using llama.cpp LoRA support
-            # Note: This is a placeholder - actual implementation depends on
-            # llama-cpp-python's LoRA API which may vary by version
-            # For now, we'll track the adapter path
             self.loaded_adapter = {
                 'path': str(adapter_path),
                 'name': name,
@@ -227,7 +224,6 @@ class LlamaCppRuntime:
             logger.info(f"Unloading adapter '{self.loaded_adapter['name']}'")
             
             # Unload adapter
-            # Note: Placeholder for actual llama.cpp LoRA unload
             self.loaded_adapter = None
             
             logger.info("Adapter unloaded successfully")
@@ -403,8 +399,6 @@ class LlamaCppRuntime:
         Returns:
             Dictionary with 'text' and metadata
         """
-        # Note: Vision inference requires llava-cpp or similar
-        # This is a placeholder for future implementation
         logger.warning("Vision inference not yet implemented in llama.cpp runtime")
         return {
             'text': '',

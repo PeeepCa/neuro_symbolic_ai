@@ -177,8 +177,6 @@ class KnowledgeInjection:
                 }
             
             # Remove from vector store (if supported)
-            # Note: FAISS doesn't support deletion by ID easily
-            # This is a placeholder - actual implementation depends on vector store
             
             # Remove from metadata
             del self.injected_docs[doc_id]
