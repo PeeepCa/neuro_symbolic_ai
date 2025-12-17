@@ -244,3 +244,26 @@ export const ingestFile = async (file: File): Promise<IngestResponse> => {
         throw error;
     }
 };
+
+export interface ClearKBResponse {
+    success: boolean;
+    message?: string;
+    error?: string;
+}
+
+export const clearKnowledgeBase = async (): Promise<ClearKBResponse> => {
+    try {
+        const response = await fetch(`${API_URL}/clear-kb`, {
+            method: 'DELETE',
+        });
+
+        if (!response.ok) {
+            throw new Error(`Error: ${response.statusText}`);
+        }
+
+        return await response.json();
+    } catch (error) {
+        console.error("Clear KB API Error:", error);
+        throw error;
+    }
+};

@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { Upload, FolderUp, Database, FileText, Trash2, Loader2 } from 'lucide-react';
-import { getStats, ingestFile, type StatsResponse } from '../services/api';
+import { getStats, ingestFile, clearKnowledgeBase, type StatsResponse } from '../services/api';
 
 interface Document {
     id: string;
@@ -80,9 +80,31 @@ const DatabasePanel = () => {
     };
 
     const handleRemoveDocument = (docId: string) => {
-        // For now, just remove from local state
-        // TODO: Add API endpoint for deletion
+        // Remove from local state (individual document deletion not supported by FAISS)
         setDocuments(prev => prev.filter(d => d.id !== docId));
+    };
+
+    const handleClearAll = async () => {
+        if (!confirm('Are you sure you want to clear all documents from the knowledge base?')) {
+            return;
+        }
+
+        setIsLoading(true);
+        try {
+            const result = await clearKnowledgeBase();
+            if (result.success) {
+                setDocuments([]);
+                setUploadStatus('Knowledge base cleared successfully');
+                await loadStats();
+            } else {
+                setUploadStatus(`Failed to clear: ${result.error || 'Unknown error'}`);
+            }
+        } catch (error) {
+            console.error('Failed to clear knowledge base:', error);
+            setUploadStatus('Failed to clear knowledge base');
+        } finally {
+            setIsLoading(false);
+        }
     };
 
     return (
@@ -167,6 +189,16 @@ const DatabasePanel = () => {
                 >
                     <FolderUp className="w-4 h-4" />
                     Upload Folder
+                </button>
+
+                <button
+                    onClick={handleClearAll}
+                    disabled={isLoading || (stats?.knowledge_base?.total_vectors === 0)}
+                    className="flex items-center gap-2 px-4 py-2 bg-red-600 hover:bg-red-500 
+                               text-white rounded-lg transition-colors disabled:opacity-50 ml-auto"
+                >
+                    <Trash2 className="w-4 h-4" />
+                    Clear All
                 </button>
             </div>
 

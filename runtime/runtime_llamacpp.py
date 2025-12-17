@@ -256,12 +256,14 @@ class LlamaCppRuntime:
         """
         # Use multi-model system if enabled
         if self.multi_model_enabled:
-            # Extract last user message for routing
+            # Pass the full messages to infer - the user message may contain RAG context
+            # Find last user message which may include injected context from orchestrator
             user_msg = next((m['content'] for m in reversed(messages) if m.get('role') == 'user'), '')
             return self.infer_multi_model(
-                prompt=user_msg,
+                prompt=user_msg,  # This contains the full prompt including RAG context
                 max_tokens=max_tokens,
                 temperature=temperature,
+                messages=messages,  # Pass full messages for better context
                 **kwargs
             )
 
@@ -691,11 +693,20 @@ class LlamaCppRuntime:
         prompt: str,
         max_tokens: int = 512,
         temperature: float = 0.7,
+        messages: Optional[List[Dict[str, str]]] = None,
         **kwargs
     ) -> Dict[str, Any]:
         """Run inference using multi-model system."""
-        # 1. Route
-        specialist_type = self.route_query(prompt)
+        # 1. Route (use original prompt for routing, not RAG-enhanced)
+        # Extract just the question for routing if prompt contains context
+        routing_prompt = prompt
+        if 'Context:' in prompt and 'Question:' in prompt:
+            # Extract just the question part for routing
+            try:
+                routing_prompt = prompt.split('Question:')[-1].split('Answer:')[0].strip()
+            except:
+                pass
+        specialist_type = self.route_query(routing_prompt)
         
         # 2. Load specialist
         if not self.load_specialist_model(specialist_type):
@@ -704,15 +715,18 @@ class LlamaCppRuntime:
         # 3. Infer
         start_time = time.time()
         
-        # Construct messages for chat-tuned models
-        messages = [
-            {"role": "system", "content": "You are a helpful AI assistant."},
-            {"role": "user", "content": prompt}
-        ]
+        # Use pre-built messages if provided (contains RAG context), otherwise build simple messages
+        if messages:
+            chat_messages = messages
+        else:
+            chat_messages = [
+                {"role": "system", "content": "You are a helpful AI assistant."},
+                {"role": "user", "content": prompt}
+            ]
         
         try:
             response = self.current_specialist.create_chat_completion(
-                messages=messages,
+                messages=chat_messages,
                 max_tokens=max_tokens,
                 temperature=temperature,
                 **kwargs

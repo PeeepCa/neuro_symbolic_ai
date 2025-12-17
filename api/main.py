@@ -420,6 +420,26 @@ async def get_stats():
         raise HTTPException(status_code=500, detail=str(e))
 
 
+@app.delete("/clear-kb")
+async def clear_knowledge_base():
+    """Clear all documents from the knowledge base."""
+    try:
+        # Clear the vector store
+        knowledge_base.vector_store.clear()
+        knowledge_base.vector_store.save()
+        
+        logger.info("Knowledge base cleared successfully")
+        
+        return {
+            "success": True,
+            "message": "Knowledge base cleared successfully"
+        }
+    
+    except Exception as e:
+        logger.error(f"Error clearing knowledge base: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
 @app.get("/tools")
 async def list_tools():
     """List all available MCP tools."""
