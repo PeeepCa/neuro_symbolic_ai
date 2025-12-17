@@ -16,8 +16,10 @@ export interface SendMessageOptions {
 
 export interface StatsResponse {
     knowledge_base?: {
-        documents?: number;
-        vectors?: number;
+        total_vectors?: number;
+        dimension?: number;
+        index_type?: string;
+        metadata_count?: number;
     };
     services?: {
         orchestrator?: string;
@@ -72,5 +74,145 @@ export const checkHealth = async (): Promise<boolean> => {
         return response.ok;
     } catch {
         return false;
+    }
+};
+
+export interface LearnResponse {
+    success: boolean;
+    doc_id?: string;
+    chunks?: number;
+    error?: string;
+}
+
+export const learn = async (text: string): Promise<LearnResponse> => {
+    try {
+        const formData = new FormData();
+        formData.append('text', text);
+
+        const response = await fetch(`${API_URL}/learn`, {
+            method: 'POST',
+            body: formData,
+        });
+
+        if (!response.ok) {
+            throw new Error(`Error: ${response.statusText}`);
+        }
+
+        return await response.json();
+    } catch (error) {
+        console.error("Learn API Error:", error);
+        throw error;
+    }
+};
+
+export interface SearchResponse {
+    success: boolean;
+    query: string;
+    results: Array<{
+        text: string;
+        score: number;
+        metadata?: any;
+    }>;
+}
+
+export const search = async (query: string, topK: number = 5): Promise<SearchResponse> => {
+    try {
+        const response = await fetch(`${API_URL}/search`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ query, top_k: topK }),
+        });
+
+        if (!response.ok) {
+            throw new Error(`Error: ${response.statusText}`);
+        }
+
+        return await response.json();
+    } catch (error) {
+        console.error("Search API Error:", error);
+        throw error;
+    }
+};
+
+export interface ToolsResponse {
+    success: boolean;
+    tools: Array<{
+        name: string;
+        schema?: any;
+    }>;
+}
+
+export const listTools = async (): Promise<ToolsResponse> => {
+    try {
+        const response = await fetch(`${API_URL}/tools`);
+
+        if (!response.ok) {
+            throw new Error(`Error: ${response.statusText}`);
+        }
+
+        return await response.json();
+    } catch (error) {
+        console.error("Tools API Error:", error);
+        throw error;
+    }
+};
+
+export interface ReadFileResponse {
+    success: boolean;
+    file_path: string;
+    content: string;
+}
+
+export const readFile = async (filePath: string): Promise<ReadFileResponse> => {
+    try {
+        const response = await fetch(`${API_URL}/read`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ file_path: filePath }),
+        });
+
+        if (!response.ok) {
+            throw new Error(`Error: ${response.statusText}`);
+        }
+
+        return await response.json();
+    } catch (error) {
+        console.error("Read File API Error:", error);
+        throw error;
+    }
+};
+
+export interface ListDirectoryResponse {
+    success: boolean;
+    directory_path: string;
+    items: Array<{
+        name: string;
+        is_dir: boolean;
+        size?: number;
+    }>;
+}
+
+export const listDirectory = async (directoryPath: string = "."): Promise<ListDirectoryResponse> => {
+    try {
+        const response = await fetch(`${API_URL}/list`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ directory_path: directoryPath }),
+        });
+
+        if (!response.ok) {
+            throw new Error(`Error: ${response.statusText}`);
+        }
+
+        return await response.json();
+    } catch (error) {
+        console.error("List Directory API Error:", error);
+        throw error;
     }
 };

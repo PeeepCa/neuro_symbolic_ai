@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { sendMessage } from '../services/api';
+import { sendMessage, learn, search, listTools, readFile, listDirectory } from '../services/api';
+
 
 interface ChatInputProps {
     onSendMessage: (role: 'user' | 'assistant' | 'system', content: string, thought?: string, modelInfo?: { name?: string; size?: number }) => void;
@@ -10,14 +11,26 @@ interface ChatInputProps {
 
 const HELP_TEXT = `**Available Commands:**
 
-• \`/help\` - Show this help message
+**Memory & Learning**
+• \`/learn <text>\` - Teach the AI a new fact (saves to long-term memory)
+• \`/search <query>\` - Search the knowledge base
+• \`/stats\` - Show system statistics
+
+**File Operations**
+• \`/read <file_path>\` - Read and display file contents
+• \`/list [directory]\` - List directory contents (default: current directory)
+
+**System**
 • \`/think <message>\` - Show AI's reasoning process for this message
+• \`/tools\` - List all available MCP tools
 • \`/clear\` - Clear chat history
+• \`/help\` - Show this help message
 
 **Tips:**
 • Use the 💭 toggle in the header to always show AI thoughts
 • Type normally to chat with Symboliq
 • The AI can help with code, analysis, and vision tasks`;
+
 
 const ChatInput = ({ onSendMessage, isLoading, setIsLoading, showThoughts }: ChatInputProps) => {
     const [input, setInput] = useState('');
@@ -70,6 +83,158 @@ const ChatInput = ({ onSendMessage, isLoading, setIsLoading, showThoughts }: Cha
                     } catch (error) {
                         console.error("Failed to send message", error);
                         onSendMessage('assistant', 'Sorry, I encountered an error. Please try again.');
+                    } finally {
+                        setIsLoading(false);
+                    }
+                    return;
+
+                case '/learn':
+                    if (!commandArg) {
+                        onSendMessage('user', userMessage);
+                        onSendMessage('system', 'Usage: `/learn <text>` - Teach the AI a new fact');
+                        return;
+                    }
+                    onSendMessage('user', userMessage);
+                    setIsLoading(true);
+                    try {
+                        const response = await learn(commandArg);
+                        if (response.success) {
+                            onSendMessage('system', `✓ Text learned successfully!\nDocument ID: ${response.doc_id}\nChunks: ${response.chunks}`);
+                        } else {
+                            onSendMessage('system', `Error: ${response.error}`);
+                        }
+                    } catch (error) {
+                        console.error("Learn error:", error);
+                        onSendMessage('system', 'Failed to learn text. Please try again.');
+                    } finally {
+                        setIsLoading(false);
+                    }
+                    return;
+
+                case '/search':
+                    if (!commandArg) {
+                        onSendMessage('user', userMessage);
+                        onSendMessage('system', 'Usage: `/search <query>` - Search the knowledge base');
+                        return;
+                    }
+                    onSendMessage('user', userMessage);
+                    setIsLoading(true);
+                    try {
+                        const response = await search(commandArg);
+                        if (response.success && response.results.length > 0) {
+                            let resultText = `**Found ${response.results.length} results:**\n\n`;
+                            response.results.forEach((result, i) => {
+                                const preview = result.text.length > 200 ? result.text.substring(0, 200) + '...' : result.text;
+                                resultText += `**Result ${i + 1}** (score: ${result.score.toFixed(3)})\n${preview}\n\n`;
+                            });
+                            onSendMessage('system', resultText);
+                        } else {
+                            onSendMessage('system', 'No results found.');
+                        }
+                    } catch (error) {
+                        console.error("Search error:", error);
+                        onSendMessage('system', 'Failed to search. Please try again.');
+                    } finally {
+                        setIsLoading(false);
+                    }
+                    return;
+
+                case '/stats':
+                    onSendMessage('user', userMessage);
+                    setIsLoading(true);
+                    try {
+                        const { getStats } = await import('../services/api');
+                        const response = await getStats();
+                        const kb = response.knowledge_base || {};
+                        let statsText = '**System Statistics**\n\n';
+                        statsText += `**Knowledge Base:**\n`;
+                        statsText += `• Total vectors: ${kb.total_vectors || 0}\n`;
+                        statsText += `• Dimension: ${kb.dimension || 0}\n`;
+                        statsText += `• Index type: ${kb.index_type || 'N/A'}\n`;
+                        onSendMessage('system', statsText);
+                    } catch (error) {
+                        console.error("Stats error:", error);
+                        onSendMessage('system', 'Failed to get stats. Please try again.');
+                    } finally {
+                        setIsLoading(false);
+                    }
+                    return;
+
+                case '/tools':
+                    onSendMessage('user', userMessage);
+                    setIsLoading(true);
+                    try {
+                        const response = await listTools();
+                        if (response.success && response.tools.length > 0) {
+                            let toolsText = `**Available MCP Tools (${response.tools.length}):**\n\n`;
+                            response.tools.forEach(tool => {
+                                const desc = tool.schema?.description || 'No description';
+                                const shortDesc = desc.length > 60 ? desc.substring(0, 60) + '...' : desc;
+                                toolsText += `• **${tool.name}**: ${shortDesc}\n`;
+                            });
+                            onSendMessage('system', toolsText);
+                        } else {
+                            onSendMessage('system', 'No tools available.');
+                        }
+                    } catch (error) {
+                        console.error("Tools error:", error);
+                        onSendMessage('system', 'Failed to list tools. Please try again.');
+                    } finally {
+                        setIsLoading(false);
+                    }
+                    return;
+
+                case '/read':
+                    if (!commandArg) {
+                        onSendMessage('user', userMessage);
+                        onSendMessage('system', 'Usage: `/read <file_path>` - Read and display file contents');
+                        return;
+                    }
+                    onSendMessage('user', userMessage);
+                    setIsLoading(true);
+                    try {
+                        const response = await readFile(commandArg);
+                        if (response.success) {
+                            const content = response.content.length > 2000
+                                ? response.content.substring(0, 2000) + '\n... [truncated]'
+                                : response.content;
+                            onSendMessage('system', `**File: ${response.file_path}**\n\n\`\`\`\n${content}\n\`\`\``);
+                        }
+                    } catch (error) {
+                        console.error("Read error:", error);
+                        onSendMessage('system', `Failed to read file: ${commandArg}`);
+                    } finally {
+                        setIsLoading(false);
+                    }
+                    return;
+
+                case '/list':
+                    const dirPath = commandArg || '.';
+                    onSendMessage('user', userMessage);
+                    setIsLoading(true);
+                    try {
+                        const response = await listDirectory(dirPath);
+                        if (response.success && response.items.length > 0) {
+                            let listText = `**Directory: ${response.directory_path}** (${response.items.length} items)\n\n`;
+                            response.items.sort((a, b) => {
+                                if (a.is_dir && !b.is_dir) return -1;
+                                if (!a.is_dir && b.is_dir) return 1;
+                                return a.name.localeCompare(b.name);
+                            }).forEach(item => {
+                                if (item.is_dir) {
+                                    listText += `📁 **${item.name}/**\n`;
+                                } else {
+                                    const size = item.size ? ` (${item.size.toLocaleString()} bytes)` : '';
+                                    listText += `📄 ${item.name}${size}\n`;
+                                }
+                            });
+                            onSendMessage('system', listText);
+                        } else {
+                            onSendMessage('system', 'Directory is empty.');
+                        }
+                    } catch (error) {
+                        console.error("List error:", error);
+                        onSendMessage('system', `Failed to list directory: ${dirPath}`);
                     } finally {
                         setIsLoading(false);
                     }

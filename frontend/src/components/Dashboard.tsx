@@ -5,9 +5,10 @@ import type { Message } from '../App';
 interface DashboardProps {
     messages: Message[];
     isLoading: boolean;
+    onSendMessage?: (message: string) => void;
 }
 
-const WelcomeScreen = () => (
+const WelcomeScreen = ({ onSendMessage }: { onSendMessage?: (message: string) => void }) => (
     <div className="flex gap-6 animate-fade-in">
         <div className="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center flex-shrink-0 bg-black">
             <Bot className="w-4 h-4 text-white" />
@@ -29,17 +30,26 @@ const WelcomeScreen = () => (
             </p>
 
             <div className="grid grid-cols-3 gap-4 mt-4">
-                <div className="border border-neutral-800 p-4 rounded-lg hover:border-neutral-600 cursor-pointer transition-colors bg-neutral-900/20">
+                <div
+                    className="border border-neutral-800 p-4 rounded-lg hover:border-neutral-600 cursor-pointer transition-colors bg-neutral-900/20"
+                    onClick={() => onSendMessage?.("Create a Python function that implements a binary search algorithm with proper error handling and type hints. Include docstrings and unit tests.")}
+                >
                     <Code className="w-4 h-4 mb-2 text-neutral-400" />
                     <div className="text-sm text-white">Code Generation</div>
                     <div className="text-[10px] text-neutral-500">Qwen 2.5 Coder</div>
                 </div>
-                <div className="border border-neutral-800 p-4 rounded-lg hover:border-neutral-600 cursor-pointer transition-colors bg-neutral-900/20">
+                <div
+                    className="border border-neutral-800 p-4 rounded-lg hover:border-neutral-600 cursor-pointer transition-colors bg-neutral-900/20"
+                    onClick={() => onSendMessage?.("Analyze the uploaded document and provide a comprehensive summary highlighting the key points, main arguments, and any actionable insights.")}
+                >
                     <FileText className="w-4 h-4 mb-2 text-neutral-400" />
                     <div className="text-sm text-white">Document Analysis</div>
                     <div className="text-[10px] text-neutral-500">FAISS + RAG</div>
                 </div>
-                <div className="border border-neutral-800 p-4 rounded-lg hover:border-neutral-600 cursor-pointer transition-colors bg-neutral-900/20">
+                <div
+                    className="border border-neutral-800 p-4 rounded-lg hover:border-neutral-600 cursor-pointer transition-colors bg-neutral-900/20"
+                    onClick={() => onSendMessage?.("Given the premises: 'All humans are mortal' and 'Socrates is human', use logical reasoning to derive the conclusion and explain the symbolic reasoning process.")}
+                >
                     <Cpu className="w-4 h-4 mb-2 text-neutral-400" />
                     <div className="text-sm text-white">System Logic</div>
                     <div className="text-[10px] text-neutral-500">Symbolic Reasoning</div>
@@ -129,7 +139,7 @@ const ChatMessage = ({ message }: { message: Message }) => {
     );
 };
 
-const Dashboard = ({ messages, isLoading }: DashboardProps) => {
+const Dashboard = ({ messages, isLoading, onSendMessage }: DashboardProps) => {
     const scrollRef = useRef<HTMLDivElement>(null);
 
     // Auto-scroll to bottom when messages change or loading state changes
@@ -142,7 +152,7 @@ const Dashboard = ({ messages, isLoading }: DashboardProps) => {
     return (
         <div ref={scrollRef} className="flex-1 overflow-y-auto p-8 space-y-6 max-w-4xl mx-auto w-full">
             {messages.length === 0 ? (
-                <WelcomeScreen />
+                <WelcomeScreen onSendMessage={onSendMessage} />
             ) : (
                 <>
                     {messages.map((message) => (

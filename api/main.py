@@ -420,6 +420,80 @@ async def get_stats():
         raise HTTPException(status_code=500, detail=str(e))
 
 
+@app.get("/tools")
+async def list_tools():
+    """List all available MCP tools."""
+    try:
+        tools = orchestrator.mcp_server.list_tools()
+        
+        return {
+            "success": True,
+            "tools": tools
+        }
+    
+    except Exception as e:
+        logger.error(f"Error in tools endpoint: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+class ReadFileRequest(BaseModel):
+    file_path: str
+
+
+@app.post("/read")
+async def read_file(request: ReadFileRequest):
+    """
+    Read file contents.
+    
+    Args:
+        request: Request with file_path
+    
+    Returns:
+        File contents
+    """
+    try:
+        result = orchestrator.mcp_server.call_tool('read_file', path=request.file_path)
+        
+        return {
+            "success": True,
+            "file_path": request.file_path,
+            "content": result
+        }
+    
+    except Exception as e:
+        logger.error(f"Error in read endpoint: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+class ListDirectoryRequest(BaseModel):
+    directory_path: str = "."
+
+
+@app.post("/list")
+async def list_directory(request: ListDirectoryRequest):
+    """
+    List directory contents.
+    
+    Args:
+        request: Request with directory_path
+    
+    Returns:
+        Directory contents
+    """
+    try:
+        result = orchestrator.mcp_server.call_tool('list_directory', path=request.directory_path)
+        
+        return {
+            "success": True,
+            "directory_path": request.directory_path,
+            "items": result
+        }
+    
+    except Exception as e:
+        logger.error(f"Error in list endpoint: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
 if __name__ == "__main__":
     import uvicorn
     

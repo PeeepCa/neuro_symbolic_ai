@@ -3,7 +3,7 @@ import Sidebar from './components/Sidebar';
 import Header from './components/Header';
 import Dashboard from './components/Dashboard';
 import ChatInput from './components/ChatInput';
-import { checkHealth } from './services/api';
+import { checkHealth, sendMessage } from './services/api';
 
 export interface Message {
   id: string;
@@ -63,6 +63,40 @@ function App() {
     }
   };
 
+  // Handler for example prompts from welcome screen
+  const handleExamplePrompt = async (prompt: string) => {
+    // Add user message
+    addMessage('user', prompt);
+    setIsLoading(true);
+
+    try {
+      const response = await sendMessage(prompt, { showThoughts });
+      // Ensure result is a string
+      let aiContent: string;
+      if (response.result === null || response.result === undefined) {
+        aiContent = response.error || 'No response';
+      } else if (typeof response.result === 'string') {
+        aiContent = response.result;
+      } else {
+        aiContent = JSON.stringify(response.result, null, 2);
+      }
+
+      const thought = showThoughts && response.thought ? response.thought : undefined;
+      if (thought) {
+        aiContent = `💭 **Thinking:**\n${thought}\n\n**Response:**\n${aiContent}`;
+      }
+      addMessage('assistant', aiContent, undefined, {
+        name: response.model_name,
+        size: response.model_size
+      });
+    } catch (error) {
+      console.error("Failed to send message", error);
+      addMessage('assistant', 'Sorry, I encountered an error. Please try again.');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   return (
     <div className="bg-black text-white h-screen flex overflow-hidden selection:bg-white selection:text-black font-sans">
       <Sidebar />
@@ -73,7 +107,7 @@ function App() {
           isOnline={isOnline}
           lastModel={lastModel}
         />
-        <Dashboard messages={messages} isLoading={isLoading} />
+        <Dashboard messages={messages} isLoading={isLoading} onSendMessage={handleExamplePrompt} />
         <ChatInput
           onSendMessage={addMessage}
           isLoading={isLoading}
