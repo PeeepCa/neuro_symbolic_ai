@@ -10,19 +10,36 @@ from utils.logging import get_logger
 logger = get_logger(__name__)
 
 
+def _get_local_timezone() -> str:
+    """Get the local system timezone name."""
+    try:
+        import tzlocal
+        return str(tzlocal.get_localzone())
+    except ImportError:
+        # Fallback: use system offset to find timezone
+        offset = time.timezone if time.daylight == 0 else time.altzone
+        hours = -offset // 3600
+        if hours >= 0:
+            return f"Etc/GMT-{hours}" if hours > 0 else "UTC"
+        else:
+            return f"Etc/GMT+{-hours}"
+
+
 @mcp_tool(name="get_current_time")
-def get_current_time(timezone: str = "UTC", fmt: str = "%H:%M:%S") -> str:
+def get_current_time(timezone: str = "local", fmt: str = "%H:%M:%S") -> str:
     """
     Get current time in specified timezone.
     
     Args:
-        timezone: Timezone string (default: UTC)
+        timezone: Timezone string (default: local system timezone)
         fmt: Output format (default: %H:%M:%S)
     
     Returns:
         Formatted time string
     """
     try:
+        if timezone == "local":
+            timezone = _get_local_timezone()
         tz = pytz.timezone(timezone)
         now = datetime.now(tz)
         return now.strftime(fmt)
@@ -32,18 +49,20 @@ def get_current_time(timezone: str = "UTC", fmt: str = "%H:%M:%S") -> str:
 
 
 @mcp_tool(name="get_current_date")
-def get_current_date(timezone: str = "UTC", fmt: str = "%Y-%m-%d") -> str:
+def get_current_date(timezone: str = "local", fmt: str = "%Y-%m-%d") -> str:
     """
     Get current date in specified timezone.
     
     Args:
-        timezone: Timezone string (default: UTC)
+        timezone: Timezone string (default: local system timezone)
         fmt: Output format (default: %Y-%m-%d)
     
     Returns:
         Formatted date string
     """
     try:
+        if timezone == "local":
+            timezone = _get_local_timezone()
         tz = pytz.timezone(timezone)
         now = datetime.now(tz)
         return now.strftime(fmt)
@@ -53,17 +72,19 @@ def get_current_date(timezone: str = "UTC", fmt: str = "%Y-%m-%d") -> str:
 
 
 @mcp_tool(name="get_datetime")
-def get_datetime(timezone: str = "UTC") -> Dict[str, Union[str, int, float]]:
+def get_datetime(timezone: str = "local") -> Dict[str, Union[str, int, float]]:
     """
     Get detailed date and time info.
     
     Args:
-        timezone: Timezone string (default: UTC)
+        timezone: Timezone string (default: local system timezone)
     
     Returns:
         Dictionary with ISO formatted string, timestamp, etc.
     """
     try:
+        if timezone == "local":
+            timezone = _get_local_timezone()
         tz = pytz.timezone(timezone)
         now = datetime.now(tz)
         

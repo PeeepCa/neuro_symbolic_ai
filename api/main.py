@@ -440,6 +440,46 @@ async def clear_knowledge_base():
         raise HTTPException(status_code=500, detail=str(e))
 
 
+@app.delete("/documents/{doc_id}")
+async def delete_document(doc_id: str):
+    """Delete a specific document from the knowledge base."""
+    try:
+        deleted_count = knowledge_base.vector_store.delete_by_id([doc_id])
+        
+        if deleted_count > 0:
+            logger.info(f"Deleted document {doc_id} ({deleted_count} chunks)")
+            return {
+                "success": True,
+                "doc_id": doc_id,
+                "chunks_deleted": deleted_count
+            }
+        else:
+            raise HTTPException(status_code=404, detail=f"Document {doc_id} not found")
+    
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Error deleting document: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.get("/documents")
+async def list_documents():
+    """List all documents in the knowledge base."""
+    try:
+        documents = knowledge_base.vector_store.get_documents()
+        
+        return {
+            "success": True,
+            "documents": documents,
+            "total": len(documents)
+        }
+    
+    except Exception as e:
+        logger.error(f"Error listing documents: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
 @app.get("/tools")
 async def list_tools():
     """List all available MCP tools."""

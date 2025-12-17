@@ -267,3 +267,54 @@ export const clearKnowledgeBase = async (): Promise<ClearKBResponse> => {
         throw error;
     }
 };
+
+export interface DeleteDocResponse {
+    success: boolean;
+    doc_id?: string;
+    chunks_deleted?: number;
+    error?: string;
+}
+
+export const deleteDocument = async (docId: string): Promise<DeleteDocResponse> => {
+    try {
+        const response = await fetch(`${API_URL}/documents/${encodeURIComponent(docId)}`, {
+            method: 'DELETE',
+        });
+
+        if (!response.ok) {
+            throw new Error(`Error: ${response.statusText}`);
+        }
+
+        return await response.json();
+    } catch (error) {
+        console.error("Delete Document API Error:", error);
+        throw error;
+    }
+};
+
+export interface DocumentInfo {
+    doc_id: string;
+    filename: string;
+    chunks: number;
+}
+
+export interface ListDocsResponse {
+    success: boolean;
+    documents: DocumentInfo[];
+    total: number;
+}
+
+export const listDocuments = async (): Promise<ListDocsResponse> => {
+    try {
+        const response = await fetch(`${API_URL}/documents`);
+
+        if (!response.ok) {
+            throw new Error(`Error: ${response.statusText}`);
+        }
+
+        return await response.json();
+    } catch (error) {
+        console.error("List Documents API Error:", error);
+        throw error;
+    }
+};

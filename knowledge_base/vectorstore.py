@@ -1,18 +1,18 @@
-"""FAISS vector store for efficient similarity search."""
+"""ChromaDB vector store for efficient similarity search with native deletion support."""
 
-import faiss
-import numpy as np
-import pickle
+import chromadb
+from chromadb.config import Settings
 from pathlib import Path
 from typing import List, Tuple, Optional, Dict, Union
 import yaml
+import uuid
 from utils.logging import get_logger
 
 logger = get_logger(__name__)
 
 
 class VectorStore:
-    """FAISS-based vector store for document embeddings."""
+    """ChromaDB-based vector store for document embeddings with native CRUD support."""
     
     def __init__(self, config_path: Union[str, Dict] = "config.yaml"):
         """
@@ -25,26 +25,40 @@ class VectorStore:
             self.config = config_path
         else:
             self.config = self._load_config(config_path)
+            
         # Handle nested config structure
         if 'knowledge_base' in self.config and 'vectordb' in self.config['knowledge_base']:
             self.vectordb_config = self.config['knowledge_base']['vectordb']
-            # Get the vectorstore path from knowledge_base level, not from vectordb
             vectorstore_path = self.config['knowledge_base'].get('vectorstore_path', 'knowledge_base/vectorstore')
         else:
             self.vectordb_config = self.config.get('vectordb', {})
-            # Fallback for old config format
             vectorstore_path = self.vectordb_config.get('path', 'knowledge_base/vectorstore')
             
         # Get dimension with fallback
         embeddings_config = self.config.get('models', {}).get('embeddings', {})
-        self.dimension = embeddings_config.get('dimension', 384)  # Default to 384 (BGE-small)
+        self.dimension = embeddings_config.get('dimension', 384)
         
-        self.index = None
-        self.metadata = []  # Store document metadata
-        self.index_path = Path(vectorstore_path)
-        self.index_path.mkdir(parents=True, exist_ok=True)
+        # Set up ChromaDB path
+        self.persist_path = Path(vectorstore_path)
+        self.persist_path.mkdir(parents=True, exist_ok=True)
         
-        logger.info("VectorStore initialized")
+        # Initialize ChromaDB client with persistence
+        self.client = chromadb.PersistentClient(
+            path=str(self.persist_path),
+            settings=Settings(
+                anonymized_telemetry=False,
+                allow_reset=True
+            )
+        )
+        
+        # Get or create collection
+        self.collection_name = "documents"
+        self.collection = self.client.get_or_create_collection(
+            name=self.collection_name,
+            metadata={"hnsw:space": "cosine"}  # Use cosine similarity
+        )
+        
+        logger.info(f"ChromaDB VectorStore initialized at {self.persist_path}")
     
     def _load_config(self, config_path: str) -> dict:
         """Load configuration from YAML file."""
@@ -53,70 +67,81 @@ class VectorStore:
     
     def create_index(self, dimension: Optional[int] = None) -> None:
         """
-        Create a new FAISS index.
+        Create/reset the collection.
         
         Args:
-            dimension: Embedding dimension (uses config if not provided)
+            dimension: Embedding dimension (not needed for ChromaDB but kept for API compatibility)
         """
-        if dimension is None:
-            dimension = self.dimension
-        
-        index_type = self.vectordb_config.get('index_type', 'IndexFlatL2')
-        
+        # Delete and recreate collection
         try:
-            if index_type == 'IndexFlatL2':
-                self.index = faiss.IndexFlatL2(dimension)
-            elif index_type == 'IndexFlatIP':  # Inner product (for cosine similarity with normalized vectors)
-                self.index = faiss.IndexFlatIP(dimension)
-            elif index_type == 'IndexIVFFlat':
-                # For larger datasets
-                quantizer = faiss.IndexFlatL2(dimension)
-                self.index = faiss.IndexIVFFlat(quantizer, dimension, 100)  # 100 clusters
-            else:
-                logger.warning(f"Unknown index type '{index_type}', using IndexFlatL2")
-                self.index = faiss.IndexFlatL2(dimension)
-            
-            self.metadata = []
-            logger.info(f"Created FAISS index: {index_type} (dimension={dimension})")
+            self.client.delete_collection(self.collection_name)
+        except:
+            pass
         
-        except Exception as e:
-            logger.error(f"Failed to create index: {e}")
-            raise
+        self.collection = self.client.create_collection(
+            name=self.collection_name,
+            metadata={"hnsw:space": "cosine"}
+        )
+        
+        logger.info(f"Created new ChromaDB collection: {self.collection_name}")
     
     def add_embeddings(
         self,
-        embeddings: np.ndarray,
+        embeddings: "np.ndarray",
         metadata: List[Dict]
     ) -> None:
         """
-        Add embeddings to the index.
+        Add embeddings to the collection.
         
         Args:
             embeddings: Numpy array of embeddings (shape: [n, dimension])
             metadata: List of metadata dictionaries for each embedding
         """
-        if self.index is None:
-            self.create_index()
-        
         try:
-            # Ensure embeddings are float32
-            if embeddings.dtype != np.float32:
-                embeddings = embeddings.astype(np.float32)
+            import numpy as np
             
-            # Ensure 2D array
-            if len(embeddings.shape) == 1:
-                embeddings = embeddings.reshape(1, -1)
+            # Ensure embeddings are float32 list
+            if hasattr(embeddings, 'tolist'):
+                embeddings_list = embeddings.astype(np.float32).tolist()
+            else:
+                embeddings_list = embeddings
             
-            # Train index if needed (for IVF indices)
-            if isinstance(self.index, faiss.IndexIVFFlat) and not self.index.is_trained:
-                logger.info("Training IVF index...")
-                self.index.train(embeddings)
+            # Ensure 2D
+            if len(embeddings_list) > 0 and not isinstance(embeddings_list[0], list):
+                embeddings_list = [embeddings_list]
             
-            # Add to index
-            self.index.add(embeddings)
-            self.metadata.extend(metadata)
+            # Generate IDs and extract documents
+            ids = []
+            documents = []
+            metadatas = []
             
-            logger.info(f"Added {len(embeddings)} embeddings to index (total: {self.index.ntotal})")
+            for i, meta in enumerate(metadata):
+                # Use provided ID or generate one
+                doc_id = meta.get('id') or meta.get('doc_id') or str(uuid.uuid4())
+                chunk_id = meta.get('chunk_id', i)
+                unique_id = f"{doc_id}_{chunk_id}"
+                
+                ids.append(unique_id)
+                documents.append(meta.get('text', ''))
+                
+                # Clean metadata (ChromaDB only accepts str, int, float, bool)
+                clean_meta = {}
+                for k, v in meta.items():
+                    if k != 'text' and isinstance(v, (str, int, float, bool)):
+                        clean_meta[k] = v
+                    elif k == 'doc_id' or k == 'id':
+                        clean_meta['doc_id'] = str(v)
+                metadatas.append(clean_meta)
+            
+            # Add to collection
+            self.collection.add(
+                ids=ids,
+                embeddings=embeddings_list,
+                documents=documents,
+                metadatas=metadatas
+            )
+            
+            logger.info(f"Added {len(embeddings_list)} embeddings to collection (total: {self.collection.count()})")
         
         except Exception as e:
             logger.error(f"Error adding embeddings: {e}")
@@ -124,7 +149,7 @@ class VectorStore:
     
     def search(
         self,
-        query_embedding: np.ndarray,
+        query_embedding: "np.ndarray",
         top_k: int = 5
     ) -> List[Tuple[Dict, float]]:
         """
@@ -137,29 +162,45 @@ class VectorStore:
         Returns:
             List of (metadata, distance) tuples
         """
-        if self.index is None or self.index.ntotal == 0:
-            logger.warning("Index is empty")
+        if self.collection.count() == 0:
+            logger.warning("Collection is empty")
             return []
         
         try:
-            # Ensure query is float32 and 2D
-            if query_embedding.dtype != np.float32:
-                query_embedding = query_embedding.astype(np.float32)
+            import numpy as np
             
-            if len(query_embedding.shape) == 1:
-                query_embedding = query_embedding.reshape(1, -1)
+            # Ensure query is list
+            if hasattr(query_embedding, 'tolist'):
+                query_list = query_embedding.astype(np.float32).tolist()
+            else:
+                query_list = query_embedding
+            
+            # Ensure 2D
+            if not isinstance(query_list[0], list):
+                query_list = [query_list]
             
             # Search
-            distances, indices = self.index.search(query_embedding, min(top_k, self.index.ntotal))
+            results = self.collection.query(
+                query_embeddings=query_list,
+                n_results=min(top_k, self.collection.count()),
+                include=["documents", "metadatas", "distances"]
+            )
             
             # Format results
-            results = []
-            for dist, idx in zip(distances[0], indices[0]):
-                if idx != -1 and idx < len(self.metadata):  # Valid index
-                    results.append((self.metadata[idx], float(dist)))
+            formatted_results = []
+            if results and results['ids'] and len(results['ids']) > 0:
+                for i, (doc, meta, dist) in enumerate(zip(
+                    results['documents'][0],
+                    results['metadatas'][0],
+                    results['distances'][0]
+                )):
+                    # Merge document text into metadata
+                    full_meta = dict(meta)
+                    full_meta['text'] = doc
+                    formatted_results.append((full_meta, float(dist)))
             
-            logger.info(f"Found {len(results)} results")
-            return results
+            logger.info(f"Found {len(formatted_results)} results")
+            return formatted_results
         
         except Exception as e:
             logger.error(f"Error during search: {e}")
@@ -167,96 +208,101 @@ class VectorStore:
     
     def save(self, path: Optional[str] = None) -> None:
         """
-        Save the index and metadata to disk.
-        
-        Args:
-            path: Directory path to save to (uses config path if not provided)
+        Save is automatic with ChromaDB PersistentClient.
+        This method is kept for API compatibility.
         """
-        if self.index is None:
-            logger.warning("No index to save")
-            return
-        
-        if path is None:
-            path = self.index_path
-        else:
-            path = Path(path)
-        
-        path.mkdir(parents=True, exist_ok=True)
-        
-        try:
-            # Save FAISS index
-            index_file = path / "faiss_index.bin"
-            faiss.write_index(self.index, str(index_file))
-            
-            # Save metadata
-            metadata_file = path / "metadata.pkl"
-            with open(metadata_file, 'wb') as f:
-                pickle.dump(self.metadata, f)
-            
-            logger.info(f"Saved index to {path}")
-        
-        except Exception as e:
-            logger.error(f"Error saving index: {e}")
-            raise
+        # ChromaDB auto-persists, but we can force a cleanup
+        logger.info("ChromaDB auto-persists changes")
     
     def load(self, path: Optional[str] = None) -> None:
         """
-        Load the index and metadata from disk.
-        
-        Args:
-            path: Directory path to load from (uses config path if not provided)
+        Load is automatic with ChromaDB PersistentClient.
+        This method is kept for API compatibility.
         """
-        if path is None:
-            path = self.index_path
-        else:
-            path = Path(path)
-        
-        index_file = path / "faiss_index.bin"
-        metadata_file = path / "metadata.pkl"
-        
-        if not index_file.exists():
-            logger.warning(f"Index file not found: {index_file}")
-            self.create_index()
-            return
-        
-        try:
-            # Load FAISS index
-            self.index = faiss.read_index(str(index_file))
-            
-            # Load metadata
-            if metadata_file.exists():
-                with open(metadata_file, 'rb') as f:
-                    self.metadata = pickle.load(f)
-            else:
-                self.metadata = []
-            
-            logger.info(f"Loaded index from {path} ({self.index.ntotal} vectors)")
-        
-        except Exception as e:
-            logger.error(f"Error loading index: {e}")
-            raise
+        # Refresh collection reference
+        self.collection = self.client.get_or_create_collection(
+            name=self.collection_name,
+            metadata={"hnsw:space": "cosine"}
+        )
+        logger.info(f"Collection loaded ({self.collection.count()} vectors)")
     
-    def delete_by_id(self, doc_ids: List[str]) -> None:
+    def delete_by_id(self, doc_ids: List[str]) -> int:
         """
-        Delete documents by ID.
-        Note: FAISS doesn't support deletion, so we need to rebuild the index.
+        Delete documents by document ID.
         
         Args:
             doc_ids: List of document IDs to delete
+            
+        Returns:
+            Number of chunks deleted
         """
-        logger.warning("Deleting from FAISS requires rebuilding the index")
+        try:
+            deleted_count = 0
+            
+            for doc_id in doc_ids:
+                # Find all chunks for this document
+                results = self.collection.get(
+                    where={"doc_id": doc_id},
+                    include=[]
+                )
+                
+                if results and results['ids']:
+                    self.collection.delete(ids=results['ids'])
+                    deleted_count += len(results['ids'])
+                    logger.info(f"Deleted {len(results['ids'])} chunks for doc_id: {doc_id}")
+            
+            return deleted_count
+            
+        except Exception as e:
+            logger.error(f"Error deleting documents: {e}")
+            raise
+    
+    def delete_by_chunk_ids(self, chunk_ids: List[str]) -> int:
+        """
+        Delete specific chunks by their unique IDs.
         
-        # Filter out metadata
-        new_metadata = [m for m in self.metadata if m.get('id') not in doc_ids]
+        Args:
+            chunk_ids: List of chunk IDs to delete
+            
+        Returns:
+            Number of chunks deleted
+        """
+        try:
+            self.collection.delete(ids=chunk_ids)
+            logger.info(f"Deleted {len(chunk_ids)} chunks")
+            return len(chunk_ids)
+        except Exception as e:
+            logger.error(f"Error deleting chunks: {e}")
+            raise
+    
+    def get_documents(self) -> List[Dict]:
+        """
+        Get list of unique documents in the collection.
         
-        if len(new_metadata) == len(self.metadata):
-            logger.info("No documents deleted")
-            return
-        
-        # Rebuild index (this requires re-embedding, which we can't do here)
-        # For now, just update metadata
-        logger.warning("Index rebuild not implemented. Metadata updated but vectors remain.")
-        self.metadata = new_metadata
+        Returns:
+            List of document metadata (deduplicated by doc_id)
+        """
+        try:
+            all_items = self.collection.get(include=["metadatas"])
+            
+            # Deduplicate by doc_id
+            docs = {}
+            for meta in all_items.get('metadatas', []):
+                doc_id = meta.get('doc_id', 'unknown')
+                if doc_id not in docs:
+                    docs[doc_id] = {
+                        'doc_id': doc_id,
+                        'filename': meta.get('filename', 'Unknown'),
+                        'chunks': 1
+                    }
+                else:
+                    docs[doc_id]['chunks'] += 1
+            
+            return list(docs.values())
+            
+        except Exception as e:
+            logger.error(f"Error getting documents: {e}")
+            return []
     
     def get_stats(self) -> Dict:
         """
@@ -266,13 +312,13 @@ class VectorStore:
             Dictionary with statistics
         """
         return {
-            'total_vectors': self.index.ntotal if self.index else 0,
+            'total_vectors': self.collection.count(),
             'dimension': self.dimension,
-            'index_type': type(self.index).__name__ if self.index else None,
-            'metadata_count': len(self.metadata)
+            'index_type': 'ChromaDB',
+            'metadata_count': self.collection.count()
         }
     
     def clear(self) -> None:
-        """Clear the index and metadata."""
+        """Clear the collection."""
         self.create_index()
         logger.info("Cleared vector store")

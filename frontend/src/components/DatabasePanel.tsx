@@ -1,26 +1,19 @@
 import { useState, useRef, useEffect } from 'react';
 import { Upload, FolderUp, Database, FileText, Trash2, Loader2 } from 'lucide-react';
-import { getStats, ingestFile, clearKnowledgeBase, type StatsResponse } from '../services/api';
-
-interface Document {
-    id: string;
-    name: string;
-    type: string;
-    chunks: number;
-    indexedAt: string;
-}
+import { getStats, ingestFile, clearKnowledgeBase, listDocuments, deleteDocument, type StatsResponse, type DocumentInfo } from '../services/api';
 
 const DatabasePanel = () => {
     const [stats, setStats] = useState<StatsResponse | null>(null);
-    const [documents, setDocuments] = useState<Document[]>([]);
+    const [documents, setDocuments] = useState<DocumentInfo[]>([]);
     const [isLoading, setIsLoading] = useState(false);
     const [uploadStatus, setUploadStatus] = useState<string | null>(null);
     const fileInputRef = useRef<HTMLInputElement>(null);
     const folderInputRef = useRef<HTMLInputElement>(null);
 
-    // Load stats on mount
+    // Load stats and documents on mount
     useEffect(() => {
         loadStats();
+        loadDocuments();
     }, []);
 
     const loadStats = async () => {
@@ -29,6 +22,17 @@ const DatabasePanel = () => {
             setStats(response);
         } catch (error) {
             console.error('Failed to load stats:', error);
+        }
+    };
+
+    const loadDocuments = async () => {
+        try {
+            const response = await listDocuments();
+            if (response.success) {
+                setDocuments(response.documents);
+            }
+        } catch (error) {
+            console.error('Failed to load documents:', error);
         }
     };
 
@@ -47,14 +51,8 @@ const DatabasePanel = () => {
                     const result = await ingestFile(file);
                     if (result.success) {
                         successCount++;
-                        // Add to local document list
-                        setDocuments(prev => [...prev, {
-                            id: result.doc_id || `doc-${Date.now()}`,
-                            name: file.name,
-                            type: file.type || 'unknown',
-                            chunks: result.chunks || 0,
-                            indexedAt: new Date().toISOString()
-                        }]);
+                        // Refresh documents list from server
+                        await loadDocuments();
                     } else {
                         failCount++;
                     }
@@ -79,9 +77,23 @@ const DatabasePanel = () => {
         }
     };
 
-    const handleRemoveDocument = (docId: string) => {
-        // Remove from local state (individual document deletion not supported by FAISS)
-        setDocuments(prev => prev.filter(d => d.id !== docId));
+    const handleRemoveDocument = async (docId: string) => {
+        setIsLoading(true);
+        try {
+            const result = await deleteDocument(docId);
+            if (result.success) {
+                setUploadStatus(`✅ Deleted document (${result.chunks_deleted} chunks)`);
+                await loadDocuments();
+                await loadStats();
+            } else {
+                setUploadStatus('❌ Failed to delete document');
+            }
+        } catch (error) {
+            console.error('Delete error:', error);
+            setUploadStatus('❌ Failed to delete document');
+        } finally {
+            setIsLoading(false);
+        }
     };
 
     const handleClearAll = async () => {
@@ -224,23 +236,24 @@ const DatabasePanel = () => {
                     <div className="space-y-2">
                         {documents.map((doc) => (
                             <div
-                                key={doc.id}
+                                key={doc.doc_id}
                                 className="flex items-center justify-between rounded-lg p-3"
                                 style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-color)' }}
                             >
                                 <div className="flex items-center gap-3">
                                     <FileText className="w-4 h-4" style={{ color: 'var(--text-secondary)' }} />
                                     <div>
-                                        <div className="text-sm" style={{ color: 'var(--text-primary)' }}>{doc.name}</div>
+                                        <div className="text-sm" style={{ color: 'var(--text-primary)' }}>{doc.filename}</div>
                                         <div className="text-xs" style={{ color: 'var(--text-secondary)' }}>
                                             {doc.chunks} chunks
                                         </div>
                                     </div>
                                 </div>
                                 <button
-                                    onClick={() => handleRemoveDocument(doc.id)}
-                                    className="p-2 hover:text-red-400 transition-colors"
+                                    onClick={() => handleRemoveDocument(doc.doc_id)}
+                                    className="p-2 hover:text-red-400 transition-colors disabled:opacity-50"
                                     style={{ color: 'var(--text-secondary)' }}
+                                    disabled={isLoading}
                                 >
                                     <Trash2 className="w-4 h-4" />
                                 </button>
