@@ -40,7 +40,7 @@ const WelcomeScreen = ({ onSendMessage }: { onSendMessage?: (message: string) =>
                 </div>
                 <div
                     className="border border-neutral-800 p-4 rounded-lg hover:border-neutral-600 cursor-pointer transition-colors bg-neutral-900/20"
-                    onClick={() => onSendMessage?.("Analyze the uploaded document and provide a comprehensive summary highlighting the key points, main arguments, and any actionable insights.")}
+                    onClick={() => onSendMessage?.("Read file 'README.md' and summarize it")}
                 >
                     <FileText className="w-4 h-4 mb-2 text-neutral-400" />
                     <div className="text-sm text-white">Document Analysis</div>

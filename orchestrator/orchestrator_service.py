@@ -342,14 +342,41 @@ class OrchestratorService:
         elif 'read file' in query_lower or 'cat ' in query_lower:
             path = self._extract_path(user_query)
             if path:
-                return {
-                    'intent': 'tool_use',
-                    'routing_decision': {
-                        'model': 'file_tools',
-                        'action': 'read_file',
-                        'parameters': {'path': path}
+                # Check if user also wants analysis/summary
+                wants_analysis = any(word in query_lower for word in ['summarize', 'analyze', 'explain', 'describe'])
+                if wants_analysis:
+                    return {
+                        'intent': 'tool_use',
+                        'multi_step': True,
+                        'steps': [
+                            {
+                                'step': 1,
+                                'model': 'file_tools',
+                                'action': 'read_file',
+                                'parameters': {'path': path}
+                            },
+                            {
+                                'step': 2,
+                                'model': 'extractor',
+                                'action': 'summarize',
+                                'parameters': {'use_context': True}
+                            }
+                        ],
+                        'routing_decision': {
+                            'model': 'file_tools',
+                            'action': 'read_file',
+                            'parameters': {'path': path}
+                        }
                     }
-                }
+                else:
+                    return {
+                        'intent': 'tool_use',
+                        'routing_decision': {
+                            'model': 'file_tools',
+                            'action': 'read_file',
+                            'parameters': {'path': path}
+                        }
+                    }
         elif 'search in' in query_lower or 'find in' in query_lower:
             path = self._extract_path(user_query) or getattr(self, 'last_active_path', '.')
             content_search = None
@@ -613,6 +640,28 @@ class OrchestratorService:
         reasoning_instruction = ""
         if parameters.get('show_thoughts'):
             reasoning_instruction = "\nIMPORTANT: Explain your reasoning in <think> tags. Then, provide your final answer clearly."
+        
+        # Handle extractor/summarizer with content (for multi-step file analysis)
+        if adapter_name == 'extractor' and action in ['summarize', 'analyze', 'explain']:
+            content = parameters.get('content', '')
+            if content:
+                return f"""Summarize this document in your own words. Write a brief, readable summary.
+
+Your summary should include:
+- What this project does (1-2 sentences)
+- Main features (simple bullet list, emojis welcome)
+- How to get started (brief steps)
+
+RULES:
+- Write in your OWN words - summarize, don't copy
+- If you create diagrams, make them simple and original (don't copy existing ones)
+- Keep it short and readable
+{reasoning_instruction}
+
+Document to summarize:
+{content}
+
+Your summary:"""
             
         if adapter_name == 'summary':
             return f"Summarize the following text concisely:{reasoning_instruction}\n\n{query}\n\nSummary:"
@@ -690,11 +739,26 @@ Answer:"""
         """Execute multi-step request (preserved)."""
         steps = routing.get('steps', [])
         results = []
+        step_context = context.copy() if context else {}
         
         for step in steps:
             model_name = step.get('model')
             action = step.get('action')
-            parameters = step.get('parameters', {})
+            parameters = step.get('parameters', {}).copy()
+            
+            # Pass previous step results as context for subsequent steps
+            if results and step.get('parameters', {}).get('use_context'):
+                # Get the result from the previous step
+                prev_result = results[-1].get('result', '')
+                step_context['previous_step_result'] = prev_result
+                # For summarization tasks, include the content in the query
+                if action in ['summarize', 'explain', 'analyze']:
+                    # Truncate content to fit within context window (leave room for prompt)
+                    # Approximate: 4 chars per token, 2048 context, 300 tokens for prompt/output
+                    max_content_chars = (2048 - 500) * 4  # ~6000 chars
+                    if len(prev_result) > max_content_chars:
+                        prev_result = prev_result[:max_content_chars] + "\n\n[... content truncated for length ...]"
+                    parameters['content'] = prev_result
             
             try:
                 # Create single-step routing for this step
@@ -708,7 +772,7 @@ Answer:"""
                     }
                 }
                 
-                result = self._execute_single_step(step_routing, user_query, context)
+                result = self._execute_single_step(step_routing, user_query, step_context)
                 results.append({
                     'step': step.get('step'),
                     'model': model_name,
@@ -721,11 +785,15 @@ Answer:"""
                     'error': str(e)
                 })
         
+        # Return the last step's result as the main result
+        final_result = results[-1].get('result') if results else None
+        
         return {
             'success': True,
             'intent': routing.get('intent'),
             'multi_step': True,
-            'results': results
+            'result': final_result,  # Main result for display
+            'results': results  # All step results
         }
     
     def _execute_file_tool(self, action: str, parameters: Dict) -> Any:

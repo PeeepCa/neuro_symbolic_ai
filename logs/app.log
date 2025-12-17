@@ -930,3 +930,454 @@
 2025-12-17 19:16:05,043 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading specialist model: code
 2025-12-17 19:16:05,051 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf
 2025-12-17 19:16:07,175 - [34morchestrator.adapter_selector[0m - [32mINFO[0m - Selected adapter 'None' with confidence 0.50
+2025-12-17 19:22:46,780 - [34m__main__[0m - [32mINFO[0m - Chat request: Analyze the uploaded document and provide a comprehensive summary highlighting the key points, main ...
+2025-12-17 19:22:47,412 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading specialist model: main
+2025-12-17 19:22:47,522 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/qwen2.5-1.5b-instruct-q4_k_m.gguf
+2025-12-17 19:22:49,017 - [34morchestrator.adapter_selector[0m - [32mINFO[0m - Selected adapter 'None' with confidence 0.50
+2025-12-17 19:22:56,163 - [34m__main__[0m - [32mINFO[0m - Chat request: Given the premises: 'All humans are mortal' and 'Socrates is human', use logical reasoning to derive...
+2025-12-17 19:22:56,613 - [34morchestrator.adapter_selector[0m - [32mINFO[0m - Selected adapter 'None' with confidence 0.50
+2025-12-17 19:22:56,621 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - Loading embedding model: BAAI/bge-small-en-v1.5
+2025-12-17 19:22:56,699 - [34msentence_transformers.SentenceTransformer[0m - [32mINFO[0m - Load pretrained SentenceTransformer: BAAI/bge-small-en-v1.5
+2025-12-17 19:22:59,994 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - Model loaded successfully on mps
+2025-12-17 19:22:59,994 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - Embedding dimension: 384
+2025-12-17 19:23:00,665 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - Generated embeddings for 1 text(s)
+2025-12-17 19:23:00,739 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - Found 1 results
+2025-12-17 19:23:00,739 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - RAG: Injected 1 context chunks for query
+2025-12-17 19:23:00,740 - [34mruntime.runtime_llamacpp[0m - [31mERROR[0m - Base model not loaded
+2025-12-17 19:23:00,740 - [34morchestrator.adapter_manager[0m - [31mERROR[0m - Failed to load adapter 'knowledge'
+2025-12-17 19:23:00,740 - [34morchestrator.orchestrator_service[0m - [33mWARNING[0m - Adapter 'knowledge' not available, using base model
+2025-12-17 19:25:48,872 - [34m__main__[0m - [32mINFO[0m - Chat request: Read the README.md file and provide a comprehensive analysis. Summarize the project's purpose, key f...
+2025-12-17 19:25:50,501 - [34morchestrator.adapter_selector[0m - [32mINFO[0m - Selected adapter 'None' with confidence 0.50
+2025-12-17 19:25:50,923 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - Generated embeddings for 1 text(s)
+2025-12-17 19:25:50,935 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - Found 1 results
+2025-12-17 19:25:50,935 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - RAG: Injected 1 context chunks for query
+2025-12-17 19:25:50,936 - [34mruntime.runtime_llamacpp[0m - [31mERROR[0m - Base model not loaded
+2025-12-17 19:25:50,936 - [34morchestrator.adapter_manager[0m - [31mERROR[0m - Failed to load adapter 'knowledge'
+2025-12-17 19:25:50,936 - [34morchestrator.orchestrator_service[0m - [33mWARNING[0m - Adapter 'knowledge' not available, using base model
+2025-12-17 19:27:39,697 - [34m__main__[0m - [32mINFO[0m - Chat request: Read file README.md and analyze its contents. Summarize the project's purpose, key features, and ins...
+2025-12-17 19:27:40,600 - [34morchestrator.adapter_selector[0m - [32mINFO[0m - Selected adapter 'None' with confidence 0.50
+2025-12-17 19:27:40,601 - [34mmcp_server.server[0m - [32mINFO[0m - Calling tool: read_file
+2025-12-17 19:27:40,603 - [34mmcp_server.tools.file_tools[0m - [31mERROR[0m - Error reading file steps.: File not found: steps.
+2025-12-17 19:27:40,603 - [34mmcp_server.server[0m - [31mERROR[0m - Error calling tool read_file: File not found: steps.
+2025-12-17 19:27:40,603 - [34morchestrator.orchestrator_service[0m - [31mERROR[0m - Error executing file tool read_file: File not found: steps.
+2025-12-17 19:28:58,681 - [34m__main__[0m - [32mINFO[0m - Chat request: Read file 'README.md' and summarize it...
+2025-12-17 19:28:59,592 - [34morchestrator.adapter_selector[0m - [32mINFO[0m - Selected adapter 'None' with confidence 0.50
+2025-12-17 19:28:59,593 - [34mmcp_server.server[0m - [32mINFO[0m - Calling tool: read_file
+2025-12-17 19:28:59,594 - [34mmcp_server.tools.file_tools[0m - [32mINFO[0m - Read file: README.md (7446 characters)
+2025-12-17 19:32:57,177 - [34mroot[0m - [32mINFO[0m - Logging system initialized
+2025-12-17 19:32:57,178 - [34m__main__[0m - [32mINFO[0m - Using configuration file: /Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/configs/runtime.yaml
+2025-12-17 19:32:57,178 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Hardware detected: HardwareInfo(platform=Darwin, cuda=False, mps=True, arc=False, intel_gpu=False, npu=False, cpu_count=8, memory_gb=8.0)
+2025-12-17 19:32:57,178 - [34mruntime.unified_inference[0m - [32mINFO[0m - Initializing unified inference API
+2025-12-17 19:32:57,178 - [34mruntime.unified_inference[0m - [32mINFO[0m - Hardware: HardwareInfo(platform=Darwin, cuda=False, mps=True, arc=False, intel_gpu=False, npu=False, cpu_count=8, memory_gb=8.0)
+2025-12-17 19:32:57,178 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Hardware detected: HardwareInfo(platform=Darwin, cuda=False, mps=True, arc=False, intel_gpu=False, npu=False, cpu_count=8, memory_gb=8.0)
+2025-12-17 19:32:57,178 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Detected Apple Silicon with Metal - using llama.cpp Metal runtime
+2025-12-17 19:32:57,179 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Applying Apple Silicon configuration
+2025-12-17 19:32:57,179 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Initializing llama.cpp runtime with Metal acceleration
+2025-12-17 19:32:57,239 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - llama-cpp-python imported successfully
+2025-12-17 19:32:57,239 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Initializing multi-model system for llama.cpp...
+2025-12-17 19:32:57,239 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading router model...
+2025-12-17 19:32:57,239 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/qwen2.5-0.5b-instruct-q4_k_m.gguf
+2025-12-17 19:32:58,043 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Multi-model initialized. Specialists: ['main', 'fallback', 'code']
+2025-12-17 19:32:58,043 - [34mruntime.unified_inference[0m - [32mINFO[0m - Runtime initialized: llama.cpp
+2025-12-17 19:32:58,047 - [34morchestrator.adapter_manager[0m - [32mINFO[0m - Loaded 6 adapters from registry
+2025-12-17 19:32:58,047 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - Multi-model mode is enabled - router will be loaded automatically
+2025-12-17 19:32:58,047 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - Skipping base model loading
+2025-12-17 19:32:58,066 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - Auto-detected Apple Silicon, using MPS
+2025-12-17 19:32:58,066 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - EmbeddingService initialized
+2025-12-17 19:32:58,067 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - VectorStore initialized
+2025-12-17 19:32:58,072 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - Loaded index from knowledge_base/vectorstore (1 vectors)
+2025-12-17 19:32:58,072 - [34mknowledge_base.ingest[0m - [32mINFO[0m - DocumentIngestion initialized
+2025-12-17 19:32:58,073 - [34mmcp_server.server[0m - [32mINFO[0m - Auto-discovering tools in mcp_server/tools
+2025-12-17 19:32:58,075 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: create_sqlite_table
+2025-12-17 19:32:58,076 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_sqlite_schema
+2025-12-17 19:32:58,076 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: insert_sqlite_data
+2025-12-17 19:32:58,076 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: query_sqlite
+2025-12-17 19:32:58,076 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded tools from db_tools
+2025-12-17 19:32:58,145 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: download_file
+2025-12-17 19:32:58,145 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: fetch_webpage
+2025-12-17 19:32:58,145 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: http_get
+2025-12-17 19:32:58,145 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: http_post
+2025-12-17 19:32:58,146 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded tools from http_tools
+2025-12-17 19:32:58,147 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: delete_file
+2025-12-17 19:32:58,147 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: list_directory
+2025-12-17 19:32:58,147 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: read_file
+2025-12-17 19:32:58,147 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: search_files
+2025-12-17 19:32:58,147 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: write_file
+2025-12-17 19:32:58,147 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded tools from file_tools
+2025-12-17 19:32:58,148 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: convert_time
+2025-12-17 19:32:58,148 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_current_date
+2025-12-17 19:32:58,148 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_current_time
+2025-12-17 19:32:58,148 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_datetime
+2025-12-17 19:32:58,148 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded tools from time_tools
+2025-12-17 19:32:58,148 - [34mmcp_server.server[0m - [32mINFO[0m - MCPServer initialized with 17 tools
+2025-12-17 19:32:58,148 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - OrchestratorService initialized with adapter system
+2025-12-17 19:32:58,148 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - Auto-detected Apple Silicon, using MPS
+2025-12-17 19:32:58,148 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - EmbeddingService initialized
+2025-12-17 19:32:58,148 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - VectorStore initialized
+2025-12-17 19:32:58,149 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - Loaded index from knowledge_base/vectorstore (1 vectors)
+2025-12-17 19:32:58,149 - [34mknowledge_base.ingest[0m - [32mINFO[0m - DocumentIngestion initialized
+2025-12-17 19:32:58,149 - [34mmodel_services.ocr_service[0m - [32mINFO[0m - OCRService initialized
+2025-12-17 19:32:58,149 - [34mmodel_services.vision_service[0m - [32mINFO[0m - Auto-detected Apple Silicon, using MPS
+2025-12-17 19:32:58,149 - [34mmodel_services.vision_service[0m - [32mINFO[0m - VisionService initialized
+2025-12-17 19:32:58,149 - [34m__main__[0m - [32mINFO[0m - FastAPI application initialized with config: /Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/configs/runtime.yaml
+2025-12-17 19:33:13,441 - [34m__main__[0m - [32mINFO[0m - Chat request: Read file 'README.md' and summarize it...
+2025-12-17 19:33:13,535 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading specialist model: main
+2025-12-17 19:33:13,535 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/qwen2.5-1.5b-instruct-q4_k_m.gguf
+2025-12-17 19:33:15,219 - [34morchestrator.adapter_selector[0m - [32mINFO[0m - Selected adapter 'None' with confidence 0.50
+2025-12-17 19:33:15,220 - [34mmcp_server.server[0m - [32mINFO[0m - Calling tool: read_file
+2025-12-17 19:33:15,220 - [34mmcp_server.tools.file_tools[0m - [32mINFO[0m - Read file: README.md (7446 characters)
+2025-12-17 19:33:15,220 - [34morchestrator.adapter_manager[0m - [31mERROR[0m - Adapter 'extractor' not found in registry
+2025-12-17 19:33:15,221 - [34morchestrator.orchestrator_service[0m - [33mWARNING[0m - Adapter 'extractor' not available, using base model
+2025-12-17 19:33:15,221 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading specialist model: code
+2025-12-17 19:33:15,245 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf
+2025-12-17 19:33:17,261 - [34mruntime.runtime_llamacpp[0m - [31mERROR[0m - Inference failed with specialist code: Requested tokens (2097) exceed context window of 2048
+2025-12-17 19:34:30,290 - [34mroot[0m - [32mINFO[0m - Logging system initialized
+2025-12-17 19:34:30,291 - [34m__main__[0m - [32mINFO[0m - Using configuration file: /Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/configs/runtime.yaml
+2025-12-17 19:34:30,292 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Hardware detected: HardwareInfo(platform=Darwin, cuda=False, mps=True, arc=False, intel_gpu=False, npu=False, cpu_count=8, memory_gb=8.0)
+2025-12-17 19:34:30,292 - [34mruntime.unified_inference[0m - [32mINFO[0m - Initializing unified inference API
+2025-12-17 19:34:30,292 - [34mruntime.unified_inference[0m - [32mINFO[0m - Hardware: HardwareInfo(platform=Darwin, cuda=False, mps=True, arc=False, intel_gpu=False, npu=False, cpu_count=8, memory_gb=8.0)
+2025-12-17 19:34:30,292 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Hardware detected: HardwareInfo(platform=Darwin, cuda=False, mps=True, arc=False, intel_gpu=False, npu=False, cpu_count=8, memory_gb=8.0)
+2025-12-17 19:34:30,292 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Detected Apple Silicon with Metal - using llama.cpp Metal runtime
+2025-12-17 19:34:30,293 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Applying Apple Silicon configuration
+2025-12-17 19:34:30,293 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Initializing llama.cpp runtime with Metal acceleration
+2025-12-17 19:34:30,346 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - llama-cpp-python imported successfully
+2025-12-17 19:34:30,346 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Initializing multi-model system for llama.cpp...
+2025-12-17 19:34:30,346 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading router model...
+2025-12-17 19:34:30,346 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/qwen2.5-0.5b-instruct-q4_k_m.gguf
+2025-12-17 19:34:31,078 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Multi-model initialized. Specialists: ['main', 'fallback', 'code']
+2025-12-17 19:34:31,078 - [34mruntime.unified_inference[0m - [32mINFO[0m - Runtime initialized: llama.cpp
+2025-12-17 19:34:31,083 - [34morchestrator.adapter_manager[0m - [32mINFO[0m - Loaded 6 adapters from registry
+2025-12-17 19:34:31,083 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - Multi-model mode is enabled - router will be loaded automatically
+2025-12-17 19:34:31,083 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - Skipping base model loading
+2025-12-17 19:34:31,090 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - Auto-detected Apple Silicon, using MPS
+2025-12-17 19:34:31,090 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - EmbeddingService initialized
+2025-12-17 19:34:31,090 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - VectorStore initialized
+2025-12-17 19:34:31,092 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - Loaded index from knowledge_base/vectorstore (1 vectors)
+2025-12-17 19:34:31,093 - [34mknowledge_base.ingest[0m - [32mINFO[0m - DocumentIngestion initialized
+2025-12-17 19:34:31,093 - [34mmcp_server.server[0m - [32mINFO[0m - Auto-discovering tools in mcp_server/tools
+2025-12-17 19:34:31,095 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: create_sqlite_table
+2025-12-17 19:34:31,095 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_sqlite_schema
+2025-12-17 19:34:31,095 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: insert_sqlite_data
+2025-12-17 19:34:31,095 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: query_sqlite
+2025-12-17 19:34:31,095 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded tools from db_tools
+2025-12-17 19:34:31,152 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: download_file
+2025-12-17 19:34:31,152 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: fetch_webpage
+2025-12-17 19:34:31,152 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: http_get
+2025-12-17 19:34:31,152 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: http_post
+2025-12-17 19:34:31,152 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded tools from http_tools
+2025-12-17 19:34:31,154 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: delete_file
+2025-12-17 19:34:31,154 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: list_directory
+2025-12-17 19:34:31,154 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: read_file
+2025-12-17 19:34:31,154 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: search_files
+2025-12-17 19:34:31,154 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: write_file
+2025-12-17 19:34:31,154 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded tools from file_tools
+2025-12-17 19:34:31,155 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: convert_time
+2025-12-17 19:34:31,155 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_current_date
+2025-12-17 19:34:31,155 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_current_time
+2025-12-17 19:34:31,155 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_datetime
+2025-12-17 19:34:31,155 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded tools from time_tools
+2025-12-17 19:34:31,155 - [34mmcp_server.server[0m - [32mINFO[0m - MCPServer initialized with 17 tools
+2025-12-17 19:34:31,155 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - OrchestratorService initialized with adapter system
+2025-12-17 19:34:31,155 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - Auto-detected Apple Silicon, using MPS
+2025-12-17 19:34:31,155 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - EmbeddingService initialized
+2025-12-17 19:34:31,156 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - VectorStore initialized
+2025-12-17 19:34:31,156 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - Loaded index from knowledge_base/vectorstore (1 vectors)
+2025-12-17 19:34:31,156 - [34mknowledge_base.ingest[0m - [32mINFO[0m - DocumentIngestion initialized
+2025-12-17 19:34:31,156 - [34mmodel_services.ocr_service[0m - [32mINFO[0m - OCRService initialized
+2025-12-17 19:34:31,156 - [34mmodel_services.vision_service[0m - [32mINFO[0m - Auto-detected Apple Silicon, using MPS
+2025-12-17 19:34:31,156 - [34mmodel_services.vision_service[0m - [32mINFO[0m - VisionService initialized
+2025-12-17 19:34:31,156 - [34m__main__[0m - [32mINFO[0m - FastAPI application initialized with config: /Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/configs/runtime.yaml
+2025-12-17 19:34:36,739 - [34m__main__[0m - [32mINFO[0m - Chat request: Read file 'README.md' and summarize it...
+2025-12-17 19:34:36,834 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading specialist model: main
+2025-12-17 19:34:36,835 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/qwen2.5-1.5b-instruct-q4_k_m.gguf
+2025-12-17 19:34:38,311 - [34morchestrator.adapter_selector[0m - [32mINFO[0m - Selected adapter 'None' with confidence 0.50
+2025-12-17 19:34:38,311 - [34mmcp_server.server[0m - [32mINFO[0m - Calling tool: read_file
+2025-12-17 19:34:38,312 - [34mmcp_server.tools.file_tools[0m - [32mINFO[0m - Read file: README.md (7446 characters)
+2025-12-17 19:34:38,312 - [34morchestrator.adapter_manager[0m - [31mERROR[0m - Adapter 'extractor' not found in registry
+2025-12-17 19:34:38,312 - [34morchestrator.orchestrator_service[0m - [33mWARNING[0m - Adapter 'extractor' not available, using base model
+2025-12-17 19:34:38,313 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading specialist model: code
+2025-12-17 19:34:38,338 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf
+2025-12-17 19:39:17,307 - [34mroot[0m - [32mINFO[0m - Logging system initialized
+2025-12-17 19:39:17,307 - [34m__main__[0m - [32mINFO[0m - Using configuration file: /Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/configs/runtime.yaml
+2025-12-17 19:39:17,308 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Hardware detected: HardwareInfo(platform=Darwin, cuda=False, mps=True, arc=False, intel_gpu=False, npu=False, cpu_count=8, memory_gb=8.0)
+2025-12-17 19:39:17,308 - [34mruntime.unified_inference[0m - [32mINFO[0m - Initializing unified inference API
+2025-12-17 19:39:17,308 - [34mruntime.unified_inference[0m - [32mINFO[0m - Hardware: HardwareInfo(platform=Darwin, cuda=False, mps=True, arc=False, intel_gpu=False, npu=False, cpu_count=8, memory_gb=8.0)
+2025-12-17 19:39:17,308 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Hardware detected: HardwareInfo(platform=Darwin, cuda=False, mps=True, arc=False, intel_gpu=False, npu=False, cpu_count=8, memory_gb=8.0)
+2025-12-17 19:39:17,308 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Detected Apple Silicon with Metal - using llama.cpp Metal runtime
+2025-12-17 19:39:17,311 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Applying Apple Silicon configuration
+2025-12-17 19:39:17,312 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Initializing llama.cpp runtime with Metal acceleration
+2025-12-17 19:39:17,358 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - llama-cpp-python imported successfully
+2025-12-17 19:39:17,358 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Initializing multi-model system for llama.cpp...
+2025-12-17 19:39:17,358 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading router model...
+2025-12-17 19:39:17,358 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/qwen2.5-0.5b-instruct-q4_k_m.gguf
+2025-12-17 19:39:18,053 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Multi-model initialized. Specialists: ['main', 'fallback', 'code']
+2025-12-17 19:39:18,053 - [34mruntime.unified_inference[0m - [32mINFO[0m - Runtime initialized: llama.cpp
+2025-12-17 19:39:18,056 - [34morchestrator.adapter_manager[0m - [32mINFO[0m - Loaded 6 adapters from registry
+2025-12-17 19:39:18,056 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - Multi-model mode is enabled - router will be loaded automatically
+2025-12-17 19:39:18,056 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - Skipping base model loading
+2025-12-17 19:39:18,061 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - Auto-detected Apple Silicon, using MPS
+2025-12-17 19:39:18,061 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - EmbeddingService initialized
+2025-12-17 19:39:18,061 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - VectorStore initialized
+2025-12-17 19:39:18,063 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - Loaded index from knowledge_base/vectorstore (1 vectors)
+2025-12-17 19:39:18,063 - [34mknowledge_base.ingest[0m - [32mINFO[0m - DocumentIngestion initialized
+2025-12-17 19:39:18,063 - [34mmcp_server.server[0m - [32mINFO[0m - Auto-discovering tools in mcp_server/tools
+2025-12-17 19:39:18,064 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: create_sqlite_table
+2025-12-17 19:39:18,064 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_sqlite_schema
+2025-12-17 19:39:18,064 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: insert_sqlite_data
+2025-12-17 19:39:18,064 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: query_sqlite
+2025-12-17 19:39:18,064 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded tools from db_tools
+2025-12-17 19:39:18,100 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: download_file
+2025-12-17 19:39:18,101 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: fetch_webpage
+2025-12-17 19:39:18,101 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: http_get
+2025-12-17 19:39:18,101 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: http_post
+2025-12-17 19:39:18,101 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded tools from http_tools
+2025-12-17 19:39:18,101 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: delete_file
+2025-12-17 19:39:18,101 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: list_directory
+2025-12-17 19:39:18,101 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: read_file
+2025-12-17 19:39:18,101 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: search_files
+2025-12-17 19:39:18,101 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: write_file
+2025-12-17 19:39:18,101 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded tools from file_tools
+2025-12-17 19:39:18,101 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: convert_time
+2025-12-17 19:39:18,101 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_current_date
+2025-12-17 19:39:18,101 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_current_time
+2025-12-17 19:39:18,101 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_datetime
+2025-12-17 19:39:18,101 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded tools from time_tools
+2025-12-17 19:39:18,101 - [34mmcp_server.server[0m - [32mINFO[0m - MCPServer initialized with 17 tools
+2025-12-17 19:39:18,101 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - OrchestratorService initialized with adapter system
+2025-12-17 19:39:18,101 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - Auto-detected Apple Silicon, using MPS
+2025-12-17 19:39:18,102 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - EmbeddingService initialized
+2025-12-17 19:39:18,102 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - VectorStore initialized
+2025-12-17 19:39:18,102 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - Loaded index from knowledge_base/vectorstore (1 vectors)
+2025-12-17 19:39:18,102 - [34mknowledge_base.ingest[0m - [32mINFO[0m - DocumentIngestion initialized
+2025-12-17 19:39:18,102 - [34mmodel_services.ocr_service[0m - [32mINFO[0m - OCRService initialized
+2025-12-17 19:39:18,102 - [34mmodel_services.vision_service[0m - [32mINFO[0m - Auto-detected Apple Silicon, using MPS
+2025-12-17 19:39:18,102 - [34mmodel_services.vision_service[0m - [32mINFO[0m - VisionService initialized
+2025-12-17 19:39:18,102 - [34m__main__[0m - [32mINFO[0m - FastAPI application initialized with config: /Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/configs/runtime.yaml
+2025-12-17 19:39:37,497 - [34m__main__[0m - [32mINFO[0m - Chat request: Read file 'README.md' and summarize it...
+2025-12-17 19:39:37,585 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading specialist model: main
+2025-12-17 19:39:37,585 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/qwen2.5-1.5b-instruct-q4_k_m.gguf
+2025-12-17 19:39:39,110 - [34morchestrator.adapter_selector[0m - [32mINFO[0m - Selected adapter 'None' with confidence 0.50
+2025-12-17 19:39:39,112 - [34mmcp_server.server[0m - [32mINFO[0m - Calling tool: read_file
+2025-12-17 19:39:39,113 - [34mmcp_server.tools.file_tools[0m - [32mINFO[0m - Read file: README.md (7446 characters)
+2025-12-17 19:39:39,113 - [34morchestrator.adapter_manager[0m - [31mERROR[0m - Adapter 'extractor' not found in registry
+2025-12-17 19:39:39,113 - [34morchestrator.orchestrator_service[0m - [33mWARNING[0m - Adapter 'extractor' not available, using base model
+2025-12-17 19:39:39,114 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading specialist model: code
+2025-12-17 19:39:39,136 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf
+2025-12-17 19:42:17,476 - [34m__main__[0m - [32mINFO[0m - Chat request: Read file 'README.md' and summarize it...
+2025-12-17 19:42:17,952 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading specialist model: main
+2025-12-17 19:42:17,985 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/qwen2.5-1.5b-instruct-q4_k_m.gguf
+2025-12-17 19:42:19,465 - [34morchestrator.adapter_selector[0m - [32mINFO[0m - Selected adapter 'None' with confidence 0.50
+2025-12-17 19:42:19,466 - [34mmcp_server.server[0m - [32mINFO[0m - Calling tool: read_file
+2025-12-17 19:42:19,467 - [34mmcp_server.tools.file_tools[0m - [32mINFO[0m - Read file: README.md (7446 characters)
+2025-12-17 19:42:19,467 - [34morchestrator.adapter_manager[0m - [31mERROR[0m - Adapter 'extractor' not found in registry
+2025-12-17 19:42:19,467 - [34morchestrator.orchestrator_service[0m - [33mWARNING[0m - Adapter 'extractor' not available, using base model
+2025-12-17 19:42:19,468 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading specialist model: code
+2025-12-17 19:42:19,496 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf
+2025-12-17 19:43:33,601 - [34mroot[0m - [32mINFO[0m - Logging system initialized
+2025-12-17 19:43:33,602 - [34m__main__[0m - [32mINFO[0m - Using configuration file: /Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/configs/runtime.yaml
+2025-12-17 19:43:33,602 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Hardware detected: HardwareInfo(platform=Darwin, cuda=False, mps=True, arc=False, intel_gpu=False, npu=False, cpu_count=8, memory_gb=8.0)
+2025-12-17 19:43:33,602 - [34mruntime.unified_inference[0m - [32mINFO[0m - Initializing unified inference API
+2025-12-17 19:43:33,602 - [34mruntime.unified_inference[0m - [32mINFO[0m - Hardware: HardwareInfo(platform=Darwin, cuda=False, mps=True, arc=False, intel_gpu=False, npu=False, cpu_count=8, memory_gb=8.0)
+2025-12-17 19:43:33,602 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Hardware detected: HardwareInfo(platform=Darwin, cuda=False, mps=True, arc=False, intel_gpu=False, npu=False, cpu_count=8, memory_gb=8.0)
+2025-12-17 19:43:33,602 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Detected Apple Silicon with Metal - using llama.cpp Metal runtime
+2025-12-17 19:43:33,603 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Applying Apple Silicon configuration
+2025-12-17 19:43:33,603 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Initializing llama.cpp runtime with Metal acceleration
+2025-12-17 19:43:33,652 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - llama-cpp-python imported successfully
+2025-12-17 19:43:33,652 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Initializing multi-model system for llama.cpp...
+2025-12-17 19:43:33,652 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading router model...
+2025-12-17 19:43:33,652 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/qwen2.5-0.5b-instruct-q4_k_m.gguf
+2025-12-17 19:43:34,325 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Multi-model initialized. Specialists: ['main', 'fallback', 'code']
+2025-12-17 19:43:34,325 - [34mruntime.unified_inference[0m - [32mINFO[0m - Runtime initialized: llama.cpp
+2025-12-17 19:43:34,328 - [34morchestrator.adapter_manager[0m - [32mINFO[0m - Loaded 6 adapters from registry
+2025-12-17 19:43:34,328 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - Multi-model mode is enabled - router will be loaded automatically
+2025-12-17 19:43:34,328 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - Skipping base model loading
+2025-12-17 19:43:34,333 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - Auto-detected Apple Silicon, using MPS
+2025-12-17 19:43:34,333 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - EmbeddingService initialized
+2025-12-17 19:43:34,333 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - VectorStore initialized
+2025-12-17 19:43:34,334 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - Loaded index from knowledge_base/vectorstore (1 vectors)
+2025-12-17 19:43:34,335 - [34mknowledge_base.ingest[0m - [32mINFO[0m - DocumentIngestion initialized
+2025-12-17 19:43:34,335 - [34mmcp_server.server[0m - [32mINFO[0m - Auto-discovering tools in mcp_server/tools
+2025-12-17 19:43:34,335 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: create_sqlite_table
+2025-12-17 19:43:34,335 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_sqlite_schema
+2025-12-17 19:43:34,335 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: insert_sqlite_data
+2025-12-17 19:43:34,335 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: query_sqlite
+2025-12-17 19:43:34,335 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded tools from db_tools
+2025-12-17 19:43:34,367 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: download_file
+2025-12-17 19:43:34,368 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: fetch_webpage
+2025-12-17 19:43:34,368 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: http_get
+2025-12-17 19:43:34,368 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: http_post
+2025-12-17 19:43:34,368 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded tools from http_tools
+2025-12-17 19:43:34,368 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: delete_file
+2025-12-17 19:43:34,368 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: list_directory
+2025-12-17 19:43:34,368 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: read_file
+2025-12-17 19:43:34,368 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: search_files
+2025-12-17 19:43:34,368 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: write_file
+2025-12-17 19:43:34,368 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded tools from file_tools
+2025-12-17 19:43:34,369 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: convert_time
+2025-12-17 19:43:34,369 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_current_date
+2025-12-17 19:43:34,369 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_current_time
+2025-12-17 19:43:34,369 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_datetime
+2025-12-17 19:43:34,369 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded tools from time_tools
+2025-12-17 19:43:34,369 - [34mmcp_server.server[0m - [32mINFO[0m - MCPServer initialized with 17 tools
+2025-12-17 19:43:34,369 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - OrchestratorService initialized with adapter system
+2025-12-17 19:43:34,369 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - Auto-detected Apple Silicon, using MPS
+2025-12-17 19:43:34,369 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - EmbeddingService initialized
+2025-12-17 19:43:34,369 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - VectorStore initialized
+2025-12-17 19:43:34,369 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - Loaded index from knowledge_base/vectorstore (1 vectors)
+2025-12-17 19:43:34,369 - [34mknowledge_base.ingest[0m - [32mINFO[0m - DocumentIngestion initialized
+2025-12-17 19:43:34,369 - [34mmodel_services.ocr_service[0m - [32mINFO[0m - OCRService initialized
+2025-12-17 19:43:34,369 - [34mmodel_services.vision_service[0m - [32mINFO[0m - Auto-detected Apple Silicon, using MPS
+2025-12-17 19:43:34,369 - [34mmodel_services.vision_service[0m - [32mINFO[0m - VisionService initialized
+2025-12-17 19:43:34,369 - [34m__main__[0m - [32mINFO[0m - FastAPI application initialized with config: /Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/configs/runtime.yaml
+2025-12-17 19:43:36,548 - [34m__main__[0m - [32mINFO[0m - Chat request: Read file 'README.md' and summarize it...
+2025-12-17 19:43:36,638 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading specialist model: main
+2025-12-17 19:43:36,638 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/qwen2.5-1.5b-instruct-q4_k_m.gguf
+2025-12-17 19:43:38,130 - [34morchestrator.adapter_selector[0m - [32mINFO[0m - Selected adapter 'None' with confidence 0.50
+2025-12-17 19:43:38,131 - [34mmcp_server.server[0m - [32mINFO[0m - Calling tool: read_file
+2025-12-17 19:43:38,131 - [34mmcp_server.tools.file_tools[0m - [32mINFO[0m - Read file: README.md (7446 characters)
+2025-12-17 19:43:38,132 - [34morchestrator.adapter_manager[0m - [31mERROR[0m - Adapter 'extractor' not found in registry
+2025-12-17 19:43:38,132 - [34morchestrator.orchestrator_service[0m - [33mWARNING[0m - Adapter 'extractor' not available, using base model
+2025-12-17 19:43:38,132 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading specialist model: code
+2025-12-17 19:43:38,155 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf
+2025-12-17 19:45:02,468 - [34m__main__[0m - [32mINFO[0m - Chat request: Read file 'README.md' and summarize it...
+2025-12-17 19:45:02,915 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading specialist model: main
+2025-12-17 19:45:02,948 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/qwen2.5-1.5b-instruct-q4_k_m.gguf
+2025-12-17 19:45:04,399 - [34morchestrator.adapter_selector[0m - [32mINFO[0m - Selected adapter 'None' with confidence 0.50
+2025-12-17 19:45:04,399 - [34mmcp_server.server[0m - [32mINFO[0m - Calling tool: read_file
+2025-12-17 19:45:04,400 - [34mmcp_server.tools.file_tools[0m - [32mINFO[0m - Read file: README.md (7446 characters)
+2025-12-17 19:45:04,401 - [34morchestrator.adapter_manager[0m - [31mERROR[0m - Adapter 'extractor' not found in registry
+2025-12-17 19:45:04,401 - [34morchestrator.orchestrator_service[0m - [33mWARNING[0m - Adapter 'extractor' not available, using base model
+2025-12-17 19:45:04,401 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading specialist model: code
+2025-12-17 19:45:04,424 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf
+2025-12-17 19:45:59,475 - [34mroot[0m - [32mINFO[0m - Logging system initialized
+2025-12-17 19:45:59,476 - [34m__main__[0m - [32mINFO[0m - Using configuration file: /Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/configs/runtime.yaml
+2025-12-17 19:45:59,476 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Hardware detected: HardwareInfo(platform=Darwin, cuda=False, mps=True, arc=False, intel_gpu=False, npu=False, cpu_count=8, memory_gb=8.0)
+2025-12-17 19:45:59,476 - [34mruntime.unified_inference[0m - [32mINFO[0m - Initializing unified inference API
+2025-12-17 19:45:59,476 - [34mruntime.unified_inference[0m - [32mINFO[0m - Hardware: HardwareInfo(platform=Darwin, cuda=False, mps=True, arc=False, intel_gpu=False, npu=False, cpu_count=8, memory_gb=8.0)
+2025-12-17 19:45:59,476 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Hardware detected: HardwareInfo(platform=Darwin, cuda=False, mps=True, arc=False, intel_gpu=False, npu=False, cpu_count=8, memory_gb=8.0)
+2025-12-17 19:45:59,476 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Detected Apple Silicon with Metal - using llama.cpp Metal runtime
+2025-12-17 19:45:59,477 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Applying Apple Silicon configuration
+2025-12-17 19:45:59,477 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Initializing llama.cpp runtime with Metal acceleration
+2025-12-17 19:45:59,526 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - llama-cpp-python imported successfully
+2025-12-17 19:45:59,527 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Initializing multi-model system for llama.cpp...
+2025-12-17 19:45:59,527 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading router model...
+2025-12-17 19:45:59,527 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/qwen2.5-0.5b-instruct-q4_k_m.gguf
+2025-12-17 19:46:00,237 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Multi-model initialized. Specialists: ['main', 'fallback', 'code']
+2025-12-17 19:46:00,237 - [34mruntime.unified_inference[0m - [32mINFO[0m - Runtime initialized: llama.cpp
+2025-12-17 19:46:00,240 - [34morchestrator.adapter_manager[0m - [32mINFO[0m - Loaded 6 adapters from registry
+2025-12-17 19:46:00,240 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - Multi-model mode is enabled - router will be loaded automatically
+2025-12-17 19:46:00,240 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - Skipping base model loading
+2025-12-17 19:46:00,244 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - Auto-detected Apple Silicon, using MPS
+2025-12-17 19:46:00,244 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - EmbeddingService initialized
+2025-12-17 19:46:00,244 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - VectorStore initialized
+2025-12-17 19:46:00,246 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - Loaded index from knowledge_base/vectorstore (1 vectors)
+2025-12-17 19:46:00,246 - [34mknowledge_base.ingest[0m - [32mINFO[0m - DocumentIngestion initialized
+2025-12-17 19:46:00,246 - [34mmcp_server.server[0m - [32mINFO[0m - Auto-discovering tools in mcp_server/tools
+2025-12-17 19:46:00,247 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: create_sqlite_table
+2025-12-17 19:46:00,247 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_sqlite_schema
+2025-12-17 19:46:00,247 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: insert_sqlite_data
+2025-12-17 19:46:00,247 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: query_sqlite
+2025-12-17 19:46:00,247 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded tools from db_tools
+2025-12-17 19:46:00,279 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: download_file
+2025-12-17 19:46:00,279 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: fetch_webpage
+2025-12-17 19:46:00,280 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: http_get
+2025-12-17 19:46:00,280 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: http_post
+2025-12-17 19:46:00,280 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded tools from http_tools
+2025-12-17 19:46:00,280 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: delete_file
+2025-12-17 19:46:00,280 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: list_directory
+2025-12-17 19:46:00,280 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: read_file
+2025-12-17 19:46:00,280 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: search_files
+2025-12-17 19:46:00,280 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: write_file
+2025-12-17 19:46:00,280 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded tools from file_tools
+2025-12-17 19:46:00,281 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: convert_time
+2025-12-17 19:46:00,281 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_current_date
+2025-12-17 19:46:00,281 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_current_time
+2025-12-17 19:46:00,281 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_datetime
+2025-12-17 19:46:00,281 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded tools from time_tools
+2025-12-17 19:46:00,281 - [34mmcp_server.server[0m - [32mINFO[0m - MCPServer initialized with 17 tools
+2025-12-17 19:46:00,281 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - OrchestratorService initialized with adapter system
+2025-12-17 19:46:00,281 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - Auto-detected Apple Silicon, using MPS
+2025-12-17 19:46:00,281 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - EmbeddingService initialized
+2025-12-17 19:46:00,281 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - VectorStore initialized
+2025-12-17 19:46:00,281 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - Loaded index from knowledge_base/vectorstore (1 vectors)
+2025-12-17 19:46:00,281 - [34mknowledge_base.ingest[0m - [32mINFO[0m - DocumentIngestion initialized
+2025-12-17 19:46:00,281 - [34mmodel_services.ocr_service[0m - [32mINFO[0m - OCRService initialized
+2025-12-17 19:46:00,281 - [34mmodel_services.vision_service[0m - [32mINFO[0m - Auto-detected Apple Silicon, using MPS
+2025-12-17 19:46:00,281 - [34mmodel_services.vision_service[0m - [32mINFO[0m - VisionService initialized
+2025-12-17 19:46:00,281 - [34m__main__[0m - [32mINFO[0m - FastAPI application initialized with config: /Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/configs/runtime.yaml
+2025-12-17 19:46:02,235 - [34m__main__[0m - [32mINFO[0m - Chat request: Read file 'README.md' and summarize it...
+2025-12-17 19:46:02,311 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading specialist model: main
+2025-12-17 19:46:02,311 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/qwen2.5-1.5b-instruct-q4_k_m.gguf
+2025-12-17 19:46:03,858 - [34morchestrator.adapter_selector[0m - [32mINFO[0m - Selected adapter 'None' with confidence 0.50
+2025-12-17 19:46:03,858 - [34mmcp_server.server[0m - [32mINFO[0m - Calling tool: read_file
+2025-12-17 19:46:03,859 - [34mmcp_server.tools.file_tools[0m - [32mINFO[0m - Read file: README.md (7446 characters)
+2025-12-17 19:46:03,859 - [34morchestrator.adapter_manager[0m - [31mERROR[0m - Adapter 'extractor' not found in registry
+2025-12-17 19:46:03,859 - [34morchestrator.orchestrator_service[0m - [33mWARNING[0m - Adapter 'extractor' not available, using base model
+2025-12-17 19:46:03,859 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading specialist model: code
+2025-12-17 19:46:03,881 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf
+2025-12-17 19:48:30,550 - [34mroot[0m - [32mINFO[0m - Logging system initialized
+2025-12-17 19:48:30,550 - [34m__main__[0m - [32mINFO[0m - Using configuration file: /Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/configs/runtime.yaml
+2025-12-17 19:48:30,551 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Hardware detected: HardwareInfo(platform=Darwin, cuda=False, mps=True, arc=False, intel_gpu=False, npu=False, cpu_count=8, memory_gb=8.0)
+2025-12-17 19:48:30,551 - [34mruntime.unified_inference[0m - [32mINFO[0m - Initializing unified inference API
+2025-12-17 19:48:30,551 - [34mruntime.unified_inference[0m - [32mINFO[0m - Hardware: HardwareInfo(platform=Darwin, cuda=False, mps=True, arc=False, intel_gpu=False, npu=False, cpu_count=8, memory_gb=8.0)
+2025-12-17 19:48:30,551 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Hardware detected: HardwareInfo(platform=Darwin, cuda=False, mps=True, arc=False, intel_gpu=False, npu=False, cpu_count=8, memory_gb=8.0)
+2025-12-17 19:48:30,551 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Detected Apple Silicon with Metal - using llama.cpp Metal runtime
+2025-12-17 19:48:30,551 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Applying Apple Silicon configuration
+2025-12-17 19:48:30,551 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Initializing llama.cpp runtime with Metal acceleration
+2025-12-17 19:48:30,601 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - llama-cpp-python imported successfully
+2025-12-17 19:48:30,601 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Initializing multi-model system for llama.cpp...
+2025-12-17 19:48:30,601 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading router model...
+2025-12-17 19:48:30,601 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/qwen2.5-0.5b-instruct-q4_k_m.gguf
+2025-12-17 19:48:31,266 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Multi-model initialized. Specialists: ['main', 'fallback', 'code']
+2025-12-17 19:48:31,266 - [34mruntime.unified_inference[0m - [32mINFO[0m - Runtime initialized: llama.cpp
+2025-12-17 19:48:31,269 - [34morchestrator.adapter_manager[0m - [32mINFO[0m - Loaded 6 adapters from registry
+2025-12-17 19:48:31,269 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - Multi-model mode is enabled - router will be loaded automatically
+2025-12-17 19:48:31,269 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - Skipping base model loading
+2025-12-17 19:48:31,274 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - Auto-detected Apple Silicon, using MPS
+2025-12-17 19:48:31,274 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - EmbeddingService initialized
+2025-12-17 19:48:31,274 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - VectorStore initialized
+2025-12-17 19:48:31,277 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - Loaded index from knowledge_base/vectorstore (1 vectors)
+2025-12-17 19:48:31,277 - [34mknowledge_base.ingest[0m - [32mINFO[0m - DocumentIngestion initialized
+2025-12-17 19:48:31,277 - [34mmcp_server.server[0m - [32mINFO[0m - Auto-discovering tools in mcp_server/tools
+2025-12-17 19:48:31,278 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: create_sqlite_table
+2025-12-17 19:48:31,278 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_sqlite_schema
+2025-12-17 19:48:31,278 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: insert_sqlite_data
+2025-12-17 19:48:31,278 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: query_sqlite
+2025-12-17 19:48:31,278 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded tools from db_tools
+2025-12-17 19:48:31,311 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: download_file
+2025-12-17 19:48:31,311 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: fetch_webpage
+2025-12-17 19:48:31,311 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: http_get
+2025-12-17 19:48:31,311 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: http_post
+2025-12-17 19:48:31,311 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded tools from http_tools
+2025-12-17 19:48:31,312 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: delete_file
+2025-12-17 19:48:31,312 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: list_directory
+2025-12-17 19:48:31,312 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: read_file
+2025-12-17 19:48:31,312 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: search_files
+2025-12-17 19:48:31,312 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: write_file
+2025-12-17 19:48:31,312 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded tools from file_tools
+2025-12-17 19:48:31,312 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: convert_time
+2025-12-17 19:48:31,312 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_current_date
+2025-12-17 19:48:31,312 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_current_time
+2025-12-17 19:48:31,312 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_datetime
+2025-12-17 19:48:31,312 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded tools from time_tools
+2025-12-17 19:48:31,312 - [34mmcp_server.server[0m - [32mINFO[0m - MCPServer initialized with 17 tools
+2025-12-17 19:48:31,312 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - OrchestratorService initialized with adapter system
+2025-12-17 19:48:31,313 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - Auto-detected Apple Silicon, using MPS
+2025-12-17 19:48:31,313 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - EmbeddingService initialized
+2025-12-17 19:48:31,313 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - VectorStore initialized
+2025-12-17 19:48:31,313 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - Loaded index from knowledge_base/vectorstore (1 vectors)
+2025-12-17 19:48:31,313 - [34mknowledge_base.ingest[0m - [32mINFO[0m - DocumentIngestion initialized
+2025-12-17 19:48:31,313 - [34mmodel_services.ocr_service[0m - [32mINFO[0m - OCRService initialized
+2025-12-17 19:48:31,313 - [34mmodel_services.vision_service[0m - [32mINFO[0m - Auto-detected Apple Silicon, using MPS
+2025-12-17 19:48:31,313 - [34mmodel_services.vision_service[0m - [32mINFO[0m - VisionService initialized
+2025-12-17 19:48:31,313 - [34m__main__[0m - [32mINFO[0m - FastAPI application initialized with config: /Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/configs/runtime.yaml
+2025-12-17 19:48:35,877 - [34m__main__[0m - [32mINFO[0m - Chat request: Read file 'README.md' and summarize it...
+2025-12-17 19:48:35,955 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading specialist model: main
+2025-12-17 19:48:35,955 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/qwen2.5-1.5b-instruct-q4_k_m.gguf
+2025-12-17 19:48:37,471 - [34morchestrator.adapter_selector[0m - [32mINFO[0m - Selected adapter 'None' with confidence 0.50
+2025-12-17 19:48:37,471 - [34mmcp_server.server[0m - [32mINFO[0m - Calling tool: read_file
+2025-12-17 19:48:37,472 - [34mmcp_server.tools.file_tools[0m - [32mINFO[0m - Read file: README.md (7446 characters)
+2025-12-17 19:48:37,472 - [34morchestrator.adapter_manager[0m - [31mERROR[0m - Adapter 'extractor' not found in registry
+2025-12-17 19:48:37,472 - [34morchestrator.orchestrator_service[0m - [33mWARNING[0m - Adapter 'extractor' not available, using base model
+2025-12-17 19:48:37,473 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading specialist model: code
+2025-12-17 19:48:37,496 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf

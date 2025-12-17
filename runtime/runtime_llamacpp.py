@@ -574,7 +574,7 @@ class LlamaCppRuntime:
             # Load model
             self.current_specialist = self.Llama(
                 model_path=model_path,
-                n_ctx=spec_config.get('max_tokens', 2048),
+                n_ctx=spec_config.get('context_length', 8192),
                 n_threads=self.threads,
                 n_gpu_layers=n_gpu_layers,
                 verbose=False

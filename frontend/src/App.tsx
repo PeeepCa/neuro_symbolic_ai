@@ -97,9 +97,15 @@ function App() {
     }
   };
 
+  // Handler for starting a new chat
+  const handleNewChat = () => {
+    setMessages([]);
+    setLastModel({ name: null, size: null });
+  };
+
   return (
     <div className="bg-black text-white h-screen flex overflow-hidden selection:bg-white selection:text-black font-sans">
-      <Sidebar />
+      <Sidebar onNewChat={handleNewChat} />
       <main className="flex-1 flex flex-col relative bg-[#050505]">
         <Header
           showThoughts={showThoughts}

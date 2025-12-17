@@ -1,11 +1,23 @@
 import { MessageSquare, Code2, Database, Eye, Settings } from 'lucide-react';
 
-const Sidebar = () => {
+interface SidebarProps {
+    onNewChat?: () => void;
+}
+
+const Sidebar = ({ onNewChat }: SidebarProps) => {
     return (
         <aside className="w-20 h-full border-r border-neutral-800 flex flex-col items-center py-6 z-20 bg-black">
-            <div className="mb-10 cursor-pointer group">
-                <div className="w-12 h-12 flex items-center justify-center overflow-hidden rounded-lg">
-                    <img src="/logo.jpg" alt="Logo" className="w-full h-full object-contain invert" />
+            <div
+                className="mb-10 cursor-pointer group"
+                onClick={onNewChat}
+                title="New Chat"
+            >
+                <div className="w-12 h-12 flex items-center justify-center overflow-hidden rounded-lg transition-transform group-hover:scale-105">
+                    <img
+                        src="/logo.jpg"
+                        alt="Logo"
+                        className="w-full h-full object-contain invert"
+                    />
                 </div>
             </div>
 
