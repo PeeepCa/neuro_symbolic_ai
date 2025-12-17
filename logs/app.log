@@ -2071,3 +2071,32 @@
 2025-12-17 21:19:33,939 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/qwen2.5-1.5b-instruct-q4_k_m.gguf
 2025-12-17 21:19:35,397 - [34morchestrator.adapter_selector[0m - [32mINFO[0m - Selected adapter 'None' with confidence 0.80
 2025-12-17 21:19:35,398 - [34mmcp_server.server[0m - [32mINFO[0m - Calling tool: get_current_time
+2025-12-17 21:28:39,219 - [34m__main__[0m - [32mINFO[0m - Chat request: hi...
+2025-12-17 21:28:41,287 - [34morchestrator.adapter_selector[0m - [32mINFO[0m - Selected adapter 'None' with confidence 0.80
+2025-12-17 21:29:03,729 - [34m__main__[0m - [32mINFO[0m - Chat request: Why is sky blue?...
+2025-12-17 21:29:03,995 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading specialist model: code
+2025-12-17 21:29:04,082 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf
+2025-12-17 21:29:05,809 - [34morchestrator.adapter_selector[0m - [32mINFO[0m - Selected adapter 'knowledge' with confidence 0.90
+2025-12-17 21:29:07,139 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - Generated embeddings for 1 text(s)
+2025-12-17 21:29:07,249 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - Found 3 results
+2025-12-17 21:29:07,249 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - RAG: Injected 3 context chunks for query
+2025-12-17 21:29:07,249 - [34mruntime.runtime_llamacpp[0m - [31mERROR[0m - Base model not loaded
+2025-12-17 21:29:07,249 - [34morchestrator.adapter_manager[0m - [31mERROR[0m - Failed to load adapter 'knowledge'
+2025-12-17 21:29:07,249 - [34morchestrator.orchestrator_service[0m - [33mWARNING[0m - Adapter 'knowledge' not available, using base model
+2025-12-17 21:29:07,765 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading specialist model: main
+2025-12-17 21:29:07,819 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/qwen2.5-1.5b-instruct-q4_k_m.gguf
+2025-12-17 21:31:00,105 - [34m__main__[0m - [32mINFO[0m - Chat request: Whats the time?...
+2025-12-17 21:31:01,938 - [34morchestrator.adapter_selector[0m - [32mINFO[0m - Selected adapter 'None' with confidence 0.80
+2025-12-17 21:31:01,941 - [34mmcp_server.server[0m - [32mINFO[0m - Calling tool: get_current_time
+2025-12-17 21:31:21,711 - [34m__main__[0m - [32mINFO[0m - Chat request: Why is water blue?...
+2025-12-17 21:31:22,076 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading specialist model: code
+2025-12-17 21:31:22,109 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf
+2025-12-17 21:31:23,797 - [34morchestrator.adapter_selector[0m - [32mINFO[0m - Selected adapter 'knowledge' with confidence 0.90
+2025-12-17 21:31:24,195 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - Generated embeddings for 1 text(s)
+2025-12-17 21:31:24,261 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - Found 3 results
+2025-12-17 21:31:24,261 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - RAG: Injected 3 context chunks for query
+2025-12-17 21:31:24,261 - [34mruntime.runtime_llamacpp[0m - [31mERROR[0m - Base model not loaded
+2025-12-17 21:31:24,261 - [34morchestrator.adapter_manager[0m - [31mERROR[0m - Failed to load adapter 'knowledge'
+2025-12-17 21:31:24,261 - [34morchestrator.orchestrator_service[0m - [33mWARNING[0m - Adapter 'knowledge' not available, using base model
+2025-12-17 21:31:24,858 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading specialist model: main
+2025-12-17 21:31:25,282 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/qwen2.5-1.5b-instruct-q4_k_m.gguf

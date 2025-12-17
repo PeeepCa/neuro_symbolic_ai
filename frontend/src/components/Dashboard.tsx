@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { Bot, Code, FileText, Cpu, User, Terminal } from 'lucide-react';
+import { Code, FileText, Cpu, User, Terminal } from 'lucide-react';
 import type { Message } from '../App';
 import { useTheme } from '../contexts/ThemeContext';
 
@@ -9,18 +9,26 @@ interface DashboardProps {
     onSendMessage?: (message: string) => void;
 }
 
+const AIAvatar = ({ pulsing = false }: { pulsing?: boolean }) => (
+    <div
+        className={`w-8 h-8 rounded-full overflow-hidden flex-shrink-0 ${pulsing ? 'logo-pulse' : ''}`}
+        style={{ border: '1px solid var(--border-color)' }}
+    >
+        <img
+            src="/logo.jpg"
+            alt="AI"
+            className="w-full h-full object-cover"
+        />
+    </div>
+);
+
 const WelcomeScreen = ({ onSendMessage }: { onSendMessage?: (message: string) => void }) => {
     const { theme } = useTheme();
     const isLight = theme === 'light';
 
     return (
         <div className="flex gap-6 animate-fade-in">
-            <div
-                className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0"
-                style={{ border: '1px solid var(--border-color)', backgroundColor: 'var(--bg-primary)' }}
-            >
-                <Bot className="w-4 h-4" style={{ color: 'var(--text-primary)' }} />
-            </div>
+            <AIAvatar />
             <div className="space-y-2">
                 <div className="flex items-center space-x-2">
                     <span className="text-sm font-medium" style={{ color: 'var(--text-primary)' }}>Symboliq</span>
@@ -136,12 +144,7 @@ const ChatMessage = ({ message }: { message: Message }) => {
     return (
         <div className={`flex gap-4 ${isUser ? 'justify-end' : ''}`}>
             {!isUser && (
-                <div
-                    className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0"
-                    style={{ border: '1px solid var(--border-color)', backgroundColor: 'var(--bg-primary)' }}
-                >
-                    <Bot className="w-4 h-4" style={{ color: 'var(--text-primary)' }} />
-                </div>
+                <AIAvatar />
             )}
             <div className={`max-w-[80%] ${isUser ? 'order-1' : ''}`}>
                 <div className="flex items-center space-x-2 mb-1">
@@ -197,12 +200,7 @@ const Dashboard = ({ messages, isLoading, onSendMessage }: DashboardProps) => {
                     ))}
                     {isLoading && (
                         <div className="flex gap-4">
-                            <div
-                                className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0"
-                                style={{ border: '1px solid var(--border-color)', backgroundColor: 'var(--bg-primary)' }}
-                            >
-                                <Bot className="w-4 h-4 animate-pulse" style={{ color: 'var(--text-primary)' }} />
-                            </div>
+                            <AIAvatar pulsing={true} />
                             <div
                                 className="rounded-xl px-4 py-3"
                                 style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-color)' }}

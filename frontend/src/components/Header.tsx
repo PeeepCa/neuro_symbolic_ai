@@ -56,12 +56,16 @@ const Header = ({ showThoughts, setShowThoughts, isOnline, lastModel, codeMode =
 
             <div className="flex items-center space-x-6 text-xs font-mono">
                 {/* Thoughts Toggle */}
+                {/* Thoughts Toggle */}
                 <button
                     onClick={() => setShowThoughts(!showThoughts)}
-                    className={`flex items-center space-x-2 px-3 py-1.5 rounded-lg transition-all ${showThoughts
-                        ? 'bg-white text-black'
-                        : 'text-neutral-500 hover:text-white hover:bg-neutral-900'
-                        }`}
+                    className="flex items-center space-x-2 px-3 py-1.5 rounded-lg transition-all"
+                    style={showThoughts ? {
+                        backgroundColor: 'var(--text-primary)',
+                        color: 'var(--bg-primary)'
+                    } : {
+                        color: 'var(--text-muted)'
+                    }}
                     title="Toggle AI Thoughts"
                 >
                     <Brain className="w-3 h-3" />
