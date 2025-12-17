@@ -739,13 +739,21 @@ Answer:"""
     def _execute_orchestrator_action(self, action: str, query: str, parameters: Dict) -> Dict:
         """Execute action using orchestrator (chat/greeting)."""
         if action == 'chat':
-            response = self._generate_chat_response(query, parameters)
+            raw_result = self._generate_chat_response(query, parameters)
+            
+            # Handle tuple return from _generate_chat_response
+            if isinstance(raw_result, tuple):
+                content, thought = raw_result
+            else:
+                content, thought = raw_result, None
+            
             return {
                 'success': True,
                 'intent': 'conversation',
                 'model': 'orchestrator',
                 'action': 'chat',
-                'result': response
+                'result': content,
+                'thought': thought
             }
         else:
             return {'success': False, 'error': f"Unknown orchestrator action: {action}"}

@@ -123,7 +123,32 @@ class ChatResponse(BaseModel):
     intent: Optional[str] = None
     result: Any
     thought: Optional[str] = None
+    model_name: Optional[str] = None
+    model_size: Optional[float] = None  # Size in billions
     error: Optional[str] = None
+
+
+def extract_model_size(model_name: str) -> Optional[float]:
+    """Extract model size in billions from model name."""
+    import re
+    if not model_name:
+        return None
+    
+    # Match patterns like "0.5B", "1.5B", "3B", "7B", etc.
+    match = re.search(r'(\d+\.?\d*)B', model_name, re.IGNORECASE)
+    if match:
+        return float(match.group(1))
+    
+    # Fallback size mappings for known models
+    size_map = {
+        'orchestrator': 1.5,
+        'base_model': 1.5,
+        'router': 0.5,
+        'main': 1.5,
+        'fallback': 0.5,
+        'code': 1.5,
+    }
+    return size_map.get(model_name.lower())
 
 
 class IngestResponse(BaseModel):
@@ -184,11 +209,26 @@ async def chat(request: ChatRequest):
             
         result = orchestrator.execute(request.message, context)
         
+        # Extract model info
+        model_name = result.get('model', 'main')
+        model_size = extract_model_size(model_name)
+        
+        # Try to get actual model name from config if available
+        if model_name in ['main', 'fallback', 'code', 'router']:
+            specialists = config.get('multi_model', {}).get('specialists', {})
+            if model_name in specialists:
+                model_id = specialists[model_name].get('model_id', '')
+                if model_id:
+                    model_name = model_id.split('/')[-1]  # e.g., "Qwen2.5-1.5B-Instruct"
+                    model_size = extract_model_size(model_name)
+        
         return ChatResponse(
             success=result.get('success', True),
             intent=result.get('intent'),
             result=result.get('result'),
             thought=result.get('thought'),
+            model_name=model_name,
+            model_size=model_size,
             error=result.get('error')
         )
     

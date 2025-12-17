@@ -4,9 +4,8 @@ const Sidebar = () => {
     return (
         <aside className="w-20 h-full border-r border-neutral-800 flex flex-col items-center py-6 z-20 bg-black">
             <div className="mb-10 cursor-pointer group">
-                <div className="w-12 h-12 flex items-center justify-center overflow-hidden">
-                    {/* Placeholder for logo */}
-                    <div className="text-white text-xs">Logo</div>
+                <div className="w-12 h-12 flex items-center justify-center overflow-hidden rounded-lg">
+                    <img src="/logo.jpg" alt="Logo" className="w-full h-full object-contain invert" />
                 </div>
             </div>
 
