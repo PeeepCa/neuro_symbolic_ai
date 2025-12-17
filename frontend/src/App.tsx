@@ -3,7 +3,12 @@ import Sidebar from './components/Sidebar';
 import Header from './components/Header';
 import Dashboard from './components/Dashboard';
 import ChatInput from './components/ChatInput';
+import DatabasePanel from './components/DatabasePanel';
+import SettingsPanel from './components/SettingsPanel';
+import { ThemeProvider } from './contexts/ThemeContext';
 import { checkHealth, sendMessage } from './services/api';
+
+type View = 'chat' | 'database' | 'settings';
 
 export interface Message {
   id: string;
@@ -25,6 +30,8 @@ function App() {
   const [showThoughts, setShowThoughts] = useState(false);
   const [isOnline, setIsOnline] = useState(false);
   const [lastModel, setLastModel] = useState<ModelInfo>({ name: null, size: null });
+  const [activeView, setActiveView] = useState<View>('chat');
+  const [codeMode, setCodeMode] = useState(false);
 
   // Check API health on mount and periodically
   useEffect(() => {
@@ -65,12 +72,17 @@ function App() {
 
   // Handler for example prompts from welcome screen
   const handleExamplePrompt = async (prompt: string) => {
+    // If code mode is active, prepend instruction
+    const finalPrompt = codeMode
+      ? `[Code Mode] ${prompt}`
+      : prompt;
+
     // Add user message
     addMessage('user', prompt);
     setIsLoading(true);
 
     try {
-      const response = await sendMessage(prompt, { showThoughts });
+      const response = await sendMessage(finalPrompt, { showThoughts });
       // Ensure result is a string
       let aiContent: string;
       if (response.result === null || response.result === undefined) {
@@ -101,27 +113,75 @@ function App() {
   const handleNewChat = () => {
     setMessages([]);
     setLastModel({ name: null, size: null });
+    setActiveView('chat');
+  };
+
+  // Handler for view changes
+  const handleViewChange = (view: View) => {
+    setActiveView(view);
+  };
+
+  // Handler for code mode toggle
+  const handleCodeModeToggle = () => {
+    setCodeMode(prev => !prev);
+    // Switch to chat view when toggling code mode
+    if (activeView !== 'chat') {
+      setActiveView('chat');
+    }
+  };
+
+  // Render main content based on active view
+  const renderMainContent = () => {
+    switch (activeView) {
+      case 'database':
+        return <DatabasePanel />;
+      case 'settings':
+        return <SettingsPanel />;
+      case 'chat':
+      default:
+        return (
+          <>
+            <Dashboard messages={messages} isLoading={isLoading} onSendMessage={handleExamplePrompt} />
+            <ChatInput
+              onSendMessage={addMessage}
+              isLoading={isLoading}
+              setIsLoading={setIsLoading}
+              showThoughts={showThoughts}
+              codeMode={codeMode}
+            />
+          </>
+        );
+    }
   };
 
   return (
-    <div className="bg-black text-white h-screen flex overflow-hidden selection:bg-white selection:text-black font-sans">
-      <Sidebar onNewChat={handleNewChat} />
-      <main className="flex-1 flex flex-col relative bg-[#050505]">
-        <Header
-          showThoughts={showThoughts}
-          setShowThoughts={setShowThoughts}
-          isOnline={isOnline}
-          lastModel={lastModel}
+    <ThemeProvider>
+      <div
+        className="h-screen flex overflow-hidden selection:bg-blue-500 selection:text-white font-sans"
+        style={{ backgroundColor: 'var(--bg-primary)', color: 'var(--text-primary)' }}
+      >
+        <Sidebar
+          onNewChat={handleNewChat}
+          activeView={activeView}
+          onViewChange={handleViewChange}
+          codeMode={codeMode}
+          onCodeModeToggle={handleCodeModeToggle}
         />
-        <Dashboard messages={messages} isLoading={isLoading} onSendMessage={handleExamplePrompt} />
-        <ChatInput
-          onSendMessage={addMessage}
-          isLoading={isLoading}
-          setIsLoading={setIsLoading}
-          showThoughts={showThoughts}
-        />
-      </main>
-    </div>
+        <main
+          className="flex-1 flex flex-col relative"
+          style={{ backgroundColor: 'var(--bg-secondary)' }}
+        >
+          <Header
+            showThoughts={showThoughts}
+            setShowThoughts={setShowThoughts}
+            isOnline={isOnline}
+            lastModel={lastModel}
+            codeMode={codeMode}
+          />
+          {renderMainContent()}
+        </main>
+      </div>
+    </ThemeProvider>
   );
 }
 

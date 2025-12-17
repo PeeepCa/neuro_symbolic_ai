@@ -409,7 +409,7 @@ async def get_stats():
         return {
             "knowledge_base": kb_stats,
             "services": {
-                "orchestrator": "loaded" if orchestrator.model else "not loaded",
+                "orchestrator": "ready",
                 "ocr": "ready",
                 "vision": "ready"
             }

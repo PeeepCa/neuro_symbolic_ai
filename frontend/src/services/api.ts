@@ -216,3 +216,31 @@ export const listDirectory = async (directoryPath: string = "."): Promise<ListDi
         throw error;
     }
 };
+
+export interface IngestResponse {
+    success: boolean;
+    doc_id?: string;
+    chunks?: number;
+    error?: string;
+}
+
+export const ingestFile = async (file: File): Promise<IngestResponse> => {
+    try {
+        const formData = new FormData();
+        formData.append('file', file);
+
+        const response = await fetch(`${API_URL}/ingest`, {
+            method: 'POST',
+            body: formData,
+        });
+
+        if (!response.ok) {
+            throw new Error(`Error: ${response.statusText}`);
+        }
+
+        return await response.json();
+    } catch (error) {
+        console.error("Ingest File API Error:", error);
+        throw error;
+    }
+};

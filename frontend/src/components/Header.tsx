@@ -1,17 +1,19 @@
-import { ShieldCheck, Leaf, Brain } from 'lucide-react';
+import { ShieldCheck, Leaf, Brain, Code2 } from 'lucide-react';
 import type { ModelInfo } from '../App';
+import { useTheme } from '../contexts/ThemeContext';
 
 interface HeaderProps {
     showThoughts: boolean;
     setShowThoughts: (show: boolean) => void;
     isOnline: boolean;
     lastModel: ModelInfo;
+    codeMode?: boolean;
 }
 
 // Get color class based on model size (in billions)
 const getEcoColor = (size: number | null): string => {
     if (size === null) return 'text-neutral-500';
-    if (size < 3) return 'text-green-400';
+    if (size < 3) return 'text-green-500';
     if (size <= 6) return 'text-orange-400';
     return 'text-red-400';
 };
@@ -22,15 +24,34 @@ const getModelDisplay = (model: ModelInfo): string => {
     return `${model.size}B MODEL`;
 };
 
-const Header = ({ showThoughts, setShowThoughts, isOnline, lastModel }: HeaderProps) => {
+const Header = ({ showThoughts, setShowThoughts, isOnline, lastModel, codeMode = false }: HeaderProps) => {
+    const { theme } = useTheme();
+    const isLight = theme === 'light';
     const ecoColor = getEcoColor(lastModel.size);
     const modelDisplay = getModelDisplay(lastModel);
 
     return (
-        <header className="h-16 border-b border-neutral-800 flex items-center justify-between px-8 bg-black/50 backdrop-blur-md sticky top-0 z-10">
+        <header
+            className="h-16 flex items-center justify-between px-8 backdrop-blur-md sticky top-0 z-10 transition-colors"
+            style={{
+                backgroundColor: isLight ? 'rgba(255,255,255,0.8)' : 'rgba(0,0,0,0.5)',
+                borderBottom: '1px solid var(--border-color)'
+            }}
+        >
             <div className="flex items-center space-x-4">
-                <h1 className="font-medium tracking-wide text-white">Symboliq</h1>
-                <span className="text-xs text-neutral-600 border border-neutral-800 px-2 py-0.5 rounded-full">v1.0 Local</span>
+                <h1 className="font-medium tracking-wide" style={{ color: 'var(--text-primary)' }}>Symboliq</h1>
+                <span
+                    className="text-xs px-2 py-0.5 rounded-full"
+                    style={{ color: 'var(--text-muted)', border: '1px solid var(--border-color)' }}
+                >
+                    v1.0 Local
+                </span>
+                {codeMode && (
+                    <span className="flex items-center gap-1 text-xs text-green-500 bg-green-900/30 border border-green-700 px-2 py-0.5 rounded-full">
+                        <Code2 className="w-3 h-3" />
+                        Code Mode
+                    </span>
+                )}
             </div>
 
             <div className="flex items-center space-x-6 text-xs font-mono">
@@ -38,8 +59,8 @@ const Header = ({ showThoughts, setShowThoughts, isOnline, lastModel }: HeaderPr
                 <button
                     onClick={() => setShowThoughts(!showThoughts)}
                     className={`flex items-center space-x-2 px-3 py-1.5 rounded-lg transition-all ${showThoughts
-                            ? 'bg-white text-black'
-                            : 'text-neutral-500 hover:text-white hover:bg-neutral-900'
+                        ? 'bg-white text-black'
+                        : 'text-neutral-500 hover:text-white hover:bg-neutral-900'
                         }`}
                     title="Toggle AI Thoughts"
                 >

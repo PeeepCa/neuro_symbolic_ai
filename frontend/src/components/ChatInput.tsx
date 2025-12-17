@@ -7,6 +7,7 @@ interface ChatInputProps {
     isLoading: boolean;
     setIsLoading: (loading: boolean) => void;
     showThoughts: boolean;
+    codeMode?: boolean;
 }
 
 const HELP_TEXT = `**Available Commands:**
@@ -32,7 +33,7 @@ const HELP_TEXT = `**Available Commands:**
 • The AI can help with code, analysis, and vision tasks`;
 
 
-const ChatInput = ({ onSendMessage, isLoading, setIsLoading, showThoughts }: ChatInputProps) => {
+const ChatInput = ({ onSendMessage, isLoading, setIsLoading, showThoughts, codeMode = false }: ChatInputProps) => {
     const [input, setInput] = useState('');
 
     const handleSubmit = async () => {
@@ -284,23 +285,42 @@ const ChatInput = ({ onSendMessage, isLoading, setIsLoading, showThoughts }: Cha
     };
 
     return (
-        <div className="p-8 bg-gradient-to-t from-black via-black to-transparent">
+        <div
+            className="p-8"
+            style={{
+                background: `linear-gradient(to top, var(--bg-primary), var(--bg-primary), transparent)`
+            }}
+        >
             <div className="max-w-3xl mx-auto relative group">
                 <input
                     type="text"
                     placeholder="Ask Symboliq... (try /help)"
-                    className="w-full bg-[#0A0A0A] border border-neutral-800 text-white rounded-xl py-4 px-6 pr-12 focus:outline-none focus:border-white focus:ring-1 focus:ring-white/20 transition-all font-light placeholder:text-neutral-600 shadow-2xl disabled:opacity-50"
+                    className="w-full rounded-xl py-4 px-6 pr-12 focus:outline-none transition-all font-light shadow-2xl disabled:opacity-50"
+                    style={{
+                        backgroundColor: 'var(--bg-tertiary)',
+                        border: '1px solid var(--border-color)',
+                        color: 'var(--text-primary)',
+                    }}
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
                     onKeyDown={handleKeyDown}
                     disabled={isLoading}
                 />
-                <div className="absolute right-4 top-1/2 transform -translate-y-1/2 text-neutral-600 flex items-center gap-2">
-                    <span className="text-xs border border-neutral-800 px-1.5 py-0.5 rounded font-mono">⏎</span>
+                <div
+                    className="absolute right-4 top-1/2 transform -translate-y-1/2 flex items-center gap-2"
+                    style={{ color: 'var(--text-muted)' }}
+                >
+                    <span
+                        className="text-xs px-1.5 py-0.5 rounded font-mono"
+                        style={{ border: '1px solid var(--border-color)' }}
+                    >⏎</span>
                 </div>
             </div>
             <div className="text-center mt-4">
-                <p className="text-[10px] text-neutral-700 font-mono tracking-widest uppercase">
+                <p
+                    className="text-[10px] font-mono tracking-widest uppercase"
+                    style={{ color: 'var(--text-muted)' }}
+                >
                     Running Locally • No Data Leaves This Device
                 </p>
             </div>
