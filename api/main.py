@@ -11,6 +11,9 @@ from pathlib import Path
 import tempfile
 import shutil
 
+# Add project root to sys.path
+sys.path.insert(0, str(Path(__file__).parent.parent))
+
 from utils.logging import setup_logging, get_logger, suppress_third_party_logs
 from utils.init_performance import init_performance_settings
 from orchestrator.orchestrator_service import OrchestratorService
@@ -32,8 +35,35 @@ args, unknown = parser.parse_known_args()  # Use parse_known_args to allow uvico
 config_path = args.config
 
 # Load config
+config = {}
+
+def deep_update(base_dict, update_dict):
+    """Recursively update base_dict with update_dict."""
+    for key, value in update_dict.items():
+        if isinstance(value, dict) and key in base_dict and isinstance(base_dict[key], dict):
+            deep_update(base_dict[key], value)
+        else:
+            base_dict[key] = value
+    return base_dict
+
+# 1. Load system config
+project_root = Path(__file__).parent.parent
+system_config_path = project_root / "configs" / "system.yaml"
+
+if system_config_path.exists():
+    with open(system_config_path, 'r') as f:
+        loaded = yaml.safe_load(f)
+        if loaded:
+            config.update(loaded)
+
+# 2. Load runtime config (overrides system)
+if not Path(config_path).is_absolute():
+    config_path = project_root / config_path
+
 with open(config_path, 'r') as f:
-    config = yaml.safe_load(f)
+    runtime_config = yaml.safe_load(f)
+    if runtime_config:
+        deep_update(config, runtime_config)
 
 # Initialize performance settings FIRST (before loading any models)
 perf_config = config.get('performance', {})
@@ -72,11 +102,11 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Initialize services with config path
-orchestrator = OrchestratorService(config_path)
-knowledge_base = DocumentIngestion(config_path)
-ocr_service = OCRService(config_path)
-vision_service = VisionService(config_path)
+# Initialize services with config object
+orchestrator = OrchestratorService(config)
+knowledge_base = DocumentIngestion(config)
+ocr_service = OCRService(config)
+vision_service = VisionService(config)
 
 logger.info(f"FastAPI application initialized with config: {config_path}")
 
@@ -354,8 +384,8 @@ if __name__ == "__main__":
     import uvicorn
     
     uvicorn.run(
-        "main:app",
+        app,
         host=api_config['host'],
         port=api_config['port'],
-        reload=api_config.get('reload', False)
+        reload=False
     )

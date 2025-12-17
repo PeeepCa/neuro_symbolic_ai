@@ -173,6 +173,17 @@ models:
     dimension: 384
     device: "auto"  # cpu, cuda, mps
     cache_folder: "models/embeddings"
+  
+  ocr:
+    use_gpu: false
+    lang: "en"
+    det_model_dir: null  # Use default
+    rec_model_dir: null  # Use default
+    
+  vision:
+    name: "mobilenet_v3_small"
+    device: "auto"
+    cache_folder: "models/vision"
 
 # Training Configuration
 training:
