@@ -111,6 +111,21 @@ vision_service = VisionService(config)
 logger.info(f"FastAPI application initialized with config: {config_path}")
 
 
+# Shutdown handler to properly clean up llama.cpp models
+@app.on_event("shutdown")
+async def shutdown_event():
+    """Clean up resources on shutdown."""
+    logger.info("Shutting down - cleaning up models...")
+    try:
+        # Close the runtime to avoid llama-cpp-python cleanup errors
+        if hasattr(orchestrator, 'runtime') and orchestrator.runtime is not None:
+            if hasattr(orchestrator.runtime, 'close'):
+                orchestrator.runtime.close()
+        logger.info("Cleanup completed successfully")
+    except Exception as e:
+        logger.debug(f"Cleanup error (can be ignored): {e}")
+
+
 # Request/Response models
 class ChatRequest(BaseModel):
     message: str

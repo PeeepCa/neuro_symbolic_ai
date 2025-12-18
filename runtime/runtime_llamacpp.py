@@ -76,6 +76,50 @@ class LlamaCppRuntime:
             self.multi_model_enabled = True
             self._initialize_multi_model(multi_model_config)
     
+    def close(self):
+        """
+        Explicitly close and clean up all models.
+        
+        Call this before exiting to avoid llama-cpp-python cleanup errors.
+        """
+        try:
+            # Close specialist model first
+            if hasattr(self, 'current_specialist') and self.current_specialist is not None:
+                if self.current_specialist != getattr(self, 'router_model', None):
+                    try:
+                        self.current_specialist.close()
+                    except Exception:
+                        pass
+                self.current_specialist = None
+            
+            # Close router model
+            if hasattr(self, 'router_model') and self.router_model is not None:
+                try:
+                    self.router_model.close()
+                except Exception:
+                    pass
+                self.router_model = None
+            
+            # Close base model
+            if hasattr(self, 'model') and self.model is not None:
+                try:
+                    self.model.close()
+                except Exception:
+                    pass
+                self.model = None
+                
+            logger.debug("LlamaCppRuntime closed successfully")
+        except Exception as e:
+            logger.debug(f"Error during cleanup (can be ignored): {e}")
+    
+    def __del__(self):
+        """Destructor - try to clean up models gracefully."""
+        try:
+            self.close()
+        except Exception:
+            # Suppress errors during Python shutdown
+            pass
+    
     def load_base_model(
         self,
         model_path: str,

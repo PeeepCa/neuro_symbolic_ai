@@ -278,6 +278,12 @@ class OrchestratorService:
                     self.last_active_path = hist_path
                     break
         
+        # PRIORITY: Check for file/tool operations FIRST before adapter selection
+        # This ensures "read file X and summarize" triggers file reading, not just summary adapter
+        query_lower = user_query.lower()
+        if self._requires_tool_use(query_lower, path):
+            return self._fallback_routing(user_query)
+        
         # Use adapter selector for intelligent routing
         selection = self.adapter_selector.select_adapter(user_query, context)
         
@@ -357,7 +363,7 @@ class OrchestratorService:
                             },
                             {
                                 'step': 2,
-                                'model': 'extractor',
+                                'model': 'summary',
                                 'action': 'summarize',
                                 'parameters': {'use_context': True}
                             }
@@ -459,6 +465,40 @@ class OrchestratorService:
                 return word.strip('",\'')
         
         return None
+    
+    def _requires_tool_use(self, query_lower: str, path: Optional[str]) -> bool:
+        """
+        Check if query requires tool use before adapter selection.
+        
+        This ensures file operations, time queries, etc. are handled 
+        before the adapter selector tries to route to an adapter.
+        
+        Args:
+            query_lower: Lowercased user query
+            path: Extracted file path (if any)
+            
+        Returns:
+            True if query requires tool use
+        """
+        # File operations
+        if 'list files' in query_lower or 'list directory' in query_lower:
+            return True
+        if ('read file' in query_lower or 'cat ' in query_lower) and path:
+            return True
+        if 'search in' in query_lower or 'find in' in query_lower:
+            return True
+        
+        # Time and date queries
+        if any(word in query_lower for word in ['time', 'clock']) and 'what' in query_lower:
+            return True
+        if 'date' in query_lower and ('what' in query_lower or 'current' in query_lower or 'today' in query_lower):
+            return True
+        
+        # Greetings (simple, don't need adapter)
+        if any(word in query_lower for word in ['hi', 'hello', 'hey', 'greetings']) and len(query_lower.split()) < 5:
+            return True
+        
+        return False
     
     def execute(self, user_query: str, context: Optional[Dict] = None) -> Dict:
         """
@@ -641,8 +681,8 @@ class OrchestratorService:
         if parameters.get('show_thoughts'):
             reasoning_instruction = "\nIMPORTANT: Explain your reasoning in <think> tags. Then, provide your final answer clearly."
         
-        # Handle extractor/summarizer with content (for multi-step file analysis)
-        if adapter_name == 'extractor' and action in ['summarize', 'analyze', 'explain']:
+        # Handle summary/extractor with content (for multi-step file analysis)
+        if adapter_name in ['summary', 'extractor'] and action in ['summarize', 'analyze', 'explain']:
             content = parameters.get('content', '')
             if content:
                 return f"""Summarize this document in your own words. Write a brief, readable summary.
