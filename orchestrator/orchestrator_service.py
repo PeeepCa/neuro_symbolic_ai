@@ -316,7 +316,9 @@ class OrchestratorService:
             }
         else:
             # No specific adapter needed - use fallback routing
-            return self._fallback_routing(user_query)
+            routing = self._fallback_routing(user_query)
+            logger.info(f"Fallback routing decision: model={routing.get('routing_decision', {}).get('model')}, action={routing.get('routing_decision', {}).get('action')}")
+            return routing
     
     def _get_action_for_adapter(self, adapter_name: str) -> str:
         """Get default action for adapter."""
@@ -436,14 +438,14 @@ class OrchestratorService:
                 }
             }
         
-        # Default to knowledge/QA
+        # Default to general chat (creative writing, opinions, general conversation)
+        # DO NOT force to knowledge adapter - let base model handle it directly
         else:
             return {
-                'intent': 'answer_question',
-                'adapter': 'knowledge',
+                'intent': 'conversation',
                 'routing_decision': {
-                    'model': 'knowledge',
-                    'action': 'answer',
+                    'model': 'orchestrator',
+                    'action': 'chat',
                     'parameters': {}
                 }
             }
@@ -939,18 +941,19 @@ Answer:"""
         if current_adapter:
             self.adapter_manager.unload_adapter(current_adapter)
         
-        # Build prompt
-        system_instruction = "You are a helpful AI assistant. Respond concisely."
+        # Build prompt - avoid overly restrictive instructions that cause refusals
+        system_instruction = "You are a helpful, creative AI assistant. You can write stories, answer questions, and help with various tasks."
         if parameters.get('show_thoughts'):
             system_instruction += " You MUST strictly use <think> tags to explain your reasoning step-by-step before answering."
-        else:
-            system_instruction += " Only output your response, no internal reasoning."
             
         prompt = f"{system_instruction}\n\nUser: {query}\n\nAssistant:"
         
+        # Use higher max_tokens for creative writing (stories, essays, etc.)
+        max_tokens = parameters.get('max_tokens', 2048)
+        
         result = self.runtime.infer(
             prompt=prompt,
-            max_tokens=parameters.get('max_tokens', 256), # Increased for reasoning
+            max_tokens=max_tokens,
             temperature=0.7,
             top_p=0.9
         )

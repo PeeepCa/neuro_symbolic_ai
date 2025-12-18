@@ -141,17 +141,18 @@ class AdapterSelector:
         
         # Create reasoning prompt
         system_prompt = (
-            "You are a precise routing assistant. You must classify the user's request into EXACTLY ONE "
-            f"of the following categories: [{adapter_list}, none].\n\n"
-            "Rules:\n"
-            "- 'ocr': ONLY if the user explicitly asks to extract text from an image/picture.\n"
-            "- 'vision': ONLY for questions about image content (what is in this image, etc).\n"
-            "- 'code': For writing, debugging, or explaining code.\n"
-            "- 'math': For calculation or solving equations.\n"
-            "- 'knowledge': For specific factual questions needing external retrieval.\n"
-            "- 'summary': For summarizing text.\n"
-            "- 'none': For general conversation, greetings (like 'Hello', 'How are you'), or if you are unsure.\n\n"
-            "Answer with just the category name."
+            "You are a precise routing assistant. Classify the user's request into EXACTLY ONE "
+            f"of these categories: [{adapter_list}, none].\n\n"
+            "Category definitions:\n"
+            "- 'ocr': Extract text from an image/picture.\n"
+            "- 'vision': Questions about image content (what is in this image).\n"
+            "- 'code': ONLY for programming/coding tasks (write Python code, debug function, explain algorithm). NOT for stories or creative writing.\n"
+            "- 'math': Calculations or solving equations.\n"
+            "- 'knowledge': Factual questions needing external retrieval.\n"
+            "- 'summary': Summarizing provided text.\n"
+            "- 'none': General conversation, greetings, creative writing (stories, poems, essays), opinions, or if unsure.\n\n"
+            "IMPORTANT: 'Write me a story' or 'Tell me a tale' = none (creative writing, NOT code)\n\n"
+            "Respond with ONLY the category name, nothing else."
         )
         
         messages = [
@@ -176,13 +177,18 @@ class AdapterSelector:
             selected_text = result.get('text', '').strip().lower()
             
             # Clean response (remove punctuation, extra spaces)
-            import re
-            cleaned_text = re.sub(r'[^\w\s]', '', selected_text)
+            cleaned_text = re.sub(r'[^\w\s]', '', selected_text).strip()
             
-            # Robust parsing: check if any adapter name is present in the text
+            # Log what the router model returned for debugging
+            logger.info(f"Router response: '{cleaned_text}'")
+            
+            # Split into words/tokens for exact matching
+            response_tokens = set(cleaned_text.split())
+            
+            # Exact matching: check if any adapter name is an exact token match
             found_adapter = None
             for name in adapter_names:
-                if name in cleaned_text:
+                if name in response_tokens:  # Exact word match, not substring
                     found_adapter = name
                     break
             
