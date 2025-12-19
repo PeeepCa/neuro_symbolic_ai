@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { sendMessage, learn, search, listTools, readFile, listDirectory } from '../services/api';
+import { sendMessage, sendMessageStream, learn, search, listTools, readFile, listDirectory } from '../services/api';
 
 export interface Message {
     id: string;
@@ -12,10 +12,12 @@ export interface Message {
 
 interface ChatInputProps {
     onSendMessage: (role: 'user' | 'assistant' | 'system', content: string, thought?: string, modelInfo?: { name?: string; size?: number }) => void;
+    onUpdateMessage?: (content: string) => void;  // For streaming updates
     isLoading: boolean;
     setIsLoading: (loading: boolean) => void;
     showThoughts: boolean;
-    messages: Message[];  // Added to access conversation history
+    messages: Message[];
+    onModelDetected?: (model: string, size: number | null) => void;
 }
 
 const HELP_TEXT = `**Available Commands:**
@@ -41,12 +43,12 @@ const HELP_TEXT = `**Available Commands:**
 • The AI can help with code, analysis, and vision tasks`;
 
 
-const ChatInput = ({ onSendMessage, isLoading, setIsLoading, showThoughts, messages }: ChatInputProps) => {
+const ChatInput = ({ onSendMessage, onUpdateMessage, onModelDetected, isLoading, setIsLoading, showThoughts, messages }: ChatInputProps) => {
     // Build history from messages for API calls (limited to last 5 for performance)
     const buildHistory = () => {
         return messages
             .filter(m => m.role === 'user' || m.role === 'assistant')
-            .slice(-5)  // Keep only last 5 messages for fast inference
+            .slice(-5)
             .map(m => ({ role: m.role, content: m.content }));
     };
     const [input, setInput] = useState('');
@@ -263,30 +265,54 @@ const ChatInput = ({ onSendMessage, isLoading, setIsLoading, showThoughts, messa
             }
         }
 
-        // Normal message
+        // Normal message - use streaming
         onSendMessage('user', userMessage);
 
         setIsLoading(true);
-        try {
-            const response = await sendMessage(userMessage, { showThoughts, history: buildHistory() });
-            // Ensure result is a string
-            let aiContent: string;
-            if (response.result === null || response.result === undefined) {
-                aiContent = response.error || 'No response';
-            } else if (typeof response.result === 'string') {
-                aiContent = response.result;
-            } else {
-                aiContent = JSON.stringify(response.result, null, 2);
-            }
+        let messageStarted = false;
 
-            const thought = showThoughts && response.thought ? response.thought : undefined;
-            if (thought) {
-                aiContent = `💭 **Thinking:**\n${thought}\n\n**Response:**\n${aiContent}`;
-            }
-            onSendMessage('assistant', aiContent, undefined, { name: response.model_name, size: response.model_size });
+        try {
+            await sendMessageStream(
+                userMessage,
+                { showThoughts, history: buildHistory() },
+                {
+                    onToken: (accumulatedContent) => {
+                        if (!messageStarted) {
+                            // Add assistant message on first token
+                            onSendMessage('assistant', accumulatedContent);
+                            messageStarted = true;
+                        } else {
+                            // Update existing message
+                            onUpdateMessage?.(accumulatedContent);
+                        }
+                    },
+                    onInfo: (model, modelSize) => {
+                        console.log(`Model info received: ${model}, size: ${modelSize}`);
+                        if (onModelDetected) {
+                            onModelDetected(model, modelSize);
+                        }
+                    },
+                    onDone: (model, modelSize) => {
+                        console.log(`Streaming complete, model: ${model}`);
+                        if (onModelDetected) {
+                            onModelDetected(model, modelSize);
+                        }
+                    },
+                    onError: (error) => {
+                        console.error("Streaming error:", error);
+                        if (!messageStarted) {
+                            onSendMessage('assistant', 'Sorry, I encountered an error. Please try again.');
+                        } else {
+                            onUpdateMessage?.('Sorry, I encountered an error. Please try again.');
+                        }
+                    }
+                }
+            );
         } catch (error) {
             console.error("Failed to send message", error);
-            onSendMessage('assistant', 'Sorry, I encountered an error. Please try again.');
+            if (!messageStarted) {
+                onSendMessage('assistant', 'Sorry, I encountered an error. Please try again.');
+            }
         } finally {
             setIsLoading(false);
         }

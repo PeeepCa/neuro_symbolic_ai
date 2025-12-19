@@ -57,6 +57,77 @@ export const sendMessage = async (
     }
 };
 
+export interface StreamCallbacks {
+    onToken: (token: string) => void;
+    onInfo?: (model: string, modelSize: number | null) => void;
+    onDone?: (model: string, modelSize: number | null) => void;
+    onError?: (error: string) => void;
+}
+
+export const sendMessageStream = async (
+    message: string,
+    options: SendMessageOptions = {},
+    callbacks: StreamCallbacks
+): Promise<void> => {
+    try {
+        // True streaming using SSE endpoint
+        const response = await fetch(`${API_URL}/chat/stream`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                message,
+                show_thoughts: options.showThoughts ?? false,
+                history: options.history ?? []
+            }),
+        });
+
+        if (!response.ok) {
+            throw new Error(`Error: ${response.statusText}`);
+        }
+
+        const reader = response.body?.getReader();
+        if (!reader) throw new Error('No response body');
+
+        const decoder = new TextDecoder();
+        let buffer = '';
+        let accumulated = '';
+
+        while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+
+            buffer += decoder.decode(value, { stream: true });
+            const lines = buffer.split('\n');
+            buffer = lines.pop() || '';
+
+            for (const line of lines) {
+                if (line.startsWith('data: ')) {
+                    try {
+                        const data = JSON.parse(line.slice(6));
+                        if (data.event === 'token' && data.token) {
+                            accumulated += data.token;
+                            callbacks.onToken(accumulated);
+                        } else if (data.event === 'info' && data.model) {
+                            callbacks.onInfo?.(data.model, data.model_size || null);
+                        } else if (data.event === 'done' && data.model) {
+                            callbacks.onDone?.(data.model, data.model_size || null);
+                        } else if (data.event === 'error' && data.error) {
+                            callbacks.onError?.(data.error);
+                        }
+                    } catch {
+                        // Skip non-JSON lines
+                    }
+                }
+            }
+        }
+    } catch (error) {
+        console.error("Streaming API Error:", error);
+        callbacks.onError?.(String(error));
+    }
+};
+
 export const getStats = async (): Promise<StatsResponse> => {
     try {
         const response = await fetch(`${API_URL}/stats`);

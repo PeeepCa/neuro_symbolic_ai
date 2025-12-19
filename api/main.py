@@ -264,6 +264,59 @@ async def chat(request: ChatRequest):
         raise HTTPException(status_code=500, detail=str(e))
 
 
+from sse_starlette.sse import EventSourceResponse
+import json
+import asyncio
+
+@app.post("/chat/stream")
+async def chat_stream(request: ChatRequest):
+    """
+    Streaming chat endpoint - sends tokens as Server-Sent Events.
+    
+    Returns:
+        SSE stream of tokens
+    """
+    async def generate():
+        try:
+            logger.info(f"Streaming chat request: {request.message[:100]}...")
+            
+            # Prepare context
+            context = request.context or {}
+            if request.show_thoughts:
+                context['show_thoughts'] = True
+            if request.history:
+                context['history'] = request.history
+            
+            # Stream tokens from orchestrator
+            for chunk in orchestrator.execute_stream(request.message, context):
+                if 'token' in chunk:
+                    yield {"event": "token", "data": json.dumps({"event": "token", "token": chunk['token']})}
+                    await asyncio.sleep(0)  # Force flush to client
+                elif 'model_info' in chunk:
+                    model_name = chunk['model_info'].get('name', 'main')
+                    model_size = extract_model_size(model_name)
+                    yield {"event": "info", "data": json.dumps({
+                        "event": "info",
+                        "model": model_name,
+                        "model_size": model_size
+                    })}
+                elif 'error' in chunk:
+                    yield {"event": "error", "data": json.dumps({"event": "error", "error": chunk['error']})}
+                elif 'done' in chunk:
+                    model_name = chunk.get('model', 'main')
+                    model_size = extract_model_size(model_name)
+                    yield {"event": "done", "data": json.dumps({
+                        "event": "done",
+                        "model": model_name,
+                        "model_size": model_size
+                    })}
+        except Exception as e:
+            logger.error(f"Streaming error: {e}")
+            yield {"event": "error", "data": json.dumps({"error": str(e)})}
+    
+    return EventSourceResponse(generate())
+
+
 @app.post("/ingest", response_model=IngestResponse)
 async def ingest_file(file: UploadFile = File(...)):
     """

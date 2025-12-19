@@ -197,21 +197,6 @@ const Dashboard = ({ messages, isLoading, onSendMessage }: DashboardProps) => {
                     {messages.map((message) => (
                         <ChatMessage key={message.id} message={message} />
                     ))}
-                    {isLoading && (
-                        <div className="flex gap-4">
-                            <AIAvatar />
-                            <div
-                                className="rounded-xl px-4 py-3"
-                                style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-color)' }}
-                            >
-                                <div className="flex space-x-1">
-                                    <div className="w-2 h-2 rounded-full animate-bounce" style={{ backgroundColor: 'var(--text-muted)', animationDelay: '0ms' }}></div>
-                                    <div className="w-2 h-2 rounded-full animate-bounce" style={{ backgroundColor: 'var(--text-muted)', animationDelay: '150ms' }}></div>
-                                    <div className="w-2 h-2 rounded-full animate-bounce" style={{ backgroundColor: 'var(--text-muted)', animationDelay: '300ms' }}></div>
-                                </div>
-                            </div>
-                        </div>
-                    )}
                 </>
             )}
         </div>

@@ -133,27 +133,47 @@ class UnifiedInference:
             top_p=top_p,
             **kwargs
         )
-
+    
+    def chat_stream(
+        self,
+        messages: List[Dict[str, str]],
+        max_tokens: int = 512,
+        temperature: float = 0.7,
+        top_p: float = 0.9,
+        **kwargs
+    ):
+        """
+        Stream chat completion tokens.
         
-        # Auto-detect adapter path if not provided
-        if adapter_path is None:
-            adapter_path = self._get_adapter_path(adapter_name)
+        Yields:
+            Dictionary chunks with 'token' key
+        """
+        if self.runtime is None:
+            yield {'error': 'Runtime not initialized'}
+            return
         
-        if adapter_path is None:
-            logger.error(f"Adapter '{adapter_name}' not found")
-            return False
-        
-        start_time = time.time()
-        # Correct argument order: (adapter_path, adapter_name)
-        success = self.runtime.load_adapter(adapter_path, adapter_name)
-        load_time = (time.time() - start_time) * 1000  # ms
-        
-        if success:
-            logger.info(f"Adapter '{adapter_name}' loaded in {load_time:.1f}ms")
-            if load_time > 50:
-                logger.warning(f"Adapter load time {load_time:.1f}ms exceeds 50ms target")
-        
-        return success
+        # Check if runtime supports streaming
+        if hasattr(self.runtime, 'chat_stream'):
+            yield from self.runtime.chat_stream(
+                messages=messages,
+                max_tokens=max_tokens,
+                temperature=temperature,
+                top_p=top_p,
+                **kwargs
+            )
+        else:
+            # Fallback to non-streaming
+            result = self.runtime.chat(
+                messages=messages,
+                max_tokens=max_tokens,
+                temperature=temperature,
+                top_p=top_p,
+                **kwargs
+            )
+            if result.get('text'):
+                yield {'token': result['text']}
+            if result.get('error'):
+                yield {'error': result['error']}
     
     def unload_adapter(self) -> bool:
         """

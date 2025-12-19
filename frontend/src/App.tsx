@@ -6,7 +6,7 @@ import ChatInput from './components/ChatInput';
 import DatabasePanel from './components/DatabasePanel';
 import SettingsPanel from './components/SettingsPanel';
 import { ThemeProvider } from './contexts/ThemeContext';
-import { checkHealth, sendMessage } from './services/api';
+import { checkHealth, sendMessageStream } from './services/api';
 
 type View = 'chat' | 'database' | 'settings';
 
@@ -183,6 +183,21 @@ function App() {
     }
   };
 
+  // Update the last message content (for streaming)
+  const updateLastMessage = (content: string) => {
+    setMessages(prev => {
+      if (prev.length === 0) return prev;
+      const updated = [...prev];
+      updated[updated.length - 1] = {
+        ...updated[updated.length - 1],
+        content
+      };
+      // Save to session after update
+      setTimeout(() => saveCurrentSession(updated), 0);
+      return updated;
+    });
+  };
+
   // Handler for example prompts from welcome screen
   const handleExamplePrompt = async (prompt: string) => {
     const finalPrompt = codeMode ? `[Code Mode] ${prompt}` : prompt;
@@ -194,29 +209,42 @@ function App() {
 
     addMessage('user', prompt);
     setIsLoading(true);
+    let messageStarted = false;
 
     try {
-      const response = await sendMessage(finalPrompt, { showThoughts, history });
-      let aiContent: string;
-      if (response.result === null || response.result === undefined) {
-        aiContent = response.error || 'No response';
-      } else if (typeof response.result === 'string') {
-        aiContent = response.result;
-      } else {
-        aiContent = JSON.stringify(response.result, null, 2);
-      }
-
-      const thought = showThoughts && response.thought ? response.thought : undefined;
-      if (thought) {
-        aiContent = `💭 **Thinking:**\n${thought}\n\n**Response:**\n${aiContent}`;
-      }
-      addMessage('assistant', aiContent, undefined, {
-        name: response.model_name,
-        size: response.model_size
-      });
+      await sendMessageStream(
+        finalPrompt,
+        { showThoughts, history },
+        {
+          onToken: (accumulatedContent) => {
+            if (!messageStarted) {
+              addMessage('assistant', accumulatedContent);
+              messageStarted = true;
+            } else {
+              updateLastMessage(accumulatedContent);
+            }
+          },
+          onInfo: (model: string, modelSize: number | null) => {
+            console.log(`Model info received: ${model}, size: ${modelSize}`);
+            setLastModel({ name: model, size: modelSize });
+          },
+          onDone: (model: string, modelSize: number | null) => {
+            console.log(`Streaming complete, model: ${model}, size: ${modelSize}`);
+            setLastModel({ name: model, size: modelSize });
+          },
+          onError: (error) => {
+            console.error("Streaming error:", error);
+            if (!messageStarted) {
+              addMessage('assistant', 'Sorry, I encountered an error. Please try again.');
+            }
+          }
+        }
+      );
     } catch (error) {
       console.error("Failed to send message", error);
-      addMessage('assistant', 'Sorry, I encountered an error. Please try again.');
+      if (!messageStarted) {
+        addMessage('assistant', 'Sorry, I encountered an error. Please try again.');
+      }
     } finally {
       setIsLoading(false);
     }
@@ -269,6 +297,8 @@ function App() {
             <Dashboard messages={messages} isLoading={isLoading} onSendMessage={handleExamplePrompt} />
             <ChatInput
               onSendMessage={addMessage}
+              onUpdateMessage={updateLastMessage}
+              onModelDetected={(model, size) => setLastModel({ name: model, size })}
               isLoading={isLoading}
               setIsLoading={setIsLoading}
               showThoughts={showThoughts}

@@ -639,6 +639,55 @@ class OrchestratorService:
                 'error': str(e)
             }
     
+    def execute_stream(self, user_query: str, context: Optional[Dict] = None):
+        """
+        Execute user request with streaming response.
+        
+        Yields:
+            Dict chunks with 'token' and/or 'done' keys
+        """
+        try:
+            # Build simple messages for streaming (skip complex routing)
+            system_msg = "You are a helpful AI assistant. Answer concisely and accurately."
+            show_thoughts = context.get('show_thoughts', False) if context else False
+            if show_thoughts:
+                system_msg += " Explain your reasoning in <think> tags."
+                
+            messages = [{"role": "system", "content": system_msg}]
+            
+            # Include conversation history
+            if context and 'history' in context:
+                for item in context['history']:
+                    role = item.get('role', 'user')
+                    content = item.get('content', '')
+                    if role in ['user', 'assistant'] and content:
+                        messages.append({"role": role, "content": content})
+            
+            messages.append({"role": "user", "content": user_query})
+            
+            # Yield model info early for UI (ECO indicator)
+            yield {'model_info': {'name': 'main'}}
+            
+            max_tokens = 512
+            if show_thoughts:
+                max_tokens = 1024
+            
+            # Stream from runtime
+            for chunk in self.runtime.chat_stream(
+                messages=messages,
+                max_tokens=max_tokens,
+                temperature=0.7,
+                top_p=0.9
+            ):
+                yield chunk
+            
+            # Signal completion
+            yield {'done': True, 'model': 'main'}
+            
+        except Exception as e:
+            logger.error(f"Streaming execution error: {e}")
+            yield {'error': str(e)}
+    
     def _execute_with_adapter(
         self,
         adapter_name: str,

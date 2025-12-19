@@ -369,6 +369,107 @@ class LlamaCppRuntime:
                 'error': str(e)
             }
     
+    def chat_stream(
+        self,
+        messages: List[Dict[str, str]],
+        max_tokens: int = 512,
+        temperature: float = 0.7,
+        top_p: float = 0.9,
+        **kwargs
+    ):
+        """
+        Stream chat completion tokens.
+        
+        Yields:
+            Chunks with 'token' key containing the next token
+        """
+        # Use multi-model system if enabled
+        if self.multi_model_enabled:
+            user_msg = next((m['content'] for m in reversed(messages) if m.get('role') == 'user'), '')
+            yield from self.infer_multi_model_stream(
+                prompt=user_msg,
+                max_tokens=max_tokens,
+                temperature=temperature,
+                messages=messages,
+                **kwargs
+            )
+            return
+
+        if self.model is None:
+            yield {'error': 'Model not loaded'}
+            return
+        
+        try:
+            # Use llama-cpp-python's streaming chat completion
+            response_stream = self.model.create_chat_completion(
+                messages=messages,
+                max_tokens=max_tokens,
+                temperature=temperature,
+                top_p=top_p,
+                stream=True,
+                **kwargs
+            )
+            
+            for chunk in response_stream:
+                if chunk.get('choices'):
+                    delta = chunk['choices'][0].get('delta', {})
+                    content = delta.get('content', '')
+                    if content:
+                        yield {'token': content}
+                        
+        except Exception as e:
+            logger.error(f"Streaming chat failed: {e}")
+            yield {'error': str(e)}
+    
+    def infer_multi_model_stream(
+        self,
+        prompt: str,
+        max_tokens: int = 512,
+        temperature: float = 0.7,
+        messages: Optional[List[Dict[str, str]]] = None,
+        **kwargs
+    ):
+        """Stream inference using multi-model system."""
+        # 1. Route
+        routing_prompt = prompt
+        if 'Context:' in prompt and 'Question:' in prompt:
+            try:
+                routing_prompt = prompt.split('Question:')[-1].split('Answer:')[0].strip()
+            except:
+                pass
+        specialist_type = self.route_query(routing_prompt)
+        
+        # 2. Load specialist
+        if not self.load_specialist_model(specialist_type):
+            yield {'error': f'Failed to load specialist {specialist_type}'}
+            return
+        
+        # 3. Stream inference
+        chat_messages = messages if messages else [
+            {"role": "system", "content": "You are a helpful AI assistant."},
+            {"role": "user", "content": prompt}
+        ]
+        
+        try:
+            response_stream = self.current_specialist.create_chat_completion(
+                messages=chat_messages,
+                max_tokens=max_tokens,
+                temperature=temperature,
+                stream=True,
+                **kwargs
+            )
+            
+            for chunk in response_stream:
+                if chunk.get('choices'):
+                    delta = chunk['choices'][0].get('delta', {})
+                    content = delta.get('content', '')
+                    if content:
+                        yield {'token': content, 'specialist': specialist_type}
+                        
+        except Exception as e:
+            logger.error(f"Streaming inference failed: {e}")
+            yield {'error': str(e)}
+    
     def infer(
         self,
         prompt: str,
