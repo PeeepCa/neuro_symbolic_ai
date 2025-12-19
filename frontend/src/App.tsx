@@ -77,12 +77,18 @@ function App() {
       ? `[Code Mode] ${prompt}`
       : prompt;
 
+    // Build history from existing messages (limited to last 5 for performance)
+    const history = messages
+      .filter(m => m.role === 'user' || m.role === 'assistant')
+      .slice(-5)  // Keep only last 5 messages for fast inference
+      .map(m => ({ role: m.role, content: m.content }));
+
     // Add user message
     addMessage('user', prompt);
     setIsLoading(true);
 
     try {
-      const response = await sendMessage(finalPrompt, { showThoughts });
+      const response = await sendMessage(finalPrompt, { showThoughts, history });
       // Ensure result is a string
       let aiContent: string;
       if (response.result === null || response.result === undefined) {
@@ -148,6 +154,7 @@ function App() {
               setIsLoading={setIsLoading}
               showThoughts={showThoughts}
               codeMode={codeMode}
+              messages={messages}
             />
           </>
         );

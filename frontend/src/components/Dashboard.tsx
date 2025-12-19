@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { Code, FileText, Cpu, User, Terminal } from 'lucide-react';
+import { Code, FileText, Cpu, User, Terminal, Bot } from 'lucide-react';
 import type { Message } from '../App';
 import { useTheme } from '../contexts/ThemeContext';
 
@@ -9,24 +9,17 @@ interface DashboardProps {
     onSendMessage?: (message: string) => void;
 }
 
-const AIAvatar = ({ pulsing = false }: { pulsing?: boolean }) => {
-    const { theme } = useTheme();
-    const isDark = theme === 'dark';
-
-    return (
-        <div
-            className={`w-8 h-8 rounded-full overflow-hidden flex-shrink-0 ${pulsing ? 'logo-pulse' : ''}`}
-            style={{ border: '1px solid var(--border-color)' }}
-        >
-            <img
-                src="/logo.jpg"
-                alt="AI"
-                className="w-full h-full object-cover"
-                style={{ filter: isDark ? 'invert(1)' : 'none' }}
-            />
-        </div>
-    );
-};
+const AIAvatar = () => (
+    <div
+        className="w-8 h-8 rounded-full flex-shrink-0 flex items-center justify-center"
+        style={{
+            border: '1px solid var(--border-color)',
+            backgroundColor: 'var(--bg-card)'
+        }}
+    >
+        <Bot className="w-5 h-5" style={{ color: 'var(--text-primary)' }} />
+    </div>
+);
 
 const WelcomeScreen = ({ onSendMessage }: { onSendMessage?: (message: string) => void }) => {
     const { theme } = useTheme();
@@ -206,7 +199,7 @@ const Dashboard = ({ messages, isLoading, onSendMessage }: DashboardProps) => {
                     ))}
                     {isLoading && (
                         <div className="flex gap-4">
-                            <AIAvatar pulsing={true} />
+                            <AIAvatar />
                             <div
                                 className="rounded-xl px-4 py-3"
                                 style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-color)' }}

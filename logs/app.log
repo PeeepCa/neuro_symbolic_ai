@@ -3042,3 +3042,169 @@
 2025-12-19 10:10:47,660 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models\gguf\qwen2.5-1.5b-instruct-q4_k_m.gguf
 2025-12-19 10:11:01,580 - [34m__main__[0m - [32mINFO[0m - Chat request: Certainly! Here's a brief story for you:  Once upon a time, in a faraway kingdom, there was a young ...
 2025-12-19 10:11:01,581 - [34mmcp_server.server[0m - [32mINFO[0m - Calling tool: get_current_time
+2025-12-19 10:17:47,772 - [34m__main__[0m - [32mINFO[0m - Shutting down - cleaning up models...
+2025-12-19 10:17:47,773 - [34m__main__[0m - [32mINFO[0m - Cleanup completed successfully
+2025-12-19 10:17:48,446 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Unloading adapter 'fallback'
+2025-12-19 10:17:48,447 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Adapter unloaded successfully
+2025-12-19 10:18:46,654 - [34mroot[0m - [32mINFO[0m - Logging system initialized
+2025-12-19 10:18:46,661 - [34m__main__[0m - [32mINFO[0m - Using configuration file: C:\Users\pokorny\OneDrive - APAG Elektronik s.r.o\Documents\GitHub\neuro_symbolic_ai\configs\runtime.yaml
+2025-12-19 10:18:47,776 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Hardware detected: HardwareInfo(platform=Windows, cuda=False, mps=False, arc=True, intel_gpu=True, npu=False, cpu_count=8, memory_gb=31.6)
+2025-12-19 10:18:47,776 - [34mruntime.unified_inference[0m - [32mINFO[0m - Initializing unified inference API
+2025-12-19 10:18:47,777 - [34mruntime.unified_inference[0m - [32mINFO[0m - Hardware: HardwareInfo(platform=Windows, cuda=False, mps=False, arc=True, intel_gpu=True, npu=False, cpu_count=8, memory_gb=31.6)
+2025-12-19 10:18:48,915 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Hardware detected: HardwareInfo(platform=Windows, cuda=False, mps=False, arc=True, intel_gpu=True, npu=False, cpu_count=8, memory_gb=31.6)
+2025-12-19 10:18:48,916 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Detected Intel ARC discrete GPU - using llama.cpp ARC runtime
+2025-12-19 10:18:48,919 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Initializing llama.cpp runtime for Intel ARC discrete GPU
+2025-12-19 10:18:49,121 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - llama-cpp-python imported successfully
+2025-12-19 10:18:49,122 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Initializing multi-model system for llama.cpp...
+2025-12-19 10:18:49,128 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loaded adapters config from configs/adapters.yaml
+2025-12-19 10:18:49,128 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading router model...
+2025-12-19 10:18:49,130 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models\gguf\qwen2.5-0.5b-instruct-q4_k_m.gguf
+2025-12-19 10:18:49,508 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Multi-model initialized. Specialists: ['main', 'fallback', 'code', 'math', 'knowledge', 'summary', 'ocr', 'vision']
+2025-12-19 10:18:49,509 - [34mruntime.unified_inference[0m - [32mINFO[0m - Runtime initialized: llama.cpp
+2025-12-19 10:18:49,517 - [34morchestrator.adapter_manager[0m - [32mINFO[0m - Loaded 9 adapters from registry
+2025-12-19 10:18:49,518 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - Multi-model mode is enabled - router will be loaded automatically
+2025-12-19 10:18:49,518 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - Skipping base model loading
+2025-12-19 10:18:49,528 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - No GPU detected, using CPU
+2025-12-19 10:18:49,529 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - EmbeddingService initialized
+2025-12-19 10:18:49,738 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - ChromaDB VectorStore initialized at knowledge_base\vectorstore
+2025-12-19 10:18:49,802 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - Collection loaded (0 vectors)
+2025-12-19 10:18:49,803 - [34mknowledge_base.ingest[0m - [32mINFO[0m - DocumentIngestion initialized
+2025-12-19 10:18:49,803 - [34mmcp_server.server[0m - [32mINFO[0m - Auto-discovering tools in mcp_server\tools
+2025-12-19 10:18:49,806 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: create_sqlite_table
+2025-12-19 10:18:49,806 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_sqlite_schema
+2025-12-19 10:18:49,806 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: insert_sqlite_data
+2025-12-19 10:18:49,807 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: query_sqlite
+2025-12-19 10:18:49,807 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded tools from db_tools
+2025-12-19 10:18:49,809 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: delete_file
+2025-12-19 10:18:49,809 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: list_directory
+2025-12-19 10:18:49,810 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: read_file
+2025-12-19 10:18:49,811 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: search_files
+2025-12-19 10:18:49,811 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: write_file
+2025-12-19 10:18:49,811 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded tools from file_tools
+2025-12-19 10:18:49,891 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: download_file
+2025-12-19 10:18:49,891 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: fetch_webpage
+2025-12-19 10:18:49,892 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: http_get
+2025-12-19 10:18:49,892 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: http_post
+2025-12-19 10:18:49,892 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded tools from http_tools
+2025-12-19 10:18:49,895 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: convert_time
+2025-12-19 10:18:49,895 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_current_date
+2025-12-19 10:18:49,896 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_current_time
+2025-12-19 10:18:49,896 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_datetime
+2025-12-19 10:18:49,896 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded tools from time_tools
+2025-12-19 10:18:49,897 - [34mmcp_server.server[0m - [32mINFO[0m - MCPServer initialized with 17 tools
+2025-12-19 10:18:49,897 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - OrchestratorService initialized with adapter system
+2025-12-19 10:18:49,898 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - No GPU detected, using CPU
+2025-12-19 10:18:49,899 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - EmbeddingService initialized
+2025-12-19 10:18:50,062 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - ChromaDB VectorStore initialized at knowledge_base\vectorstore
+2025-12-19 10:18:50,115 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - Collection loaded (0 vectors)
+2025-12-19 10:18:50,115 - [34mknowledge_base.ingest[0m - [32mINFO[0m - DocumentIngestion initialized
+2025-12-19 10:18:50,116 - [34mmodel_services.ocr_service[0m - [32mINFO[0m - OCRService initialized
+2025-12-19 10:18:50,116 - [34mmodel_services.vision_service[0m - [32mINFO[0m - No GPU detected, using CPU
+2025-12-19 10:18:50,116 - [34mmodel_services.vision_service[0m - [32mINFO[0m - VisionService initialized
+2025-12-19 10:18:50,116 - [34m__main__[0m - [32mINFO[0m - FastAPI application initialized with config: C:\Users\pokorny\OneDrive - APAG Elektronik s.r.o\Documents\GitHub\neuro_symbolic_ai\configs\runtime.yaml
+2025-12-19 10:19:00,295 - [34m__main__[0m - [32mINFO[0m - Chat request: Write me some short story...
+2025-12-19 10:19:00,597 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading specialist model: main
+2025-12-19 10:19:00,599 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models\gguf\qwen2.5-1.5b-instruct-q4_k_m.gguf
+2025-12-19 10:19:03,116 - [34morchestrator.adapter_selector[0m - [32mINFO[0m - Router response: 'none'
+2025-12-19 10:19:03,117 - [34morchestrator.adapter_selector[0m - [32mINFO[0m - Selected adapter 'None' with confidence 0.80
+2025-12-19 10:19:03,117 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - Fallback routing decision: model=orchestrator, action=chat
+2025-12-19 10:19:28,087 - [34m__main__[0m - [32mINFO[0m - Chat request: Can you translate it to czech?...
+2025-12-19 10:19:29,676 - [34morchestrator.adapter_selector[0m - [32mINFO[0m - Router response: 'fallback'
+2025-12-19 10:19:29,677 - [34morchestrator.adapter_selector[0m - [32mINFO[0m - Selected adapter 'fallback' with confidence 0.90
+2025-12-19 10:19:29,678 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Request to load adapter 'fallback' mapped to specialist model 'fallback'
+2025-12-19 10:19:29,679 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading specialist model: fallback
+2025-12-19 10:19:29,679 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Using loaded router model for specialist: fallback (Zero-Copy Swap)
+2025-12-19 10:19:29,932 - [34morchestrator.adapter_manager[0m - [32mINFO[0m - Adapter 'fallback' loaded in 254.0ms
+2025-12-19 10:19:29,933 - [34morchestrator.adapter_manager[0m - [33mWARNING[0m - Load time 254.0ms exceeds 50ms target
+2025-12-19 10:19:30,038 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading specialist model: main
+2025-12-19 10:19:30,040 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models\gguf\qwen2.5-1.5b-instruct-q4_k_m.gguf
+2025-12-19 10:19:48,822 - [34m__main__[0m - [32mINFO[0m - Chat request: The story which you send me above...
+2025-12-19 10:19:48,823 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Unloading adapter 'fallback'
+2025-12-19 10:19:48,823 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Adapter unloaded successfully
+2025-12-19 10:19:48,824 - [34morchestrator.adapter_manager[0m - [32mINFO[0m - Adapter 'fallback' unloaded
+2025-12-19 10:19:50,214 - [34morchestrator.adapter_selector[0m - [32mINFO[0m - Router response: 'none'
+2025-12-19 10:19:50,215 - [34morchestrator.adapter_selector[0m - [32mINFO[0m - Selected adapter 'None' with confidence 0.80
+2025-12-19 10:19:50,215 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - Fallback routing decision: model=orchestrator, action=chat
+2025-12-19 10:21:49,252 - [34m__main__[0m - [32mINFO[0m - Shutting down - cleaning up models...
+2025-12-19 10:21:49,253 - [34m__main__[0m - [32mINFO[0m - Cleanup completed successfully
+2025-12-19 10:22:14,687 - [34mroot[0m - [32mINFO[0m - Logging system initialized
+2025-12-19 10:22:14,690 - [34m__main__[0m - [32mINFO[0m - Using configuration file: C:\Users\pokorny\OneDrive - APAG Elektronik s.r.o\Documents\GitHub\neuro_symbolic_ai\configs\runtime.yaml
+2025-12-19 10:22:15,819 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Hardware detected: HardwareInfo(platform=Windows, cuda=False, mps=False, arc=True, intel_gpu=True, npu=False, cpu_count=8, memory_gb=31.6)
+2025-12-19 10:22:15,820 - [34mruntime.unified_inference[0m - [32mINFO[0m - Initializing unified inference API
+2025-12-19 10:22:15,820 - [34mruntime.unified_inference[0m - [32mINFO[0m - Hardware: HardwareInfo(platform=Windows, cuda=False, mps=False, arc=True, intel_gpu=True, npu=False, cpu_count=8, memory_gb=31.6)
+2025-12-19 10:22:16,926 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Hardware detected: HardwareInfo(platform=Windows, cuda=False, mps=False, arc=True, intel_gpu=True, npu=False, cpu_count=8, memory_gb=31.6)
+2025-12-19 10:22:16,927 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Detected Intel ARC discrete GPU - using llama.cpp ARC runtime
+2025-12-19 10:22:16,930 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Initializing llama.cpp runtime for Intel ARC discrete GPU
+2025-12-19 10:22:16,978 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - llama-cpp-python imported successfully
+2025-12-19 10:22:16,978 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Initializing multi-model system for llama.cpp...
+2025-12-19 10:22:16,986 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loaded adapters config from configs/adapters.yaml
+2025-12-19 10:22:16,986 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading router model...
+2025-12-19 10:22:16,988 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models\gguf\qwen2.5-0.5b-instruct-q4_k_m.gguf
+2025-12-19 10:22:17,326 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Multi-model initialized. Specialists: ['main', 'fallback', 'code', 'math', 'knowledge', 'summary', 'ocr', 'vision']
+2025-12-19 10:22:17,326 - [34mruntime.unified_inference[0m - [32mINFO[0m - Runtime initialized: llama.cpp
+2025-12-19 10:22:17,333 - [34morchestrator.adapter_manager[0m - [32mINFO[0m - Loaded 9 adapters from registry
+2025-12-19 10:22:17,334 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - Multi-model mode is enabled - router will be loaded automatically
+2025-12-19 10:22:17,334 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - Skipping base model loading
+2025-12-19 10:22:17,341 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - No GPU detected, using CPU
+2025-12-19 10:22:17,341 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - EmbeddingService initialized
+2025-12-19 10:22:17,529 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - ChromaDB VectorStore initialized at knowledge_base\vectorstore
+2025-12-19 10:22:17,572 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - Collection loaded (0 vectors)
+2025-12-19 10:22:17,573 - [34mknowledge_base.ingest[0m - [32mINFO[0m - DocumentIngestion initialized
+2025-12-19 10:22:17,573 - [34mmcp_server.server[0m - [32mINFO[0m - Auto-discovering tools in mcp_server\tools
+2025-12-19 10:22:17,578 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: create_sqlite_table
+2025-12-19 10:22:17,578 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_sqlite_schema
+2025-12-19 10:22:17,579 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: insert_sqlite_data
+2025-12-19 10:22:17,579 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: query_sqlite
+2025-12-19 10:22:17,580 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded tools from db_tools
+2025-12-19 10:22:17,583 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: delete_file
+2025-12-19 10:22:17,583 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: list_directory
+2025-12-19 10:22:17,584 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: read_file
+2025-12-19 10:22:17,584 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: search_files
+2025-12-19 10:22:17,585 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: write_file
+2025-12-19 10:22:17,585 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded tools from file_tools
+2025-12-19 10:22:17,662 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: download_file
+2025-12-19 10:22:17,662 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: fetch_webpage
+2025-12-19 10:22:17,663 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: http_get
+2025-12-19 10:22:17,663 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: http_post
+2025-12-19 10:22:17,663 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded tools from http_tools
+2025-12-19 10:22:17,666 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: convert_time
+2025-12-19 10:22:17,667 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_current_date
+2025-12-19 10:22:17,667 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_current_time
+2025-12-19 10:22:17,667 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_datetime
+2025-12-19 10:22:17,667 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded tools from time_tools
+2025-12-19 10:22:17,667 - [34mmcp_server.server[0m - [32mINFO[0m - MCPServer initialized with 17 tools
+2025-12-19 10:22:17,668 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - OrchestratorService initialized with adapter system
+2025-12-19 10:22:17,669 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - No GPU detected, using CPU
+2025-12-19 10:22:17,669 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - EmbeddingService initialized
+2025-12-19 10:22:17,767 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - ChromaDB VectorStore initialized at knowledge_base\vectorstore
+2025-12-19 10:22:17,805 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - Collection loaded (0 vectors)
+2025-12-19 10:22:17,806 - [34mknowledge_base.ingest[0m - [32mINFO[0m - DocumentIngestion initialized
+2025-12-19 10:22:17,806 - [34mmodel_services.ocr_service[0m - [32mINFO[0m - OCRService initialized
+2025-12-19 10:22:17,806 - [34mmodel_services.vision_service[0m - [32mINFO[0m - No GPU detected, using CPU
+2025-12-19 10:22:17,807 - [34mmodel_services.vision_service[0m - [32mINFO[0m - VisionService initialized
+2025-12-19 10:22:17,807 - [34m__main__[0m - [32mINFO[0m - FastAPI application initialized with config: C:\Users\pokorny\OneDrive - APAG Elektronik s.r.o\Documents\GitHub\neuro_symbolic_ai\configs\runtime.yaml
+2025-12-19 10:22:19,968 - [34m__main__[0m - [32mINFO[0m - Chat request: Write me short story about the cars and their owners....
+2025-12-19 10:22:20,274 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading specialist model: main
+2025-12-19 10:22:20,275 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models\gguf\qwen2.5-1.5b-instruct-q4_k_m.gguf
+2025-12-19 10:22:22,887 - [34morchestrator.adapter_selector[0m - [32mINFO[0m - Router response: 'none'
+2025-12-19 10:22:22,887 - [34morchestrator.adapter_selector[0m - [32mINFO[0m - Selected adapter 'None' with confidence 0.80
+2025-12-19 10:22:22,888 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - Fallback routing decision: model=orchestrator, action=chat
+2025-12-19 10:22:54,213 - [34m__main__[0m - [32mINFO[0m - Chat request: Can you translate it to czech?...
+2025-12-19 10:22:55,741 - [34morchestrator.adapter_selector[0m - [32mINFO[0m - Router response: 'fallback'
+2025-12-19 10:22:55,741 - [34morchestrator.adapter_selector[0m - [32mINFO[0m - Selected adapter 'fallback' with confidence 0.90
+2025-12-19 10:22:55,742 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Request to load adapter 'fallback' mapped to specialist model 'fallback'
+2025-12-19 10:22:55,742 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading specialist model: fallback
+2025-12-19 10:22:55,742 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Using loaded router model for specialist: fallback (Zero-Copy Swap)
+2025-12-19 10:22:56,004 - [34morchestrator.adapter_manager[0m - [32mINFO[0m - Adapter 'fallback' loaded in 262.1ms
+2025-12-19 10:22:56,005 - [34morchestrator.adapter_manager[0m - [33mWARNING[0m - Load time 262.1ms exceeds 50ms target
+2025-12-19 10:22:56,101 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading specialist model: main
+2025-12-19 10:22:56,103 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models\gguf\qwen2.5-1.5b-instruct-q4_k_m.gguf
+2025-12-19 10:25:48,501 - [34m__main__[0m - [32mINFO[0m - Chat request: Hi...
+2025-12-19 10:25:48,502 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Unloading adapter 'fallback'
+2025-12-19 10:25:48,502 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Adapter unloaded successfully
+2025-12-19 10:25:48,502 - [34morchestrator.adapter_manager[0m - [32mINFO[0m - Adapter 'fallback' unloaded
+2025-12-19 10:25:56,962 - [34m__main__[0m - [32mINFO[0m - Chat request: Whats your name?...
+2025-12-19 10:25:58,474 - [34morchestrator.adapter_selector[0m - [32mINFO[0m - Router response: 'main'
+2025-12-19 10:25:58,475 - [34morchestrator.adapter_selector[0m - [32mINFO[0m - Selected adapter 'main' with confidence 0.90
+2025-12-19 10:25:58,475 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Request to load adapter 'main' mapped to specialist model 'main'
+2025-12-19 10:25:58,476 - [34morchestrator.adapter_manager[0m - [32mINFO[0m - Adapter 'main' loaded in 0.3ms

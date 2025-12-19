@@ -12,6 +12,7 @@ export interface ChatResponse {
 
 export interface SendMessageOptions {
     showThoughts?: boolean;
+    history?: Array<{ role: string; content: string }>;
 }
 
 export interface StatsResponse {
@@ -40,7 +41,8 @@ export const sendMessage = async (
             },
             body: JSON.stringify({
                 message,
-                show_thoughts: options.showThoughts ?? false
+                show_thoughts: options.showThoughts ?? false,
+                history: options.history ?? []
             }),
         });
 

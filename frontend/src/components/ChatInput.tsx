@@ -1,6 +1,14 @@
 import { useState } from 'react';
 import { sendMessage, learn, search, listTools, readFile, listDirectory } from '../services/api';
 
+export interface Message {
+    id: string;
+    role: 'user' | 'assistant' | 'system';
+    content: string;
+    timestamp: Date;
+    thought?: string;
+    intent?: string;
+}
 
 interface ChatInputProps {
     onSendMessage: (role: 'user' | 'assistant' | 'system', content: string, thought?: string, modelInfo?: { name?: string; size?: number }) => void;
@@ -8,6 +16,7 @@ interface ChatInputProps {
     setIsLoading: (loading: boolean) => void;
     showThoughts: boolean;
     codeMode?: boolean;
+    messages: Message[];  // Added to access conversation history
 }
 
 const HELP_TEXT = `**Available Commands:**
@@ -33,7 +42,14 @@ const HELP_TEXT = `**Available Commands:**
 • The AI can help with code, analysis, and vision tasks`;
 
 
-const ChatInput = ({ onSendMessage, isLoading, setIsLoading, showThoughts, codeMode = false }: ChatInputProps) => {
+const ChatInput = ({ onSendMessage, isLoading, setIsLoading, showThoughts, codeMode = false, messages }: ChatInputProps) => {
+    // Build history from messages for API calls (limited to last 5 for performance)
+    const buildHistory = () => {
+        return messages
+            .filter(m => m.role === 'user' || m.role === 'assistant')
+            .slice(-5)  // Keep only last 5 messages for fast inference
+            .map(m => ({ role: m.role, content: m.content }));
+    };
     const [input, setInput] = useState('');
 
     const handleSubmit = async () => {
@@ -67,7 +83,7 @@ const ChatInput = ({ onSendMessage, isLoading, setIsLoading, showThoughts, codeM
                     onSendMessage('user', `/think ${commandArg}`);
                     setIsLoading(true);
                     try {
-                        const response = await sendMessage(commandArg, { showThoughts: true });
+                        const response = await sendMessage(commandArg, { showThoughts: true, history: buildHistory() });
                         // Ensure result is a string
                         let aiContent: string;
                         if (response.result === null || response.result === undefined) {
@@ -253,7 +269,7 @@ const ChatInput = ({ onSendMessage, isLoading, setIsLoading, showThoughts, codeM
 
         setIsLoading(true);
         try {
-            const response = await sendMessage(userMessage, { showThoughts });
+            const response = await sendMessage(userMessage, { showThoughts, history: buildHistory() });
             // Ensure result is a string
             let aiContent: string;
             if (response.result === null || response.result === undefined) {

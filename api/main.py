@@ -131,6 +131,7 @@ class ChatRequest(BaseModel):
     message: str
     context: Optional[Dict[str, Any]] = None
     show_thoughts: Optional[bool] = False
+    history: Optional[List[Dict[str, str]]] = None  # Conversation history
 
 
 class ChatResponse(BaseModel):
@@ -221,6 +222,10 @@ async def chat(request: ChatRequest):
         context = request.context or {}
         if request.show_thoughts:
             context['show_thoughts'] = True
+        
+        # Include conversation history if provided
+        if request.history:
+            context['history'] = request.history
             
         result = orchestrator.execute(request.message, context)
         

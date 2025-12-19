@@ -649,16 +649,36 @@ class OrchestratorService:
     ) -> tuple[str, Optional[str]]:
         """Execute action using loaded adapter. Returns (content, thought)."""
         # Build prompt based on adapter type and action
-        prompt = self._build_adapter_prompt(adapter_name, action, query, parameters, context)
+        prompt_content = self._build_adapter_prompt(adapter_name, action, query, parameters, context)
         
         # Adjust tokens for reasoning
         max_tokens = parameters.get('max_tokens', 512)
         if parameters.get('show_thoughts'):
             max_tokens = max(max_tokens, 1024)
+        
+        # Build system message
+        system_msg = "You are a helpful AI assistant. Answer concisely and accurately."
+        if parameters.get('show_thoughts'):
+            system_msg += " Explain your reasoning in <think> tags."
             
-        # Run inference
-        result = self.runtime.infer(
-            prompt=prompt,
+        messages = [
+            {"role": "system", "content": system_msg},
+        ]
+        
+        # Include conversation history if provided
+        if context and 'history' in context:
+            for item in context['history']:
+                role = item.get('role', 'user')
+                content = item.get('content', '')
+                if role in ['user', 'assistant'] and content:
+                    messages.append({"role": role, "content": content})
+        
+        # Add current user message
+        messages.append({"role": "user", "content": prompt_content})
+            
+        # Run chat inference with full messages
+        result = self.runtime.chat(
+            messages=messages,
             max_tokens=max_tokens,
             temperature=parameters.get('temperature', 0.7),
             top_p=parameters.get('top_p', 0.9)
@@ -757,8 +777,18 @@ Answer:"""
             
         messages = [
             {"role": "system", "content": system_msg},
-            {"role": "user", "content": prompt_content}
         ]
+        
+        # Include conversation history if provided
+        if context and 'history' in context:
+            for item in context['history']:
+                role = item.get('role', 'user')
+                content = item.get('content', '')
+                if role in ['user', 'assistant'] and content:
+                    messages.append({"role": role, "content": content})
+        
+        # Add current user message
+        messages.append({"role": "user", "content": prompt_content})
         
         # Run inference with chat templating
         max_tokens = parameters.get('max_tokens', 512)
