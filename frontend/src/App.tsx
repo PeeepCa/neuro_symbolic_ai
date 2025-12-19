@@ -19,12 +19,46 @@ export interface Message {
   intent?: string;
 }
 
+export interface ChatSession {
+  id: string;
+  title: string;
+  messages: Message[];
+  createdAt: Date;
+  updatedAt: Date;
+}
+
 export interface ModelInfo {
   name: string | null;
   size: number | null;
 }
 
+const CHAT_STORAGE_KEY = 'symboliq_chat_history';
+const MAX_STORED_CHATS = 10;
+
+// Helper to serialize/deserialize dates
+const serializeSession = (session: ChatSession) => ({
+  ...session,
+  createdAt: session.createdAt.toISOString(),
+  updatedAt: session.updatedAt.toISOString(),
+  messages: session.messages.map(m => ({
+    ...m,
+    timestamp: m.timestamp.toISOString()
+  }))
+});
+
+const deserializeSession = (data: any): ChatSession => ({
+  ...data,
+  createdAt: new Date(data.createdAt),
+  updatedAt: new Date(data.updatedAt),
+  messages: data.messages.map((m: any) => ({
+    ...m,
+    timestamp: new Date(m.timestamp)
+  }))
+});
+
 function App() {
+  const [chatSessions, setChatSessions] = useState<ChatSession[]>([]);
+  const [currentSessionId, setCurrentSessionId] = useState<string | null>(null);
   const [messages, setMessages] = useState<Message[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [showThoughts, setShowThoughts] = useState(false);
@@ -32,6 +66,32 @@ function App() {
   const [lastModel, setLastModel] = useState<ModelInfo>({ name: null, size: null });
   const [activeView, setActiveView] = useState<View>('chat');
   const [codeMode, setCodeMode] = useState(false);
+
+  // Load chat sessions from localStorage on mount
+  useEffect(() => {
+    try {
+      const stored = localStorage.getItem(CHAT_STORAGE_KEY);
+      if (stored) {
+        const parsed = JSON.parse(stored);
+        const sessions = parsed.map(deserializeSession);
+        setChatSessions(sessions);
+      }
+    } catch (e) {
+      console.error('Failed to load chat history:', e);
+    }
+  }, []);
+
+  // Save chat sessions to localStorage when they change
+  useEffect(() => {
+    if (chatSessions.length > 0) {
+      try {
+        const toStore = chatSessions.slice(0, MAX_STORED_CHATS).map(serializeSession);
+        localStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(toStore));
+      } catch (e) {
+        console.error('Failed to save chat history:', e);
+      }
+    }
+  }, [chatSessions]);
 
   // Check API health on mount and periodically
   useEffect(() => {
@@ -41,10 +101,47 @@ function App() {
     };
 
     checkStatus();
-    const interval = setInterval(checkStatus, 30000); // Check every 30 seconds
+    const interval = setInterval(checkStatus, 30000);
 
     return () => clearInterval(interval);
   }, []);
+
+  // Generate title from first user message
+  const generateTitle = (msgs: Message[]): string => {
+    const firstUserMsg = msgs.find(m => m.role === 'user');
+    if (firstUserMsg) {
+      const title = firstUserMsg.content.slice(0, 40);
+      return title.length < firstUserMsg.content.length ? title + '...' : title;
+    }
+    return 'New Chat';
+  };
+
+  // Save current session
+  const saveCurrentSession = (newMessages: Message[]) => {
+    if (newMessages.length === 0) return;
+
+    const now = new Date();
+
+    if (currentSessionId) {
+      // Update existing session
+      setChatSessions(prev => prev.map(s =>
+        s.id === currentSessionId
+          ? { ...s, messages: newMessages, title: generateTitle(newMessages), updatedAt: now }
+          : s
+      ));
+    } else {
+      // Create new session
+      const newSession: ChatSession = {
+        id: Date.now().toString(),
+        title: generateTitle(newMessages),
+        messages: newMessages,
+        createdAt: now,
+        updatedAt: now
+      };
+      setCurrentSessionId(newSession.id);
+      setChatSessions(prev => [newSession, ...prev].slice(0, MAX_STORED_CHATS));
+    }
+  };
 
   const addMessage = (
     role: 'user' | 'assistant' | 'system',
@@ -59,7 +156,13 @@ function App() {
       timestamp: new Date(),
       thought,
     };
-    setMessages(prev => [...prev, newMessage]);
+
+    setMessages(prev => {
+      const updated = [...prev, newMessage];
+      // Save to session after adding message
+      setTimeout(() => saveCurrentSession(updated), 0);
+      return updated;
+    });
 
     // Track model from AI responses
     if (role === 'assistant' && modelInfo) {
@@ -72,24 +175,18 @@ function App() {
 
   // Handler for example prompts from welcome screen
   const handleExamplePrompt = async (prompt: string) => {
-    // If code mode is active, prepend instruction
-    const finalPrompt = codeMode
-      ? `[Code Mode] ${prompt}`
-      : prompt;
+    const finalPrompt = codeMode ? `[Code Mode] ${prompt}` : prompt;
 
-    // Build history from existing messages (limited to last 5 for performance)
     const history = messages
       .filter(m => m.role === 'user' || m.role === 'assistant')
-      .slice(-5)  // Keep only last 5 messages for fast inference
+      .slice(-5)
       .map(m => ({ role: m.role, content: m.content }));
 
-    // Add user message
     addMessage('user', prompt);
     setIsLoading(true);
 
     try {
       const response = await sendMessage(finalPrompt, { showThoughts, history });
-      // Ensure result is a string
       let aiContent: string;
       if (response.result === null || response.result === undefined) {
         aiContent = response.error || 'No response';
@@ -118,8 +215,19 @@ function App() {
   // Handler for starting a new chat
   const handleNewChat = () => {
     setMessages([]);
+    setCurrentSessionId(null);
     setLastModel({ name: null, size: null });
     setActiveView('chat');
+  };
+
+  // Handler for loading a saved chat
+  const handleLoadChat = (sessionId: string) => {
+    const session = chatSessions.find(s => s.id === sessionId);
+    if (session) {
+      setMessages(session.messages);
+      setCurrentSessionId(session.id);
+      setActiveView('chat');
+    }
   };
 
   // Handler for view changes
@@ -130,7 +238,6 @@ function App() {
   // Handler for code mode toggle
   const handleCodeModeToggle = () => {
     setCodeMode(prev => !prev);
-    // Switch to chat view when toggling code mode
     if (activeView !== 'chat') {
       setActiveView('chat');
     }
@@ -153,7 +260,6 @@ function App() {
               isLoading={isLoading}
               setIsLoading={setIsLoading}
               showThoughts={showThoughts}
-              codeMode={codeMode}
               messages={messages}
             />
           </>
@@ -169,6 +275,9 @@ function App() {
       >
         <Sidebar
           onNewChat={handleNewChat}
+          onLoadChat={handleLoadChat}
+          chatSessions={chatSessions}
+          currentSessionId={currentSessionId}
           activeView={activeView}
           onViewChange={handleViewChange}
           codeMode={codeMode}

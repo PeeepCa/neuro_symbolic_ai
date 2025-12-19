@@ -15,7 +15,6 @@ interface ChatInputProps {
     isLoading: boolean;
     setIsLoading: (loading: boolean) => void;
     showThoughts: boolean;
-    codeMode?: boolean;
     messages: Message[];  // Added to access conversation history
 }
 
@@ -42,7 +41,7 @@ const HELP_TEXT = `**Available Commands:**
 • The AI can help with code, analysis, and vision tasks`;
 
 
-const ChatInput = ({ onSendMessage, isLoading, setIsLoading, showThoughts, codeMode = false, messages }: ChatInputProps) => {
+const ChatInput = ({ onSendMessage, isLoading, setIsLoading, showThoughts, messages }: ChatInputProps) => {
     // Build history from messages for API calls (limited to last 5 for performance)
     const buildHistory = () => {
         return messages
