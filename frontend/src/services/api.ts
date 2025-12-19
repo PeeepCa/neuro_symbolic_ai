@@ -318,6 +318,35 @@ export const ingestFile = async (file: File): Promise<IngestResponse> => {
     }
 };
 
+export interface OCRResponse {
+    success: boolean;
+    text: string;
+    segments?: string[];
+    confidence?: number;
+    error?: string;
+}
+
+export const performOCR = async (file: File): Promise<OCRResponse> => {
+    try {
+        const formData = new FormData();
+        formData.append('file', file);
+
+        const response = await fetch(`${API_URL}/ocr`, {
+            method: 'POST',
+            body: formData,
+        });
+
+        if (!response.ok) {
+            throw new Error(`Error: ${response.statusText}`);
+        }
+
+        return await response.json();
+    } catch (error) {
+        console.error("OCR API Error:", error);
+        throw error;
+    }
+};
+
 export interface ClearKBResponse {
     success: boolean;
     message?: string;

@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { sendMessage, sendMessageStream, learn, search, listTools, readFile, listDirectory } from '../services/api';
+import { useState, useRef } from 'react';
+import { sendMessage, sendMessageStream, learn, search, listTools, readFile, listDirectory, performOCR, ingestFile } from '../services/api';
 
 export interface Message {
     id: string;
@@ -8,6 +8,12 @@ export interface Message {
     timestamp: Date;
     thought?: string;
     intent?: string;
+}
+
+interface AttachedFile {
+    file: File;
+    preview?: string;
+    type: 'image' | 'document';
 }
 
 interface ChatInputProps {
@@ -30,6 +36,7 @@ const HELP_TEXT = `**Available Commands:**
 **File Operations**
 • \`/read <file_path>\` - Read and display file contents
 • \`/list [directory]\` - List directory contents (default: current directory)
+• **+ button** - Attach images or documents to your message
 
 **System**
 • \`/think <message>\` - Show AI's reasoning process for this message
@@ -39,8 +46,8 @@ const HELP_TEXT = `**Available Commands:**
 
 **Tips:**
 • Use the 💭 toggle in the header to always show AI thoughts
-• Type normally to chat with Symboliq
-• The AI can help with code, analysis, and vision tasks`;
+• Attach images with the + button for OCR text extraction
+• Type normally to chat with Symboliq`;
 
 
 const ChatInput = ({ onSendMessage, onUpdateMessage, onModelDetected, isLoading, setIsLoading, showThoughts, messages }: ChatInputProps) => {
@@ -52,15 +59,99 @@ const ChatInput = ({ onSendMessage, onUpdateMessage, onModelDetected, isLoading,
             .map(m => ({ role: m.role, content: m.content }));
     };
     const [input, setInput] = useState('');
+    const [attachedFiles, setAttachedFiles] = useState<AttachedFile[]>([]);
+    const [isUploading, setIsUploading] = useState(false);
+    const fileInputRef = useRef<HTMLInputElement>(null);
+
+    const isImageFile = (file: File): boolean => {
+        return file.type.startsWith('image/');
+    };
+
+    const handleFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
+        const files = e.target.files;
+        if (!files || files.length === 0) return;
+
+        const newFiles: AttachedFile[] = [];
+
+        for (let i = 0; i < files.length; i++) {
+            const file = files[i];
+            const isImage = isImageFile(file);
+
+            let preview: string | undefined;
+            if (isImage) {
+                preview = URL.createObjectURL(file);
+            }
+
+            newFiles.push({
+                file,
+                preview,
+                type: isImage ? 'image' : 'document'
+            });
+        }
+
+        setAttachedFiles(prev => [...prev, ...newFiles]);
+
+        // Reset file input
+        if (fileInputRef.current) {
+            fileInputRef.current.value = '';
+        }
+    };
+
+    const removeFile = (index: number) => {
+        setAttachedFiles(prev => {
+            const newFiles = [...prev];
+            if (newFiles[index].preview) {
+                URL.revokeObjectURL(newFiles[index].preview!);
+            }
+            newFiles.splice(index, 1);
+            return newFiles;
+        });
+    };
+
+    const processFiles = async (): Promise<string> => {
+        if (attachedFiles.length === 0) return '';
+
+        setIsUploading(true);
+        let fileContext = '';
+
+        try {
+            for (const attached of attachedFiles) {
+                if (attached.type === 'image') {
+                    // OCR for images
+                    const ocrResult = await performOCR(attached.file);
+                    if (ocrResult.success && ocrResult.text) {
+                        fileContext += `\n\n📷 **Image: ${attached.file.name}**\nExtracted text:\n\`\`\`\n${ocrResult.text}\n\`\`\``;
+                    } else {
+                        fileContext += `\n\n📷 **Image: ${attached.file.name}**\n(No text detected)`;
+                    }
+                } else {
+                    // Ingest documents to knowledge base
+                    const ingestResult = await ingestFile(attached.file);
+                    if (ingestResult.success) {
+                        fileContext += `\n\n📄 **Document: ${attached.file.name}**\n(Added to knowledge base, ${ingestResult.chunks} chunks)`;
+                    } else {
+                        fileContext += `\n\n📄 **Document: ${attached.file.name}**\n(Failed to process: ${ingestResult.error})`;
+                    }
+                }
+            }
+        } finally {
+            setIsUploading(false);
+            // Clear attached files after processing
+            attachedFiles.forEach(f => f.preview && URL.revokeObjectURL(f.preview));
+            setAttachedFiles([]);
+        }
+
+        return fileContext;
+    };
 
     const handleSubmit = async () => {
-        if (!input.trim() || isLoading) return;
+        if ((!input.trim() && attachedFiles.length === 0) || isLoading || isUploading) return;
 
         const userMessage = input.trim();
         setInput('');
 
         // Parse commands
-        if (userMessage.startsWith('/')) {
+        if (userMessage.startsWith('/') && attachedFiles.length === 0) {
             const [command, ...args] = userMessage.split(' ');
             const commandArg = args.join(' ');
 
@@ -265,15 +356,26 @@ const ChatInput = ({ onSendMessage, onUpdateMessage, onModelDetected, isLoading,
             }
         }
 
-        // Normal message - use streaming
-        onSendMessage('user', userMessage);
-
+        // Process attached files first
         setIsLoading(true);
+        let fileContext = '';
+
+        if (attachedFiles.length > 0) {
+            onSendMessage('system', `Processing ${attachedFiles.length} file(s)...`);
+            fileContext = await processFiles();
+        }
+
+        // Build the full message with file context
+        const fullMessage = userMessage + (fileContext ? `\n\n---\n**Attached Files:**${fileContext}` : '');
+
+        // Normal message - use streaming
+        onSendMessage('user', userMessage + (attachedFiles.length > 0 ? ` (+ ${attachedFiles.length} file${attachedFiles.length > 1 ? 's' : ''})` : ''));
+
         let messageStarted = false;
 
         try {
             await sendMessageStream(
-                userMessage,
+                fullMessage,
                 { showThoughts, history: buildHistory() },
                 {
                     onToken: (accumulatedContent) => {
@@ -332,11 +434,84 @@ const ChatInput = ({ onSendMessage, onUpdateMessage, onModelDetected, isLoading,
                 background: `linear-gradient(to top, var(--bg-primary), var(--bg-primary), transparent)`
             }}
         >
+            {/* File previews */}
+            {attachedFiles.length > 0 && (
+                <div className="max-w-3xl mx-auto mb-3">
+                    <div className="flex flex-wrap gap-2">
+                        {attachedFiles.map((attached, idx) => (
+                            <div
+                                key={idx}
+                                className="relative group rounded-lg overflow-hidden"
+                                style={{
+                                    backgroundColor: 'var(--bg-tertiary)',
+                                    border: '1px solid var(--border-color)',
+                                }}
+                            >
+                                {attached.type === 'image' && attached.preview ? (
+                                    <img
+                                        src={attached.preview}
+                                        alt={attached.file.name}
+                                        className="h-16 w-16 object-cover"
+                                    />
+                                ) : (
+                                    <div className="h-16 w-16 flex items-center justify-center">
+                                        <span className="text-2xl">📄</span>
+                                    </div>
+                                )}
+                                <button
+                                    onClick={() => removeFile(idx)}
+                                    className="absolute -top-1 -right-1 w-5 h-5 rounded-full flex items-center justify-center text-xs opacity-0 group-hover:opacity-100 transition-opacity"
+                                    style={{
+                                        backgroundColor: 'var(--error-color, #ef4444)',
+                                        color: 'white'
+                                    }}
+                                >
+                                    ×
+                                </button>
+                                <div
+                                    className="absolute bottom-0 left-0 right-0 text-[8px] truncate px-1 py-0.5"
+                                    style={{
+                                        backgroundColor: 'rgba(0,0,0,0.6)',
+                                        color: 'white'
+                                    }}
+                                >
+                                    {attached.file.name}
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            )}
+
             <div className="max-w-3xl mx-auto relative group">
+                {/* Hidden file input */}
+                <input
+                    ref={fileInputRef}
+                    type="file"
+                    multiple
+                    accept="image/*,.pdf,.txt,.md,.doc,.docx"
+                    className="hidden"
+                    onChange={handleFileSelect}
+                />
+
+                {/* + Button */}
+                <button
+                    onClick={() => fileInputRef.current?.click()}
+                    disabled={isLoading || isUploading}
+                    className="absolute left-3 top-1/2 transform -translate-y-1/2 w-8 h-8 rounded-full flex items-center justify-center transition-all hover:scale-110 disabled:opacity-50"
+                    style={{
+                        backgroundColor: 'var(--accent-color, #3b82f6)',
+                        color: 'white'
+                    }}
+                    title="Attach files (images for OCR, documents to learn)"
+                >
+                    <span className="text-lg font-bold">+</span>
+                </button>
+
                 <input
                     type="text"
-                    placeholder="Ask Symboliq... (try /help)"
-                    className="w-full rounded-xl py-4 px-6 pr-12 focus:outline-none transition-all font-light shadow-2xl disabled:opacity-50"
+                    placeholder={attachedFiles.length > 0 ? "Add a message about your files..." : "Ask Symboliq... (try /help or + to attach)"}
+                    className="w-full rounded-xl py-4 pl-14 pr-12 focus:outline-none transition-all font-light shadow-2xl disabled:opacity-50"
                     style={{
                         backgroundColor: 'var(--bg-tertiary)',
                         border: '1px solid var(--border-color)',
@@ -345,16 +520,20 @@ const ChatInput = ({ onSendMessage, onUpdateMessage, onModelDetected, isLoading,
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
                     onKeyDown={handleKeyDown}
-                    disabled={isLoading}
+                    disabled={isLoading || isUploading}
                 />
                 <div
                     className="absolute right-4 top-1/2 transform -translate-y-1/2 flex items-center gap-2"
                     style={{ color: 'var(--text-muted)' }}
                 >
-                    <span
-                        className="text-xs px-1.5 py-0.5 rounded font-mono"
-                        style={{ border: '1px solid var(--border-color)' }}
-                    >⏎</span>
+                    {isUploading ? (
+                        <span className="text-xs animate-pulse">Processing...</span>
+                    ) : (
+                        <span
+                            className="text-xs px-1.5 py-0.5 rounded font-mono"
+                            style={{ border: '1px solid var(--border-color)' }}
+                        >⏎</span>
+                    )}
                 </div>
             </div>
             <div className="text-center mt-4">
@@ -370,3 +549,4 @@ const ChatInput = ({ onSendMessage, onUpdateMessage, onModelDetected, isLoading,
 };
 
 export default ChatInput;
+

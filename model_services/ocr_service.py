@@ -1,137 +1,153 @@
-"""OCR service using PaddleOCR."""
+"""OCR service for text extraction from images using EasyOCR.
 
-from typing import List, Dict, Tuple, Optional, Union
+EasyOCR provides GPU-accelerated OCR with no external dependencies.
+"""
+
+import logging
+from typing import Dict, Any, Optional, List, Tuple, Union
+from pathlib import Path
 import yaml
-import numpy as np
-from paddleocr import PaddleOCR
-from utils.logging import get_logger
-from utils.image_utils import load_image
+import time
 
-logger = get_logger(__name__)
+logger = logging.getLogger(__name__)
+
+# Try to import required libraries
+try:
+    from PIL import Image
+    PIL_AVAILABLE = True
+except ImportError:
+    PIL_AVAILABLE = False
+    logger.warning("PIL not installed. Install with: pip install Pillow")
+
+try:
+    import easyocr
+    EASYOCR_AVAILABLE = True
+except ImportError:
+    EASYOCR_AVAILABLE = False
+    logger.error("easyocr not installed. Install with: pip install easyocr")
 
 
 class OCRService:
-    """Service for optical character recognition using PaddleOCR."""
+    """
+    OCR service using EasyOCR.
     
-    def __init__(self, config_path: Union[str, Dict] = "config.yaml"):
+    EasyOCR provides:
+    - GPU acceleration (CUDA, MPS)
+    - No external dependencies
+    - Multiple language support
+    - Good accuracy
+    """
+    
+    def __init__(
+        self,
+        config: Optional[Union[str, Dict]] = None,
+        lang: str = "en"
+    ):
         """
-        Initialize the OCR service.
+        Initialize OCR service.
         
         Args:
-            config_path: Path to configuration file OR configuration dictionary
+            config: Optional config path or dict (not used, for API compatibility)
+            lang: Language code ('en', 'de', 'fr', etc.)
         """
-        if isinstance(config_path, dict):
-            self.config = config_path
-        else:
-            self.config = self._load_config(config_path)
-        self.model_config = self.config['models']['ocr']
-        self.ocr = None
+        self.lang = lang
+        self.reader = None
+        self.backend = "easyocr" if EASYOCR_AVAILABLE else None
         
-        logger.info("OCRService initialized")
+        if not EASYOCR_AVAILABLE:
+            logger.error("EasyOCR not available - OCR will not work")
+        
+        logger.info(f"OCRService initialized (backend={self.backend}, lang={self.lang})")
     
-    def _load_config(self, config_path: str) -> dict:
-        """Load configuration from YAML file."""
-        with open(config_path, 'r') as f:
-            return yaml.safe_load(f)
-    
-    def load_model(self) -> None:
-        """Load the PaddleOCR model."""
-        if self.ocr is not None:
-            logger.info("OCR model already loaded")
-            return
-        
-        try:
-            lang = self.model_config.get('lang', 'en')
-            use_angle_cls = self.model_config.get('use_angle_cls', True)
-            use_gpu = self.model_config.get('use_gpu', False)
+    def _init_easyocr(self):
+        """Initialize EasyOCR reader lazily."""
+        if self.reader is None and EASYOCR_AVAILABLE:
+            logger.info("Initializing EasyOCR reader...")
+            # Map common language codes
+            lang_map = {'eng': 'en', 'deu': 'de', 'fra': 'fr', 'spa': 'es'}
+            lang = lang_map.get(self.lang, self.lang)
             
-            logger.info(f"Loading PaddleOCR model (lang={lang}, gpu={use_gpu})")
-            
-            self.ocr = PaddleOCR(
-                lang=lang,
-                use_angle_cls=use_angle_cls,
-                use_gpu=use_gpu,
-                show_log=False
-            )
-            
-            logger.info("OCR model loaded successfully")
-        
-        except Exception as e:
-            logger.error(f"Failed to load OCR model: {e}")
-            raise
+            # Initialize with GPU if available
+            self.reader = easyocr.Reader([lang], gpu=True)
+            logger.info("EasyOCR reader initialized")
     
     def extract_text(
         self,
         image_path: str,
         return_boxes: bool = False,
         confidence_threshold: float = 0.5
-    ) -> Dict[str, any]:
+    ) -> Dict[str, Any]:
         """
         Extract text from an image.
         
         Args:
             image_path: Path to the image file
             return_boxes: Whether to return bounding box coordinates
-            confidence_threshold: Minimum confidence score for text detection
-        
+            confidence_threshold: Minimum confidence score (0-1)
+            
         Returns:
-            Dictionary containing extracted text and optionally bounding boxes
+            Dictionary containing extracted text and metadata
         """
-        if self.ocr is None:
-            self.load_model()
+        if not PIL_AVAILABLE:
+            return {'text': '', 'segments': [], 'error': 'PIL not installed'}
+        
+        if not EASYOCR_AVAILABLE:
+            return {'text': '', 'segments': [], 'error': 'EasyOCR not installed'}
         
         try:
-            logger.info(f"Performing OCR on image: {image_path}")
+            self._init_easyocr()
             
-            # Run OCR
-            result = self.ocr.ocr(image_path, cls=True)
+            if self.reader is None:
+                return {'text': '', 'segments': [], 'error': 'EasyOCR reader not initialized'}
             
-            if not result or not result[0]:
-                logger.warning(f"No text detected in image: {image_path}")
-                return {
-                    'text': '',
-                    'boxes': [] if return_boxes else None,
-                    'confidence_scores': []
-                }
+            logger.info(f"Performing EasyOCR on image: {image_path}")
+            start_time = time.time()
+            
+            # Run EasyOCR
+            results = self.reader.readtext(image_path)
+            logger.info(f"EasyOCR returned {len(results)} raw results")
             
             # Parse results
-            extracted_text = []
+            segments = []
             boxes = []
             confidence_scores = []
             
-            for line in result[0]:
-                box = line[0]  # Bounding box coordinates
-                text_info = line[1]  # (text, confidence)
-                text = text_info[0]
-                confidence = text_info[1]
-                
-                if confidence >= confidence_threshold:
-                    extracted_text.append(text)
-                    confidence_scores.append(confidence)
-                    
+            for (bbox, text, conf) in results:
+                if conf >= confidence_threshold:
+                    segments.append(text)
+                    confidence_scores.append(conf)
                     if return_boxes:
-                        boxes.append(box)
+                        x_coords = [p[0] for p in bbox]
+                        y_coords = [p[1] for p in bbox]
+                        boxes.append([
+                            min(x_coords),
+                            min(y_coords),
+                            max(x_coords) - min(x_coords),
+                            max(y_coords) - min(y_coords)
+                        ])
             
-            # Combine all text
-            full_text = ' '.join(extracted_text)
+            full_text = ' '.join(segments)
+            avg_confidence = sum(confidence_scores) / len(confidence_scores) if confidence_scores else 0.0
+            inference_time = time.time() - start_time
             
-            logger.info(f"Extracted {len(extracted_text)} text segments from image")
+            logger.info(f"EasyOCR extracted {len(segments)} text segments in {inference_time:.2f}s")
             
-            result_dict = {
+            result = {
                 'text': full_text,
-                'segments': extracted_text,
+                'segments': segments,
                 'confidence_scores': confidence_scores,
-                'average_confidence': sum(confidence_scores) / len(confidence_scores) if confidence_scores else 0.0
+                'average_confidence': avg_confidence,
+                'inference_time': inference_time
             }
             
             if return_boxes:
-                result_dict['boxes'] = boxes
+                result['boxes'] = boxes
             
-            return result_dict
-        
+            return result
+            
         except Exception as e:
-            logger.error(f"Error during OCR: {e}")
-            raise
+            logger.error(f"EasyOCR failed: {e}", exc_info=True)
+            return {'text': '', 'segments': [], 'error': str(e)}
     
     def extract_text_from_region(
         self,
@@ -144,79 +160,53 @@ class OCRService:
         Args:
             image_path: Path to the image file
             region: Tuple of (left, top, right, bottom) coordinates
-        
+            
         Returns:
             Extracted text from the region
         """
-        if self.ocr is None:
-            self.load_model()
+        if not PIL_AVAILABLE:
+            return ""
         
         try:
-            # Load and crop image
-            from utils.image_utils import crop_image
-            from PIL import Image
+            image = Image.open(image_path)
+            cropped = image.crop(region)
+            
+            # Save to temp file
             import tempfile
-            import os
-            
-            image = load_image(image_path)
-            cropped = crop_image(image, region)
-            
-            # Save cropped image temporarily
             with tempfile.NamedTemporaryFile(suffix='.png', delete=False) as tmp:
                 tmp_path = tmp.name
                 cropped.save(tmp_path)
             
-            # Extract text from cropped region
             result = self.extract_text(tmp_path)
             
-            # Clean up temporary file
-            os.unlink(tmp_path)
+            # Cleanup
+            Path(tmp_path).unlink(missing_ok=True)
             
-            return result['text']
-        
+            return result.get('text', '')
+            
         except Exception as e:
-            logger.error(f"Error extracting text from region: {e}")
-            raise
+            logger.error(f"Region OCR failed: {e}")
+            return ""
     
     def batch_extract_text(
         self,
         image_paths: List[str],
         confidence_threshold: float = 0.5
-    ) -> List[Dict[str, any]]:
-        """
-        Extract text from multiple images.
-        
-        Args:
-            image_paths: List of image file paths
-            confidence_threshold: Minimum confidence score for text detection
-        
-        Returns:
-            List of extraction results
-        """
+    ) -> List[Dict[str, Any]]:
+        """Extract text from multiple images."""
         results = []
-        
         for i, image_path in enumerate(image_paths):
             logger.info(f"Processing image {i+1}/{len(image_paths)}")
             result = self.extract_text(image_path, confidence_threshold=confidence_threshold)
             results.append(result)
-        
         return results
     
     def detect_text_regions(
         self,
         image_path: str,
         confidence_threshold: float = 0.5
-    ) -> List[Dict[str, any]]:
-        """
-        Detect text regions in an image without extracting text.
-        
-        Args:
-            image_path: Path to the image file
-            confidence_threshold: Minimum confidence score for text detection
-        
-        Returns:
-            List of detected text regions with bounding boxes
-        """
+    ) -> List[Dict[str, Any]]:
+        """Detect text regions with bounding boxes."""
         result = self.extract_text(
             image_path,
             return_boxes=True,
@@ -224,24 +214,24 @@ class OCRService:
         )
         
         regions = []
-        for i, (box, text, confidence) in enumerate(zip(
-            result.get('boxes', []),
-            result.get('segments', []),
-            result.get('confidence_scores', [])
-        )):
+        boxes = result.get('boxes', [])
+        segments = result.get('segments', [])
+        confidence_scores = result.get('confidence_scores', [])
+        
+        for i, (box, text, conf) in enumerate(zip(boxes, segments, confidence_scores)):
             regions.append({
                 'id': i,
                 'box': box,
                 'text': text,
-                'confidence': confidence
+                'confidence': conf
             })
         
         return regions
 
 
 # Convenience function
-def extract_text_from_image(image_path: str, config_path: str = "config.yaml") -> str:
+def extract_text_from_image(image_path: str, lang: str = "en") -> str:
     """Quick OCR function."""
-    service = OCRService(config_path)
+    service = OCRService(lang=lang)
     result = service.extract_text(image_path)
-    return result['text']
+    return result.get('text', '')

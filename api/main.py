@@ -18,8 +18,8 @@ from utils.logging import setup_logging, get_logger, suppress_third_party_logs
 from utils.init_performance import init_performance_settings
 from orchestrator.orchestrator_service import OrchestratorService
 from knowledge_base.ingest import DocumentIngestion
-from model_services.ocr_service import OCRService
 from model_services.vision_service import VisionService
+from model_services.ocr_service import OCRService
 
 # Parse command-line arguments for config path
 import argparse
@@ -105,7 +105,18 @@ app.add_middleware(
 # Initialize services with config object
 orchestrator = OrchestratorService(config)
 knowledge_base = DocumentIngestion(config)
-ocr_service = OCRService(config)
+
+# Initialize OCR service
+logger.info("Initializing OCR service...")
+ocr_service = OCRService()
+logger.info(f"OCR service backend: {ocr_service.backend}")
+
+# Eagerly initialize the EasyOCR reader (downloads models on first run)
+if ocr_service.backend == "easyocr":
+    logger.info("Pre-initializing EasyOCR reader...")
+    ocr_service._init_easyocr()
+    logger.info("EasyOCR reader ready")
+
 vision_service = VisionService(config)
 
 logger.info(f"FastAPI application initialized with config: {config_path}")
@@ -432,11 +443,21 @@ async def extract_text_from_image(file: UploadFile = File(...)):
         # Clean up
         Path(tmp_path).unlink()
         
+        # Check for errors
+        if 'error' in result:
+            return {
+                "success": False,
+                "text": "",
+                "segments": [],
+                "confidence": 0.0,
+                "error": result['error']
+            }
+        
         return {
             "success": True,
-            "text": result['text'],
-            "segments": result['segments'],
-            "confidence": result['average_confidence']
+            "text": result.get('text', ''),
+            "segments": result.get('segments', []),
+            "confidence": result.get('average_confidence', 0.0)
         }
     
     except Exception as e:
