@@ -98,7 +98,12 @@ const Sidebar = ({
                     <img
                         src="/logo.jpg"
                         alt="Logo"
-                        className={`w-full h-full object-contain ${isLight ? '' : 'invert'}`}
+                        className="w-full h-full object-contain"
+                        style={{
+                            filter: isLight
+                                ? 'grayscale(1) contrast(1.5)'  // Crisp grayscale in light mode
+                                : 'grayscale(1) contrast(1.5) invert(1)'  // Inverted for dark mode
+                        }}
                     />
                 </div>
             </div>

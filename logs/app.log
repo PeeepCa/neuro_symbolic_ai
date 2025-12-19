@@ -3208,3 +3208,66 @@
 2025-12-19 10:25:58,475 - [34morchestrator.adapter_selector[0m - [32mINFO[0m - Selected adapter 'main' with confidence 0.90
 2025-12-19 10:25:58,475 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Request to load adapter 'main' mapped to specialist model 'main'
 2025-12-19 10:25:58,476 - [34morchestrator.adapter_manager[0m - [32mINFO[0m - Adapter 'main' loaded in 0.3ms
+2025-12-19 10:34:02,535 - [34m__main__[0m - [32mINFO[0m - Chat request: Create a Python function that implements a binary search algorithm with proper error handling and ty...
+2025-12-19 10:34:02,537 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Unloading adapter 'main'
+2025-12-19 10:34:02,538 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Adapter unloaded successfully
+2025-12-19 10:34:02,539 - [34morchestrator.adapter_manager[0m - [32mINFO[0m - Adapter 'main' unloaded
+2025-12-19 10:34:02,539 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading specialist model: code
+2025-12-19 10:34:02,761 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models\gguf\qwen2.5-coder-1.5b-instruct-q4_k_m.gguf
+2025-12-19 10:34:05,311 - [34morchestrator.adapter_selector[0m - [32mINFO[0m - Router response: 'code'
+2025-12-19 10:34:05,312 - [34morchestrator.adapter_selector[0m - [32mINFO[0m - Selected adapter 'code' with confidence 0.90
+2025-12-19 10:34:05,313 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Request to load adapter 'code' mapped to specialist model 'code'
+2025-12-19 10:34:05,313 - [34morchestrator.adapter_manager[0m - [32mINFO[0m - Adapter 'code' loaded in 0.4ms
+2025-12-19 10:34:41,640 - [34m__main__[0m - [32mINFO[0m - Chat request: Can you also write this in types?...
+2025-12-19 10:34:41,641 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Unloading adapter 'code'
+2025-12-19 10:34:41,641 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Adapter unloaded successfully
+2025-12-19 10:34:41,641 - [34morchestrator.adapter_manager[0m - [32mINFO[0m - Adapter 'code' unloaded
+2025-12-19 10:34:41,761 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading specialist model: main
+2025-12-19 10:34:41,963 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models\gguf\qwen2.5-1.5b-instruct-q4_k_m.gguf
+2025-12-19 10:34:44,390 - [34morchestrator.adapter_selector[0m - [32mINFO[0m - Router response: 'code'
+2025-12-19 10:34:44,391 - [34morchestrator.adapter_selector[0m - [32mINFO[0m - Selected adapter 'code' with confidence 0.90
+2025-12-19 10:34:44,392 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Request to load adapter 'code' mapped to specialist model 'code'
+2025-12-19 10:34:44,393 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading specialist model: code
+2025-12-19 10:34:44,595 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models\gguf\qwen2.5-coder-1.5b-instruct-q4_k_m.gguf
+2025-12-19 10:34:45,429 - [34morchestrator.adapter_manager[0m - [32mINFO[0m - Adapter 'code' loaded in 1037.5ms
+2025-12-19 10:34:45,430 - [34morchestrator.adapter_manager[0m - [33mWARNING[0m - Load time 1037.5ms exceeds 50ms target
+2025-12-19 10:35:28,454 - [34m__main__[0m - [32mINFO[0m - Chat request: I mean typescript...
+2025-12-19 10:35:28,454 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Unloading adapter 'code'
+2025-12-19 10:35:28,455 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Adapter unloaded successfully
+2025-12-19 10:35:28,455 - [34morchestrator.adapter_manager[0m - [32mINFO[0m - Adapter 'code' unloaded
+2025-12-19 10:35:29,770 - [34morchestrator.adapter_selector[0m - [32mINFO[0m - Router response: 'none'
+2025-12-19 10:35:29,771 - [34morchestrator.adapter_selector[0m - [32mINFO[0m - Selected adapter 'None' with confidence 0.80
+2025-12-19 10:35:29,772 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - Fallback routing decision: model=orchestrator, action=chat
+2025-12-19 10:36:01,464 - [34m__main__[0m - [32mINFO[0m - Chat request: I mean if you can send me code in typescript?...
+2025-12-19 10:36:02,787 - [34morchestrator.adapter_selector[0m - [32mINFO[0m - Router response: 'code'
+2025-12-19 10:36:02,787 - [34morchestrator.adapter_selector[0m - [32mINFO[0m - Selected adapter 'code' with confidence 0.90
+2025-12-19 10:36:02,788 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Request to load adapter 'code' mapped to specialist model 'code'
+2025-12-19 10:36:02,788 - [34morchestrator.adapter_manager[0m - [32mINFO[0m - Adapter 'code' loaded in 0.4ms
+2025-12-19 10:39:17,035 - [34m__main__[0m - [32mINFO[0m - Chat request: How are you?...
+2025-12-19 10:39:17,036 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Unloading adapter 'code'
+2025-12-19 10:39:17,036 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Adapter unloaded successfully
+2025-12-19 10:39:17,037 - [34morchestrator.adapter_manager[0m - [32mINFO[0m - Adapter 'code' unloaded
+2025-12-19 10:39:17,111 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading specialist model: main
+2025-12-19 10:39:17,330 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models\gguf\qwen2.5-1.5b-instruct-q4_k_m.gguf
+2025-12-19 10:39:19,660 - [34morchestrator.adapter_selector[0m - [32mINFO[0m - Router response: 'main'
+2025-12-19 10:39:19,661 - [34morchestrator.adapter_selector[0m - [32mINFO[0m - Selected adapter 'main' with confidence 0.90
+2025-12-19 10:39:19,662 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Request to load adapter 'main' mapped to specialist model 'main'
+2025-12-19 10:39:19,662 - [34morchestrator.adapter_manager[0m - [32mINFO[0m - Adapter 'main' loaded in 0.7ms
+2025-12-19 10:39:27,542 - [34m__main__[0m - [32mINFO[0m - Chat request: What can you do?...
+2025-12-19 10:39:27,543 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Unloading adapter 'main'
+2025-12-19 10:39:27,544 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Adapter unloaded successfully
+2025-12-19 10:39:27,544 - [34morchestrator.adapter_manager[0m - [32mINFO[0m - Adapter 'main' unloaded
+2025-12-19 10:39:28,901 - [34morchestrator.adapter_selector[0m - [32mINFO[0m - Router response: 'router'
+2025-12-19 10:39:28,902 - [34morchestrator.adapter_selector[0m - [32mINFO[0m - Selected adapter 'router' with confidence 0.90
+2025-12-19 10:39:28,903 - [34mruntime.runtime_llamacpp[0m - [33mWARNING[0m - No specialist found for 'router', using main model
+2025-12-19 10:39:28,903 - [34morchestrator.adapter_manager[0m - [32mINFO[0m - Adapter 'router' loaded in 0.3ms
+2025-12-19 10:39:42,072 - [34m__main__[0m - [32mINFO[0m - Chat request: Create a Python function that implements a binary search algorithm with proper error handling and ty...
+2025-12-19 10:39:42,073 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Unloading adapter 'main'
+2025-12-19 10:39:42,073 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Adapter unloaded successfully
+2025-12-19 10:39:42,073 - [34morchestrator.adapter_manager[0m - [32mINFO[0m - Adapter 'router' unloaded
+2025-12-19 10:39:42,074 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading specialist model: code
+2025-12-19 10:39:42,323 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models\gguf\qwen2.5-coder-1.5b-instruct-q4_k_m.gguf
+2025-12-19 10:39:44,842 - [34morchestrator.adapter_selector[0m - [32mINFO[0m - Router response: 'code'
+2025-12-19 10:39:44,842 - [34morchestrator.adapter_selector[0m - [32mINFO[0m - Selected adapter 'code' with confidence 0.90
+2025-12-19 10:39:44,843 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Request to load adapter 'code' mapped to specialist model 'code'
+2025-12-19 10:39:44,843 - [34morchestrator.adapter_manager[0m - [32mINFO[0m - Adapter 'code' loaded in 0.3ms

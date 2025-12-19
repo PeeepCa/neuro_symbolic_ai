@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Sidebar from './components/Sidebar';
 import Header from './components/Header';
 import Dashboard from './components/Dashboard';
@@ -59,6 +59,7 @@ const deserializeSession = (data: any): ChatSession => ({
 function App() {
   const [chatSessions, setChatSessions] = useState<ChatSession[]>([]);
   const [currentSessionId, setCurrentSessionId] = useState<string | null>(null);
+  const currentSessionIdRef = useRef<string | null>(null);  // Ref to avoid async issues
   const [messages, setMessages] = useState<Message[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [showThoughts, setShowThoughts] = useState(false);
@@ -66,6 +67,11 @@ function App() {
   const [lastModel, setLastModel] = useState<ModelInfo>({ name: null, size: null });
   const [activeView, setActiveView] = useState<View>('chat');
   const [codeMode, setCodeMode] = useState(false);
+
+  // Keep ref in sync with state
+  useEffect(() => {
+    currentSessionIdRef.current = currentSessionId;
+  }, [currentSessionId]);
 
   // Load chat sessions from localStorage on mount
   useEffect(() => {
@@ -116,29 +122,33 @@ function App() {
     return 'New Chat';
   };
 
-  // Save current session
+  // Save current session (uses ref to get current session ID)
   const saveCurrentSession = (newMessages: Message[]) => {
     if (newMessages.length === 0) return;
 
     const now = new Date();
+    const sessionId = currentSessionIdRef.current;
 
-    if (currentSessionId) {
+    if (sessionId) {
       // Update existing session
       setChatSessions(prev => prev.map(s =>
-        s.id === currentSessionId
+        s.id === sessionId
           ? { ...s, messages: newMessages, title: generateTitle(newMessages), updatedAt: now }
           : s
       ));
     } else {
       // Create new session
+      const newSessionId = Date.now().toString();
       const newSession: ChatSession = {
-        id: Date.now().toString(),
+        id: newSessionId,
         title: generateTitle(newMessages),
         messages: newMessages,
         createdAt: now,
         updatedAt: now
       };
-      setCurrentSessionId(newSession.id);
+      // Update both ref and state
+      currentSessionIdRef.current = newSessionId;
+      setCurrentSessionId(newSessionId);
       setChatSessions(prev => [newSession, ...prev].slice(0, MAX_STORED_CHATS));
     }
   };
@@ -215,6 +225,7 @@ function App() {
   // Handler for starting a new chat
   const handleNewChat = () => {
     setMessages([]);
+    currentSessionIdRef.current = null;  // Reset ref
     setCurrentSessionId(null);
     setLastModel({ name: null, size: null });
     setActiveView('chat');
@@ -225,6 +236,7 @@ function App() {
     const session = chatSessions.find(s => s.id === sessionId);
     if (session) {
       setMessages(session.messages);
+      currentSessionIdRef.current = session.id;  // Update ref
       setCurrentSessionId(session.id);
       setActiveView('chat');
     }
