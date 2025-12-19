@@ -505,7 +505,7 @@ const ChatInput = ({ onSendMessage, onUpdateMessage, onModelDetected, isLoading,
                     }}
                     title="Attach files (images for OCR, documents to learn)"
                 >
-                    <span className="text-lg font-bold">+</span>
+                    <span style={{ marginTop: '-2px', fontSize: '20px', fontWeight: 'bold' }}>+</span>
                 </button>
 
                 <input
