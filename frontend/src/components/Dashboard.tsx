@@ -9,18 +9,24 @@ interface DashboardProps {
     onSendMessage?: (message: string) => void;
 }
 
-const AIAvatar = ({ pulsing = false }: { pulsing?: boolean }) => (
-    <div
-        className={`w-8 h-8 rounded-full overflow-hidden flex-shrink-0 ${pulsing ? 'logo-pulse' : ''}`}
-        style={{ border: '1px solid var(--border-color)' }}
-    >
-        <img
-            src="/logo.jpg"
-            alt="AI"
-            className="w-full h-full object-cover"
-        />
-    </div>
-);
+const AIAvatar = ({ pulsing = false }: { pulsing?: boolean }) => {
+    const { theme } = useTheme();
+    const isDark = theme === 'dark';
+
+    return (
+        <div
+            className={`w-8 h-8 rounded-full overflow-hidden flex-shrink-0 ${pulsing ? 'logo-pulse' : ''}`}
+            style={{ border: '1px solid var(--border-color)' }}
+        >
+            <img
+                src="/logo.jpg"
+                alt="AI"
+                className="w-full h-full object-cover"
+                style={{ filter: isDark ? 'invert(1)' : 'none' }}
+            />
+        </div>
+    );
+};
 
 const WelcomeScreen = ({ onSendMessage }: { onSendMessage?: (message: string) => void }) => {
     const { theme } = useTheme();

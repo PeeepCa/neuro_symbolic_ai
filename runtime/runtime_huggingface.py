@@ -516,16 +516,40 @@ class HuggingFaceRuntime:
     # ===== Multi-Model Support Methods =====
     
     def _initialize_multi_model(self) -> None:
-        """Initialize multi-model system by loading the router."""
+        """Initialize multi-model system from adapters.yaml."""
         try:
+            # Load adapters config from file reference
+            import yaml
+            adapters_config_path = self.multi_model_config.get('adapters_config', 'configs/adapters.yaml')
+            adapters_config = {}
+            
+            try:
+                with open(adapters_config_path, 'r') as f:
+                    adapters_config = yaml.safe_load(f) or {}
+                logger.info(f"Loaded adapters config from {adapters_config_path}")
+            except Exception as e:
+                logger.warning(f"Could not load adapters config: {e}")
+            
+            # Store adapters for later use
+            self.adapters_config = adapters_config.get('adapters', {})
+            
             if self.multi_model_config.get('keep_router_loaded', True):
-                router_config = self.multi_model_config.get('router', {})
+                router_config = self.adapters_config.get('router', {})
                 if router_config:
                     logger.info("Loading persistent router model...")
                     self.load_router_model()
                 else:
-                    logger.warning("Router config not found, multi-model disabled")
+                    logger.warning("Router config not found in adapters.yaml, multi-model disabled")
                     self.multi_model_enabled = False
+                    
+            # Register all adapters as available specialists
+            for name, spec in self.adapters_config.items():
+                if name != 'router':
+                    self.model_metadata[name] = spec
+                    
+            specialist_names = [k for k in self.adapters_config.keys() if k != 'router']
+            logger.info(f"Multi-model initialized. Available specialists: {specialist_names}")
+            
         except Exception as e:
             logger.error(f"Failed to initialize multi-model system: {e}")
             self.multi_model_enabled = False
@@ -542,11 +566,12 @@ class HuggingFaceRuntime:
             return False
         
         try:
-            router_config = self.multi_model_config.get('router', {})
+            # Get router config from adapters config (loaded from adapters.yaml)
+            router_config = getattr(self, 'adapters_config', {}).get('router', {})
             model_id = router_config.get('model_id')
             
             if not model_id:
-                logger.error("Router model_id not configured")
+                logger.error("Router model_id not configured in adapters.yaml")
                 return False
             
             logger.info(f"Loading router model: {model_id}")
@@ -602,11 +627,11 @@ class HuggingFaceRuntime:
             return False
         
         try:
-            specialists = self.multi_model_config.get('specialists', {})
-            specialist_config = specialists.get(model_type)
+            # Get specialist config from adapters config (loaded from adapters.yaml)
+            specialist_config = getattr(self, 'adapters_config', {}).get(model_type)
             
             if not specialist_config:
-                logger.error(f"Specialist '{model_type}' not configured")
+                logger.error(f"Specialist '{model_type}' not configured in adapters.yaml")
                 return False
             
             model_id = specialist_config.get('model_id')

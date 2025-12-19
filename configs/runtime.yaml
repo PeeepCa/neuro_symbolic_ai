@@ -1,7 +1,10 @@
 # Runtime Configuration
 # Hardware-specific settings for different platforms
+#
+# NOTE: Model definitions are now in configs/adapters.yaml
+# This file contains only runtime/hardware settings
 
-# Base Model Configuration
+# Base Model Configuration (legacy single-model mode)
 base_model:
   # Default path for llama.cpp runtimes
   path: "models/gguf/qwen2.5-1.5b-instruct-q4_k_m.gguf"
@@ -11,50 +14,13 @@ base_model:
   # These are used automatically on Windows with NVIDIA GPU
   cuda_path: "Qwen/Qwen2.5-3B-Instruct"  # Good balance of speed/quality
 
-# Multi-Model Configuration (for low-VRAM systems)
-# This approach keeps a small router model always loaded and swaps specialist models on-demand
+# Multi-Model Configuration
+# Model definitions are loaded from adapters.yaml
 multi_model:
   enabled: true
-  # Router (Always loaded)
-  # Uses Qwen 0.5B for fast classification (~500MB)
-  router:
-    model_id: "Qwen/Qwen2.5-0.5B-Instruct"
-    gguf_repo_id: "Qwen/Qwen2.5-0.5B-Instruct-GGUF"
-    gguf_filename: "qwen2.5-0.5b-instruct-q4_k_m.gguf"
-    quantization: "4bit"
-    max_tokens: 128
-    temperature: 0.0
-    
-  # Specialist Models (Loaded on-demand)
-  specialists:
-    # Main conversational model (~1.8GB)
-    main:
-      model_id: "Qwen/Qwen2.5-1.5B-Instruct"
-      gguf_repo_id: "Qwen/Qwen2.5-1.5B-Instruct-GGUF"
-      gguf_filename: "qwen2.5-1.5b-instruct-q4_k_m.gguf"
-      quantization: "4bit"
-      max_tokens: 4096
-      temperature: 0.7
-      
-    # Fallback for simple/fast tasks (~500MB)
-    # Using Qwen 0.5B to meet <1GB memory constraint (Phi-3 Mini is ~2.3GB)
-    fallback:
-      model_id: "Qwen/Qwen2.5-0.5B-Instruct"
-      gguf_repo_id: "Qwen/Qwen2.5-0.5B-Instruct-GGUF"
-      gguf_filename: "qwen2.5-0.5b-instruct-q4_k_m.gguf"
-      quantization: "4bit"
-      max_tokens: 1024
-      temperature: 0.7
-      
-    # Code specialist (~1GB)
-    code:
-      model_id: "Qwen/Qwen2.5-Coder-1.5B-Instruct"
-      gguf_repo_id: "Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF"
-      gguf_filename: "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf"
-      quantization: "4bit"
-      max_tokens: 4096
-      temperature: 0.2
-      description: "Code generation and debugging specialist"
+  
+  # Reference to adapters config (single source of truth for models)
+  adapters_config: "configs/adapters.yaml"
   
   # Memory management
   keep_router_loaded: true
@@ -64,7 +30,7 @@ multi_model:
   # Routing rules
   routing:
     simple_task_keywords: ["hi", "hello", "thanks", "bye", "yes", "no"]
-    code_task_keywords: ["code", "function", "class", "debug", "implement"]
+    code_task_keywords: ["code", "function", "class", "debug", "implement", "python", "javascript"]
     use_fallback_for_short_queries: true
     short_query_threshold: 10  # words
 

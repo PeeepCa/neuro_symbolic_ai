@@ -189,7 +189,11 @@ class LlamaCppRuntime:
         Returns:
             True if successful
         """
-        if self.model is None:
+        # In multi-model mode, delegates to specialist loading (no base model needed)
+        if self.multi_model_enabled:
+            # Handle multi-model specialist loading
+            pass  # Continue to multi-model logic below
+        elif self.model is None:
             logger.error("Base model not loaded")
             return False
         
@@ -204,24 +208,40 @@ class LlamaCppRuntime:
                 # Check if name matches a specialist or if path matches a specialist's GGUF
                 specialist_type = None
                 
+                # In multi-model mode, adapter_path might actually be the adapter name
+                # when called from AdapterManager (which passes name, path)
+                # Check adapter_path first as it might be the name
+                if adapter_path in self.model_metadata and adapter_path != 'router':
+                    specialist_type = adapter_path
                 # Check by name 'code', 'math', etc.
-                if name in self.model_metadata and name != 'router':
+                elif name in self.model_metadata and name != 'router':
                     specialist_type = name
-                
                 # Check by filename match
-                if not specialist_type:
+                else:
                     for s_name, s_config in self.model_metadata.items():
                         if s_config.get('gguf_filename') == adapter_path_obj.name:
                             specialist_type = s_name
                             break
                 
                 if specialist_type:
-                    logger.info(f"Request to load adapter '{name}' mapped to specialist model '{specialist_type}'")
+                    logger.info(f"Request to load adapter '{adapter_path}' mapped to specialist model '{specialist_type}'")
                     success = self.load_specialist_model(specialist_type)
                     if success:
                         self.loaded_adapter = {
                             'path': str(adapter_path),
                             'name': specialist_type,
+                            'type': 'specialist'
+                        }
+                        return True
+                    return False
+                else:
+                    # No specialist found - in multi-model mode, this is OK, use default
+                    logger.warning(f"No specialist found for '{adapter_path}', using main model")
+                    success = self.load_specialist_model('main')
+                    if success:
+                        self.loaded_adapter = {
+                            'path': str(adapter_path),
+                            'name': 'main',
                             'type': 'specialist'
                         }
                         return True
@@ -523,20 +543,40 @@ class LlamaCppRuntime:
         return info
 
     def _initialize_multi_model(self, config: Dict[str, Any]):
-        """Initialize multi-model system."""
+        """Initialize multi-model system from adapters.yaml."""
         try:
             logger.info("Initializing multi-model system for llama.cpp...")
             
-            # Load router
-            router_config = config.get('router', {})
-            self.load_router_model(router_config)
+            # Load adapters config from file reference
+            import yaml
+            adapters_config_path = config.get('adapters_config', 'configs/adapters.yaml')
+            adapters_config = {}
             
-            # Register specialists (don't load yet)
-            specialists = config.get('specialists', {})
-            for name, spec in specialists.items():
-                self.model_metadata[name] = spec
-                
-            logger.info(f"Multi-model initialized. Specialists: {list(specialists.keys())}")
+            try:
+                with open(adapters_config_path, 'r') as f:
+                    adapters_config = yaml.safe_load(f) or {}
+                logger.info(f"Loaded adapters config from {adapters_config_path}")
+            except Exception as e:
+                logger.warning(f"Could not load adapters config: {e}")
+            
+            adapters = adapters_config.get('adapters', {})
+            
+            # Load router from adapters.yaml
+            router_config = adapters.get('router', {})
+            if router_config:
+                self.load_router_model(router_config)
+            else:
+                logger.warning("No router config found in adapters.yaml")
+            
+            # Register specialists from adapters.yaml (don't load yet)
+            # Core specialists: main, fallback, code
+            # Additional: math, summary, knowledge, etc.
+            for name, spec in adapters.items():
+                if name != 'router':  # Skip router, already handled
+                    self.model_metadata[name] = spec
+                    
+            specialist_names = [k for k in adapters.keys() if k != 'router']
+            logger.info(f"Multi-model initialized. Specialists: {specialist_names}")
             
         except Exception as e:
             logger.error(f"Failed to initialize multi-model system: {e}")

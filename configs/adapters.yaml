@@ -1,10 +1,128 @@
 # Adapter Configuration
-# Registry of available LoRA adapters
+# Single source of truth for all models and adapters
+# 
+# To add a new adapter:
+# 1. Add an entry below with model_id, gguf paths, and settings
+# 2. That's it! No need to edit runtime.yaml
 
 adapters:
+  # ===========================================
+  # CORE MODELS (Router & Specialists)
+  # ===========================================
+  
+  router:
+    model_id: "Qwen/Qwen2.5-0.5B-Instruct"
+    gguf_repo_id: "Qwen/Qwen2.5-0.5B-Instruct-GGUF"
+    gguf_filename: "qwen2.5-0.5b-instruct-q4_k_m.gguf"
+    path: "models/gguf/qwen2.5-0.5b-instruct-q4_k_m.gguf"
+    description: "Router model for intent classification (always loaded)"
+    specialty: "routing"
+    version: "1.0"
+    size_mb: 500.0
+    quantization: "4bit"
+    max_tokens: 128
+    temperature: 0.0
+    preload: true
+    priority: 0
+    
+  main:
+    model_id: "Qwen/Qwen2.5-1.5B-Instruct"
+    gguf_repo_id: "Qwen/Qwen2.5-1.5B-Instruct-GGUF"
+    gguf_filename: "qwen2.5-1.5b-instruct-q4_k_m.gguf"
+    path: "models/gguf/qwen2.5-1.5b-instruct-q4_k_m.gguf"
+    description: "Main conversational model"
+    specialty: "general_conversation"
+    version: "1.0"
+    size_mb: 1800.0
+    quantization: "4bit"
+    max_tokens: 4096
+    temperature: 0.7
+    preload: false
+    priority: 1
+    
+  fallback:
+    model_id: "Qwen/Qwen2.5-0.5B-Instruct"
+    gguf_repo_id: "Qwen/Qwen2.5-0.5B-Instruct-GGUF"
+    gguf_filename: "qwen2.5-0.5b-instruct-q4_k_m.gguf"
+    path: "models/gguf/qwen2.5-0.5b-instruct-q4_k_m.gguf"
+    description: "Fast fallback for simple/short tasks"
+    specialty: "simple_tasks"
+    version: "1.0"
+    size_mb: 500.0
+    quantization: "4bit"
+    max_tokens: 1024
+    temperature: 0.7
+    preload: false
+    priority: 2
+
+  # ===========================================
+  # SPECIALIST ADAPTERS
+  # ===========================================
+    
+  code:
+    model_id: "Qwen/Qwen2.5-Coder-1.5B-Instruct"
+    gguf_repo_id: "Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF"
+    gguf_filename: "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf"
+    path: "models/gguf/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf"
+    description: "Code generation and debugging specialist"
+    specialty: "code_generation"
+    version: "1.0"
+    size_mb: 1800.0
+    quantization: "4bit"
+    max_tokens: 4096
+    temperature: 0.2
+    preload: false
+    priority: 1
+    
+  math:
+    model_id: "Qwen/Qwen2.5-1.5B-Instruct"
+    gguf_repo_id: "Qwen/Qwen2.5-1.5B-Instruct-GGUF"
+    gguf_filename: "qwen2.5-1.5b-instruct-q4_k_m.gguf"
+    path: "models/gguf/qwen2.5-1.5b-instruct-q4_k_m.gguf"
+    description: "Mathematical reasoning"
+    specialty: "mathematical_reasoning"
+    version: "1.0"
+    size_mb: 1800.0
+    max_tokens: 2048
+    temperature: 0.3
+    preload: false
+    priority: 2
+    
+  knowledge:
+    model_id: "Qwen/Qwen2.5-1.5B-Instruct"
+    gguf_repo_id: "Qwen/Qwen2.5-1.5B-Instruct-GGUF"
+    gguf_filename: "qwen2.5-1.5b-instruct-q4_k_m.gguf"
+    path: "models/gguf/qwen2.5-1.5b-instruct-q4_k_m.gguf"
+    description: "Knowledge retrieval and reasoning (RAG)"
+    specialty: "knowledge_reasoning"
+    version: "1.0"
+    size_mb: 1800.0
+    max_tokens: 2048
+    temperature: 0.5
+    preload: false
+    priority: 1
+    
+  summary:
+    model_id: "Qwen/Qwen2.5-1.5B-Instruct"
+    gguf_repo_id: "Qwen/Qwen2.5-1.5B-Instruct-GGUF"
+    gguf_filename: "qwen2.5-1.5b-instruct-q4_k_m.gguf"
+    path: "models/gguf/qwen2.5-1.5b-instruct-q4_k_m.gguf"
+    description: "Text summarization specialist"
+    specialty: "summarization"
+    version: "1.0"
+    size_mb: 1800.0
+    max_tokens: 1024
+    temperature: 0.5
+    preload: false
+    priority: 2
+
+  # ===========================================
+  # VISION & OCR (Separate systems)
+  # ===========================================
+    
   ocr:
-    path: "models/gguf/qwen2.5-1.5b-instruct-q4_k_m.gguf" # Fallback to main model
-    description: "OCR specialist (using vision capabilities)"
+    path: "models/gguf/qwen2.5-1.5b-instruct-q4_k_m.gguf"
+    description: "OCR specialist (uses PaddleOCR backend)"
     specialty: "optical_character_recognition"
     version: "1.0"
     size_mb: 1800.0
@@ -12,49 +130,13 @@ adapters:
     priority: 3
     
   vision:
-    path: "models/gguf/qwen2.5-1.5b-instruct-q4_k_m.gguf" # Fallback to main model
-    description: "Vision classifier"
+    path: "models/gguf/qwen2.5-1.5b-instruct-q4_k_m.gguf"
+    description: "Vision classifier (uses MobileNetV3 backend)"
     specialty: "image_classification"
     version: "1.0"
     size_mb: 1800.0
     preload: false
     priority: 3
-    
-  code:
-    path: "models/gguf/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf"
-    description: "Code generation and analysis specialist"
-    specialty: "code_generation"
-    version: "1.0"
-    size_mb: 1800.0
-    preload: false
-    priority: 1
-    
-  math:
-    path: "models/gguf/qwen2.5-1.5b-instruct-q4_k_m.gguf" # Use main model
-    description: "Mathematical reasoning"
-    specialty: "mathematical_reasoning"
-    version: "1.0"
-    size_mb: 1800.0
-    preload: false
-    priority: 2
-    
-  knowledge:
-    path: "models/gguf/qwen2.5-1.5b-instruct-q4_k_m.gguf"
-    description: "Knowledge retrieval and reasoning"
-    specialty: "knowledge_reasoning"
-    version: "1.0"
-    size_mb: 1800.0
-    preload: false
-    priority: 1
-    
-  summary:
-    path: "models/gguf/qwen2.5-1.5b-instruct-q4_k_m.gguf"
-    description: "Text summarization specialist"
-    specialty: "summarization"
-    version: "1.0"
-    size_mb: 1800.0
-    preload: false
-    priority: 2
 
 # Adapter Management Settings
 management:

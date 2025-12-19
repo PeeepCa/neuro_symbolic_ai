@@ -15,6 +15,7 @@ A complete, locally-runnable modular AI system with specialist models, knowledge
 - **🔌 MCP Server**: Plugin system for custom tools (file, HTTP, database operations)
 - **🌐 REST API**: FastAPI-based API for all services
 - **💻 CLI Interface**: Interactive console with Rich UI and step-by-step reasoning
+- **🖥️ Web Frontend**: Modern React/TypeScript UI with dark/light themes and real-time status
 - **🎓 Training System**: LoRA fine-tuning capabilities
 
 ## 🚀 Quick Start
@@ -107,6 +108,38 @@ You: /search What is the capital of Mars?
 You: /ingest documents/manual.pdf
 ```
 
+#### 3. Web Frontend
+
+The web frontend provides a modern, visual interface for interacting with the AI system.
+
+**Prerequisites:**
+- Node.js 18+ and npm
+
+**Setup and Run:**
+```bash
+# Navigate to frontend directory
+cd frontend
+
+# Install dependencies
+npm install
+
+# Start development server
+npm run dev
+```
+
+The frontend will be available at `http://localhost:5173` (make sure the API is running on port 8000).
+
+**Frontend Features:**
+- 💬 **Chat Interface**: Clean, responsive chat with markdown rendering
+- 🎨 **Theme Support**: Dark and light mode toggle
+- 💭 **Thinking Mode**: Toggle to show AI reasoning process
+- 💻 **Code Mode**: Specialized mode for code generation tasks
+- 📊 **Database Panel**: Manage knowledge base documents (view, upload, delete)
+- ⚙️ **Settings Panel**: Configure frontend preferences
+- 🟢 **Live Status**: Real-time orchestrator connection status
+- 🌿 **Eco Indicator**: Shows model size with color-coded efficiency (green <3B, orange 3-6B, red >6B)
+- 🔒 **Privacy Badge**: Confirms local/sovereign data processing
+
 ## 📋 System Architecture
 
 ```
@@ -140,11 +173,11 @@ You: /ingest documents/manual.pdf
 
 Configuration is split into:
 - **`configs/system.yaml`**: API settings, logging
-- **`configs/runtime.yaml`**: Model paths, memory limits, devices
-- **`configs/adapters.yaml`**: Adapter definitions
+- **`configs/runtime.yaml`**: Hardware settings, memory limits, routing rules
+- **`configs/adapters.yaml`**: **Single source of truth for all models** (router, specialists, adapters)
 - **`configs/orchestration_rules.yaml`**: Routing rules configuration
 
-Edit `configs/runtime.yaml` to change models or enable low-memory mode.
+**To add a new model/adapter:** Just edit `configs/adapters.yaml` - no need to touch other files!
 
 ## 📚 Knowledge Base
 
@@ -195,6 +228,13 @@ neuro_symbolic_ai/
 │   └── main.py
 ├── cli/                    # CLI console
 │   └── console.py
+├── frontend/               # Web Frontend (React + TypeScript)
+│   ├── src/
+│   │   ├── components/     # UI components (Chat, Dashboard, Settings)
+│   │   ├── services/       # API client services
+│   │   └── contexts/       # React contexts (Theme)
+│   ├── package.json
+│   └── vite.config.ts
 ├── orchestrator/           # Orchestrator logic
 │   ├── orchestrator_service.py
 │   └── prompts/

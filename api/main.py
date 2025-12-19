@@ -228,14 +228,21 @@ async def chat(request: ChatRequest):
         model_name = result.get('model', 'main')
         model_size = extract_model_size(model_name)
         
-        # Try to get actual model name from config if available
-        if model_name in ['main', 'fallback', 'code', 'router']:
-            specialists = config.get('multi_model', {}).get('specialists', {})
-            if model_name in specialists:
-                model_id = specialists[model_name].get('model_id', '')
-                if model_id:
-                    model_name = model_id.split('/')[-1]  # e.g., "Qwen2.5-1.5B-Instruct"
-                    model_size = extract_model_size(model_name)
+        # Try to get actual model name from adapters config if available
+        if model_name in ['main', 'fallback', 'code', 'router', 'math', 'summary', 'knowledge']:
+            # Load adapters config for model info
+            adapters_config_path = config.get('multi_model', {}).get('adapters_config', 'configs/adapters.yaml')
+            try:
+                with open(adapters_config_path, 'r') as f:
+                    adapters_yaml = yaml.safe_load(f) or {}
+                adapters = adapters_yaml.get('adapters', {})
+                if model_name in adapters:
+                    model_id = adapters[model_name].get('model_id', '')
+                    if model_id:
+                        model_name = model_id.split('/')[-1]  # e.g., "Qwen2.5-1.5B-Instruct"
+                        model_size = extract_model_size(model_name)
+            except Exception:
+                pass  # Fall back to defaults
         
         return ChatResponse(
             success=result.get('success', True),

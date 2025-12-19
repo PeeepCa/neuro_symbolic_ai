@@ -44,6 +44,11 @@ python cli/console.py
 
 # Test API (in another terminal)
 python api/main.py
+
+# Test Web Frontend (optional, in another terminal)
+cd frontend
+npm install
+npm run dev
 ```
 
 ## 📖 What's New
@@ -68,15 +73,23 @@ python api/main.py
 - Automatic adapter management
 - Memory-efficient operation
 
+### Web Frontend (NEW)
+
+- Modern React + TypeScript interface
+- Dark/Light theme support
+- Real-time status and model info display
+- Knowledge base management UI
+- Code Mode for programming assistance
+
 ## 🔧 Configuration
 
 The system uses three config files:
 
 1. **`configs/system.yaml`** - API, logging, features
-2. **`configs/runtime.yaml`** - Hardware-specific settings
-3. **`configs/adapters.yaml`** - Adapter registry
+2. **`configs/runtime.yaml`** - Hardware settings, memory limits, routing rules
+3. **`configs/adapters.yaml`** - **Single source for all models** (router, main, fallback, code, etc.)
 
-Edit these to customize your setup.
+**To add a new model:** Edit only `configs/adapters.yaml` - that's it!
 
 ## 📚 Usage Examples
 
@@ -107,6 +120,30 @@ curl -X POST http://localhost:8000/chat \
 curl -X POST http://localhost:8000/ingest \
   -F "file=@document.pdf"
 ```
+
+### Web Frontend
+
+The modern React web interface provides a visual way to interact with the AI.
+
+```bash
+# Navigate to frontend and install dependencies
+cd frontend
+npm install
+
+# Start development server
+npm run dev
+```
+
+Open `http://localhost:5173` in your browser (requires API running on port 8000).
+
+**Key Features:**
+- 💬 Chat with AI using a clean, dark-themed interface
+- 💭 Toggle "Thinking Mode" to see AI reasoning
+- 💻 Enable "Code Mode" for programming tasks
+- 📊 Manage knowledge base documents (upload, view, delete)
+- 🎨 Switch between dark and light themes
+- 🟢 Real-time orchestrator status indicator
+- 🌿 Eco indicator showing model efficiency
 
 ## 🎓 Training Adapters
 
