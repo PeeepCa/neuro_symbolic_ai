@@ -318,6 +318,39 @@ export const ingestFile = async (file: File): Promise<IngestResponse> => {
     }
 };
 
+export interface ExtractTextResponse {
+    success: boolean;
+    text?: string;
+    filename?: string;
+    characters?: number;
+    error?: string;
+}
+
+/**
+ * Extract text from a document WITHOUT ingesting to the knowledge base.
+ * Used for passing document content directly to AI for summarization, Q&A, etc.
+ */
+export const extractFileText = async (file: File): Promise<ExtractTextResponse> => {
+    try {
+        const formData = new FormData();
+        formData.append('file', file);
+
+        const response = await fetch(`${API_URL}/extract-text`, {
+            method: 'POST',
+            body: formData,
+        });
+
+        if (!response.ok) {
+            throw new Error(`Error: ${response.statusText}`);
+        }
+
+        return await response.json();
+    } catch (error) {
+        console.error("Extract Text API Error:", error);
+        throw error;
+    }
+};
+
 export interface OCRResponse {
     success: boolean;
     text: string;

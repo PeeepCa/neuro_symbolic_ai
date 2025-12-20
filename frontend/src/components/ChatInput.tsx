@@ -1,5 +1,5 @@
 import { useState, useRef } from 'react';
-import { sendMessage, sendMessageStream, learn, search, listTools, readFile, listDirectory, performOCR, ingestFile } from '../services/api';
+import { sendMessage, sendMessageStream, learn, search, listTools, readFile, listDirectory, performOCR, extractFileText } from '../services/api';
 
 export interface Message {
     id: string;
@@ -125,12 +125,17 @@ const ChatInput = ({ onSendMessage, onUpdateMessage, onModelDetected, isLoading,
                         fileContext += `\n\n📷 **Image: ${attached.file.name}**\n(No text detected)`;
                     }
                 } else {
-                    // Ingest documents to knowledge base
-                    const ingestResult = await ingestFile(attached.file);
-                    if (ingestResult.success) {
-                        fileContext += `\n\n📄 **Document: ${attached.file.name}**\n(Added to knowledge base, ${ingestResult.chunks} chunks)`;
+                    // Extract text from documents (without ingesting to RAG)
+                    const extractResult = await extractFileText(attached.file);
+                    if (extractResult.success && extractResult.text) {
+                        // Truncate very long documents to avoid overwhelming the context
+                        const maxChars = 15000;
+                        const text = extractResult.text.length > maxChars
+                            ? extractResult.text.substring(0, maxChars) + '\n\n... [truncated, ' + (extractResult.characters || extractResult.text.length) + ' total characters]'
+                            : extractResult.text;
+                        fileContext += `\n\n📄 **Document: ${attached.file.name}** (${extractResult.characters || text.length} characters)\nContent:\n\`\`\`\n${text}\n\`\`\``;
                     } else {
-                        fileContext += `\n\n📄 **Document: ${attached.file.name}**\n(Failed to process: ${ingestResult.error})`;
+                        fileContext += `\n\n📄 **Document: ${attached.file.name}**\n(Failed to extract text: ${extractResult.error})`;
                     }
                 }
             }

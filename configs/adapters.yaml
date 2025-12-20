@@ -117,32 +117,27 @@ adapters:
     priority: 2
 
   # ===========================================
-  # VISION & OCR (Separate systems)
+  # VISION & OCR (Separate non-LLM systems)
   # ===========================================
 
   ocr:
-    # Tesseract OCR - reliable cross-platform text extraction
-    engine: "tesseract"
-    description: "OCR Engine using Tesseract. Reliable text extraction from images/PDFs."
+    # EasyOCR - GPU-accelerated text extraction from images
+    # Models stored in: ~/.EasyOCR/model/
+    engine: "easyocr"
+    description: "OCR using EasyOCR. GPU-accelerated text extraction from images."
     specialty: "optical_character_recognition"
     version: "1.0"
-    lang: "eng"
+    lang: "en"
     preload: false
     priority: 3
     
   vision:
-    # InternVL2 for vision understanding/reasoning
-    model_id: "OpenGVLab/InternVL2-1B"
-    gguf_repo_id: "lmstudio-community/InternVL2-1B-GGUF"
-    gguf_filename: "InternVL2-1B-Q4_K_M.gguf"
-    path: "models/gguf/InternVL2-1B-Q4_K_M.gguf"
-    description: "Vision understanding and reasoning using InternVL2"
-    specialty: "vision_reasoning"
+    # MobileNetV3 for image classification (PyTorch pretrained)
+    # Models auto-downloaded to: ~/.cache/torch/hub/checkpoints/
+    engine: "mobilenet_v3_small"
+    description: "Image classification using MobileNetV3-small (ImageNet pretrained)"
+    specialty: "image_classification"
     version: "1.0"
-    size_mb: 1000.0
-    quantization: "4bit"
-    max_tokens: 1024
-    temperature: 0.3
     preload: false
     priority: 3
 

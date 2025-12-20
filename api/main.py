@@ -365,6 +365,62 @@ async def ingest_file(file: UploadFile = File(...)):
         raise HTTPException(status_code=500, detail=str(e))
 
 
+class ExtractTextResponse(BaseModel):
+    """Response model for text extraction (without RAG ingestion)."""
+    success: bool
+    text: Optional[str] = None
+    filename: Optional[str] = None
+    characters: Optional[int] = None
+    error: Optional[str] = None
+
+
+@app.post("/extract-text", response_model=ExtractTextResponse)
+async def extract_text_from_document(file: UploadFile = File(...)):
+    """
+    Extract text from a document WITHOUT ingesting to the knowledge base.
+    
+    This is useful for passing document content directly to the AI for
+    summarization, Q&A, or other immediate use without saving to RAG.
+    
+    Args:
+        file: Uploaded file (PDF, TXT, MD, DOCX supported)
+    
+    Returns:
+        Extracted text content
+    """
+    try:
+        logger.info(f"Extracting text from: {file.filename}")
+        
+        # Save uploaded file temporarily
+        with tempfile.NamedTemporaryFile(delete=False, suffix=Path(file.filename).suffix) as tmp:
+            shutil.copyfileobj(file.file, tmp)
+            tmp_path = tmp.name
+        
+        # Extract text (no ingestion)
+        text = knowledge_base.extract_text_from_file(tmp_path)
+        
+        # Clean up temp file
+        Path(tmp_path).unlink()
+        
+        if text:
+            return ExtractTextResponse(
+                success=True,
+                text=text,
+                filename=file.filename,
+                characters=len(text)
+            )
+        else:
+            return ExtractTextResponse(
+                success=False,
+                filename=file.filename,
+                error="Could not extract text from file"
+            )
+    
+    except Exception as e:
+        logger.error(f"Error in extract-text endpoint: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
 @app.post("/learn", response_model=IngestResponse)
 async def learn(text: str = Form(...), metadata: Optional[str] = Form(None)):
     """
