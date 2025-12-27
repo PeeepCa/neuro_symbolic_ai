@@ -555,22 +555,206 @@ class LlamaCppRuntime:
         **kwargs
     ) -> Dict[str, Any]:
         """
-        Run vision inference (requires llava model).
+        Run vision inference using InternVL2 or similar vision-language model.
         
         Args:
             image_path: Path to image file
-            prompt: Text prompt
+            prompt: Text prompt (e.g., "What's in this image?")
             max_tokens: Maximum tokens to generate
             **kwargs: Additional parameters
             
         Returns:
-            Dictionary with 'text' and metadata
+            Dictionary with 'text' description and metadata
         """
-        logger.warning("Vision inference not yet implemented in llama.cpp runtime")
-        return {
-            'text': '',
-            'error': 'Vision inference not implemented'
-        }
+        if self.Llama is None:
+            return {'text': '', 'error': 'llama-cpp-python not available'}
+        
+        try:
+            import base64
+            from pathlib import Path as ImagePath
+            import yaml
+            
+            start_time = time.time()
+            
+            # Load vision_llm config from adapters.yaml
+            adapters_config_path = self.config.get('multi_model', {}).get('adapters_config', 'configs/adapters.yaml')
+            vision_config = {}
+            
+            try:
+                with open(adapters_config_path, 'r') as f:
+                    adapters_yaml = yaml.safe_load(f) or {}
+                vision_config = adapters_yaml.get('adapters', {}).get('vision_llm', {})
+            except Exception as e:
+                logger.error(f"Failed to load vision config: {e}")
+                return {'text': '', 'error': f'Vision config not found: {e}'}
+            
+            if not vision_config:
+                return {'text': '', 'error': 'vision_llm not configured in adapters.yaml'}
+            
+            # Download/get model paths
+            model_path = self._download_model_if_needed(vision_config)
+            if not model_path:
+                return {'text': '', 'error': 'Failed to download vision model'}
+            
+            # Download mmproj (multimodal projector) if needed
+            mmproj_path = self._download_mmproj_if_needed(vision_config)
+            if not mmproj_path:
+                return {'text': '', 'error': 'Failed to download mmproj file'}
+            
+            logger.info(f"Loading vision model: {model_path}")
+            logger.info(f"With mmproj: {mmproj_path}")
+            
+            # Unload current specialist to free memory for vision model
+            if self.current_specialist is not None and self.current_specialist != self.router_model:
+                logger.info("Unloading specialist to make room for vision model")
+                self.current_specialist = None
+                self.current_specialist_type = None
+            
+            # Import chat handler for multimodal support
+            try:
+                from llama_cpp.llama_chat_format import Llava15ChatHandler
+                chat_handler = Llava15ChatHandler(clip_model_path=mmproj_path)
+            except ImportError:
+                logger.warning("Llava15ChatHandler not available, trying generic approach")
+                chat_handler = None
+            
+            # Calculate GPU layers
+            n_gpu_layers = self._get_gpu_layers()
+            
+            # Load vision model with chat handler
+            vision_model = self.Llama(
+                model_path=model_path,
+                n_ctx=vision_config.get('max_tokens', 512) + 2048,  # Extra context for image embeddings
+                n_threads=self.threads,
+                n_gpu_layers=n_gpu_layers,
+                chat_handler=chat_handler,
+                verbose=False
+            )
+            
+            load_time = time.time() - start_time
+            logger.info(f"Vision model loaded in {load_time:.2f}s")
+            
+            # Read and encode image as base64 data URI
+            image_file = ImagePath(image_path)
+            if not image_file.exists():
+                vision_model.close()
+                return {'text': '', 'error': f'Image file not found: {image_path}'}
+            
+            # Determine MIME type
+            suffix = image_file.suffix.lower()
+            mime_types = {
+                '.jpg': 'image/jpeg',
+                '.jpeg': 'image/jpeg',
+                '.png': 'image/png',
+                '.gif': 'image/gif',
+                '.webp': 'image/webp',
+                '.bmp': 'image/bmp'
+            }
+            mime_type = mime_types.get(suffix, 'image/jpeg')
+            
+            with open(image_file, 'rb') as f:
+                image_data = base64.b64encode(f.read()).decode('utf-8')
+            
+            data_uri = f"data:{mime_type};base64,{image_data}"
+            
+            # Create chat message with image
+            messages = [
+                {
+                    "role": "user",
+                    "content": [
+                        {"type": "image_url", "image_url": {"url": data_uri}},
+                        {"type": "text", "text": prompt}
+                    ]
+                }
+            ]
+            
+            # Run inference
+            inference_start = time.time()
+            response = vision_model.create_chat_completion(
+                messages=messages,
+                max_tokens=max_tokens,
+                temperature=vision_config.get('temperature', 0.7)
+            )
+            inference_time = time.time() - inference_start
+            
+            # Extract text
+            text = response['choices'][0]['message']['content'] if response.get('choices') else ''
+            
+            # Clean up vision model
+            vision_model.close()
+            
+            total_time = time.time() - start_time
+            logger.info(f"Vision inference complete in {total_time:.2f}s (inference: {inference_time:.2f}s)")
+            
+            return {
+                'text': text,
+                'inference_time': inference_time,
+                'total_time': total_time,
+                'model': 'vision_llm'
+            }
+            
+        except Exception as e:
+            logger.error(f"Vision inference failed: {e}")
+            import traceback
+            traceback.print_exc()
+            return {
+                'text': '',
+                'error': str(e)
+            }
+    
+    def _download_mmproj_if_needed(self, config: Dict[str, Any]) -> Optional[str]:
+        """Download mmproj (multimodal projector) file from HuggingFace."""
+        repo_id = config.get('gguf_repo_id')
+        filename = config.get('mmproj_filename')
+        
+        if not repo_id or not filename:
+            # Fallback to local path if specified
+            if 'mmproj_path' in config:
+                mmproj_local = Path(config['mmproj_path'])
+                if mmproj_local.exists():
+                    return str(mmproj_local)
+            logger.error("No mmproj_filename or mmproj_path specified")
+            return None
+        
+        if hf_hub_download is None:
+            logger.error("huggingface_hub not installed. Cannot download mmproj.")
+            return None
+        
+        try:
+            target_dir = Path("models/gguf")
+            target_dir.mkdir(parents=True, exist_ok=True)
+            target_path = target_dir / filename
+            
+            # Check if exists locally
+            if target_path.exists():
+                logger.info(f"mmproj found locally: {target_path}")
+                return str(target_path)
+            
+            # Check HF cache
+            try:
+                cache_path = hf_hub_download(
+                    repo_id=repo_id,
+                    filename=filename,
+                    local_files_only=True
+                )
+                logger.info(f"mmproj found in cache. Copying to {target_path}...")
+                shutil.copy2(cache_path, target_path)
+                return str(target_path)
+            except Exception:
+                pass
+            
+            # Download
+            logger.info(f"Downloading mmproj {repo_id}/{filename} to {target_dir}...")
+            return hf_hub_download(
+                repo_id=repo_id,
+                filename=filename,
+                local_dir=str(target_dir),
+                local_dir_use_symlinks=False
+            )
+            
+        except Exception as e:
+            logger.error(f"Failed to download mmproj: {e}")
+            return None
     
     def get_embeddings(self, text: str) -> Optional[List[float]]:
         """

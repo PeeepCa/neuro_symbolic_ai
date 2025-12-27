@@ -1,5 +1,5 @@
 import { useState, useRef } from 'react';
-import { sendMessage, sendMessageStream, learn, search, listTools, readFile, listDirectory, performOCR, extractFileText } from '../services/api';
+import { sendMessage, sendMessageStream, learn, search, listTools, readFile, listDirectory, performOCR, extractFileText, describeImage } from '../services/api';
 
 export interface Message {
     id: string;
@@ -108,21 +108,57 @@ const ChatInput = ({ onSendMessage, onUpdateMessage, onModelDetected, isLoading,
         });
     };
 
-    const processFiles = async (): Promise<string> => {
+    /**
+     * Check if user message indicates text extraction intent (OCR path).
+     * Returns true for text extraction, false for image understanding (vision path).
+     */
+    const isTextExtractionIntent = (message: string): boolean => {
+        const textKeywords = [
+            'extract', 'read text', 'ocr', 'letters', 'words',
+            'what does it say', 'transcribe', 'text in', 'text from',
+            'read the', 'copy text', 'get text'
+        ];
+        const lowerMessage = message.toLowerCase();
+        return textKeywords.some(kw => lowerMessage.includes(kw));
+    };
+
+    const processFiles = async (userMessage: string): Promise<string> => {
         if (attachedFiles.length === 0) return '';
 
         setIsUploading(true);
         let fileContext = '';
+        const useOCR = isTextExtractionIntent(userMessage);
 
         try {
             for (const attached of attachedFiles) {
                 if (attached.type === 'image') {
-                    // OCR for images
-                    const ocrResult = await performOCR(attached.file);
-                    if (ocrResult.success && ocrResult.text) {
-                        fileContext += `\n\n📷 **Image: ${attached.file.name}**\nExtracted text:\n\`\`\`\n${ocrResult.text}\n\`\`\``;
+                    if (useOCR) {
+                        // Text extraction path: Use OCR
+                        const ocrResult = await performOCR(attached.file);
+                        if (ocrResult.success && ocrResult.text) {
+                            fileContext += `\n\n📷 **Image: ${attached.file.name}**\nExtracted text:\n\`\`\`\n${ocrResult.text}\n\`\`\``;
+                        } else {
+                            fileContext += `\n\n📷 **Image: ${attached.file.name}**\n(No text detected)`;
+                        }
                     } else {
-                        fileContext += `\n\n📷 **Image: ${attached.file.name}**\n(No text detected)`;
+                        // Image understanding path: Use vision model
+                        try {
+                            const visionResult = await describeImage(attached.file, userMessage);
+                            if (visionResult.success && visionResult.description) {
+                                fileContext += `\n\n📷 **Image: ${attached.file.name}**\nImage analysis:\n${visionResult.description}`;
+                            } else {
+                                fileContext += `\n\n📷 **Image: ${attached.file.name}**\n(Vision analysis failed: ${visionResult.error || 'Unknown error'})`;
+                            }
+                        } catch (visionError) {
+                            console.error('Vision model error:', visionError);
+                            // Fallback to OCR if vision fails
+                            const ocrResult = await performOCR(attached.file);
+                            if (ocrResult.success && ocrResult.text) {
+                                fileContext += `\n\n📷 **Image: ${attached.file.name}**\nExtracted text:\n\`\`\`\n${ocrResult.text}\n\`\`\``;
+                            } else {
+                                fileContext += `\n\n📷 **Image: ${attached.file.name}**\n(Could not analyze image)`;
+                            }
+                        }
                     }
                 } else {
                     // Extract text from documents (without ingesting to RAG)
@@ -367,7 +403,7 @@ const ChatInput = ({ onSendMessage, onUpdateMessage, onModelDetected, isLoading,
 
         if (attachedFiles.length > 0) {
             onSendMessage('system', `Processing ${attachedFiles.length} file(s)...`);
-            fileContext = await processFiles();
+            fileContext = await processFiles(userMessage);
         }
 
         // Build the full message with file context

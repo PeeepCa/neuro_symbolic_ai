@@ -557,6 +557,61 @@ async def classify_image(file: UploadFile = File(...), top_k: int = 5):
         raise HTTPException(status_code=500, detail=str(e))
 
 
+@app.post("/vision/describe")
+async def describe_image(
+    file: UploadFile = File(...),
+    prompt: str = Form(default="Describe what you see in this image in detail.")
+):
+    """
+    Describe an image using vision-language model (InternVL2).
+    
+    This endpoint uses a multimodal VLM to understand and describe
+    image content in natural language.
+    
+    Args:
+        file: Image file (JPEG, PNG, etc.)
+        prompt: Optional prompt to guide the description
+    
+    Returns:
+        Natural language description of the image
+    """
+    try:
+        logger.info(f"Vision describe request for: {file.filename}")
+        
+        # Save uploaded file temporarily
+        with tempfile.NamedTemporaryFile(delete=False, suffix=Path(file.filename).suffix) as tmp:
+            shutil.copyfileobj(file.file, tmp)
+            tmp_path = tmp.name
+        
+        # Get description from vision model
+        result = orchestrator.runtime.infer_vision(
+            image_path=tmp_path,
+            prompt=prompt,
+            max_tokens=512
+        )
+        
+        # Clean up
+        Path(tmp_path).unlink()
+        
+        if 'error' in result and result['error']:
+            return {
+                "success": False,
+                "description": "",
+                "error": result['error']
+            }
+        
+        return {
+            "success": True,
+            "description": result.get('text', ''),
+            "inference_time": result.get('inference_time'),
+            "total_time": result.get('total_time')
+        }
+    
+    except Exception as e:
+        logger.error(f"Error in vision describe endpoint: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
 @app.get("/stats")
 async def get_stats():
     """Get system statistics."""

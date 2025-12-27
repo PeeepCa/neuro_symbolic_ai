@@ -380,6 +380,42 @@ export const performOCR = async (file: File): Promise<OCRResponse> => {
     }
 };
 
+export interface VisionDescribeResponse {
+    success: boolean;
+    description: string;
+    inference_time?: number;
+    total_time?: number;
+    error?: string;
+}
+
+/**
+ * Describe an image using vision-language model (InternVL2).
+ * Use this for understanding image content (what's in the picture, describe, identify).
+ */
+export const describeImage = async (file: File, prompt?: string): Promise<VisionDescribeResponse> => {
+    try {
+        const formData = new FormData();
+        formData.append('file', file);
+        if (prompt) {
+            formData.append('prompt', prompt);
+        }
+
+        const response = await fetch(`${API_URL}/vision/describe`, {
+            method: 'POST',
+            body: formData,
+        });
+
+        if (!response.ok) {
+            throw new Error(`Error: ${response.statusText}`);
+        }
+
+        return await response.json();
+    } catch (error) {
+        console.error("Vision Describe API Error:", error);
+        throw error;
+    }
+};
+
 export interface ClearKBResponse {
     success: boolean;
     message?: string;
