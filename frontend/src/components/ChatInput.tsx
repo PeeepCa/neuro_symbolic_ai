@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { sendMessage, sendMessageStream, learn, search, listTools, readFile, listDirectory, performOCR, extractFileText, describeImage } from '../services/api';
 
 export interface Message {
@@ -61,7 +61,99 @@ const ChatInput = ({ onSendMessage, onUpdateMessage, onModelDetected, isLoading,
     const [input, setInput] = useState('');
     const [attachedFiles, setAttachedFiles] = useState<AttachedFile[]>([]);
     const [isUploading, setIsUploading] = useState(false);
+    const [showAttachMenu, setShowAttachMenu] = useState(false);
+    const [showCameraModal, setShowCameraModal] = useState(false);
+    const [cameraStream, setCameraStream] = useState<MediaStream | null>(null);
     const fileInputRef = useRef<HTMLInputElement>(null);
+    const videoRef = useRef<HTMLVideoElement>(null);
+    const canvasRef = useRef<HTMLCanvasElement>(null);
+    const menuRef = useRef<HTMLDivElement>(null);
+
+    // Close menu when clicking outside
+    useEffect(() => {
+        const handleClickOutside = (event: MouseEvent) => {
+            if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+                setShowAttachMenu(false);
+            }
+        };
+        document.addEventListener('mousedown', handleClickOutside);
+        return () => document.removeEventListener('mousedown', handleClickOutside);
+    }, []);
+
+    // Cleanup camera stream when modal closes
+    useEffect(() => {
+        if (!showCameraModal && cameraStream) {
+            cameraStream.getTracks().forEach(track => track.stop());
+            setCameraStream(null);
+        }
+    }, [showCameraModal, cameraStream]);
+
+    const startCamera = async () => {
+        console.log('Starting camera...');
+        setShowAttachMenu(false);
+
+        // Check if mediaDevices is available
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            console.error('Camera API not available');
+            alert('Camera is not supported in this browser/app.');
+            return;
+        }
+
+        try {
+            console.log('Requesting camera permission...');
+            // Use simpler constraints for better compatibility
+            const stream = await navigator.mediaDevices.getUserMedia({
+                video: true,
+                audio: false
+            });
+            console.log('Camera stream obtained:', stream);
+            setCameraStream(stream);
+            setShowCameraModal(true);
+
+            // Attach stream to video element after modal opens
+            setTimeout(() => {
+                console.log('Attaching stream to video element...');
+                if (videoRef.current) {
+                    videoRef.current.srcObject = stream;
+                    videoRef.current.play().catch(e => console.error('Video play error:', e));
+                } else {
+                    console.error('Video ref not available');
+                }
+            }, 200);
+        } catch (error: unknown) {
+            console.error('Failed to access camera:', error);
+            const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+            alert(`Could not access camera: ${errorMessage}\n\nPlease ensure camera permissions are granted in System Preferences > Privacy & Security > Camera.`);
+        }
+    };
+
+    const capturePhoto = () => {
+        if (!videoRef.current || !canvasRef.current) return;
+
+        const video = videoRef.current;
+        const canvas = canvasRef.current;
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+        canvas.toBlob((blob) => {
+            if (blob) {
+                const file = new File([blob], `photo_${Date.now()}.jpg`, { type: 'image/jpeg' });
+                const preview = URL.createObjectURL(blob);
+                setAttachedFiles(prev => [...prev, { file, preview, type: 'image' }]);
+            }
+            // Close modal and stop camera
+            setShowCameraModal(false);
+        }, 'image/jpeg', 0.9);
+    };
+
+    const closeCameraModal = () => {
+        setShowCameraModal(false);
+    };
 
     const isImageFile = (file: File): boolean => {
         return file.type.startsWith('image/');
@@ -535,19 +627,59 @@ const ChatInput = ({ onSendMessage, onUpdateMessage, onModelDetected, isLoading,
                     onChange={handleFileSelect}
                 />
 
-                {/* + Button */}
-                <button
-                    onClick={() => fileInputRef.current?.click()}
-                    disabled={isLoading || isUploading}
-                    className="absolute left-3 top-1/2 transform -translate-y-1/2 w-8 h-8 rounded-full flex items-center justify-center transition-all hover:scale-110 disabled:opacity-50"
-                    style={{
-                        backgroundColor: 'var(--accent-color, #3b82f6)',
-                        color: 'white'
-                    }}
-                    title="Attach files (images for OCR, documents to learn)"
-                >
-                    <span style={{ marginTop: '-2px', fontSize: '20px', fontWeight: 'bold' }}>+</span>
-                </button>
+                {/* Hidden canvas for photo capture */}
+                <canvas ref={canvasRef} className="hidden" />
+
+                {/* + Button with Dropdown Menu */}
+                <div ref={menuRef} className="absolute left-3 top-1/2 transform -translate-y-1/2">
+                    <button
+                        onClick={() => setShowAttachMenu(!showAttachMenu)}
+                        disabled={isLoading || isUploading}
+                        className="w-8 h-8 rounded-full flex items-center justify-center transition-all hover:scale-110 disabled:opacity-50"
+                        style={{
+                            backgroundColor: 'var(--accent-color, #3b82f6)',
+                            color: 'white'
+                        }}
+                        title="Attach files or take photo"
+                    >
+                        <span style={{ marginTop: '-2px', fontSize: '20px', fontWeight: 'bold' }}>+</span>
+                    </button>
+
+                    {/* Dropdown Menu */}
+                    {showAttachMenu && (
+                        <div
+                            className="absolute bottom-full left-0 mb-2 rounded-lg shadow-xl overflow-hidden"
+                            style={{
+                                backgroundColor: 'var(--bg-secondary, #1f2937)',
+                                border: '1px solid var(--border-color, #374151)',
+                                minWidth: '140px'
+                            }}
+                        >
+                            <button
+                                onClick={() => {
+                                    fileInputRef.current?.click();
+                                    setShowAttachMenu(false);
+                                }}
+                                className="w-full px-4 py-3 text-left flex items-center gap-3 transition-colors hover:bg-white/10"
+                                style={{ color: 'var(--text-primary, #f9fafb)' }}
+                            >
+                                <span className="text-lg">📄</span>
+                                <span className="font-medium">File</span>
+                            </button>
+                            <button
+                                onClick={startCamera}
+                                className="w-full px-4 py-3 text-left flex items-center gap-3 transition-colors hover:bg-white/10"
+                                style={{
+                                    color: 'var(--text-primary, #f9fafb)',
+                                    borderTop: '1px solid var(--border-color, #374151)'
+                                }}
+                            >
+                                <span className="text-lg">📷</span>
+                                <span className="font-medium">Photo</span>
+                            </button>
+                        </div>
+                    )}
+                </div>
 
                 <input
                     type="text"
@@ -577,6 +709,77 @@ const ChatInput = ({ onSendMessage, onUpdateMessage, onModelDetected, isLoading,
                     )}
                 </div>
             </div>
+
+            {/* Camera Modal */}
+            {showCameraModal && (
+                <div
+                    className="fixed inset-0 z-50 flex items-center justify-center"
+                    style={{ backgroundColor: 'rgba(0, 0, 0, 0.85)' }}
+                >
+                    <div
+                        className="relative rounded-2xl overflow-hidden shadow-2xl"
+                        style={{
+                            backgroundColor: 'var(--bg-secondary, #1f2937)',
+                            maxWidth: '90vw',
+                            maxHeight: '90vh'
+                        }}
+                    >
+                        {/* Header */}
+                        <div
+                            className="px-6 py-4 flex items-center justify-between"
+                            style={{ borderBottom: '1px solid var(--border-color, #374151)' }}
+                        >
+                            <h3
+                                className="text-lg font-semibold"
+                                style={{ color: 'var(--text-primary, #f9fafb)' }}
+                            >
+                                📷 Take Photo
+                            </h3>
+                            <button
+                                onClick={closeCameraModal}
+                                className="w-8 h-8 rounded-full flex items-center justify-center transition-colors hover:bg-white/10"
+                                style={{ color: 'var(--text-muted, #9ca3af)' }}
+                            >
+                                ✕
+                            </button>
+                        </div>
+
+                        {/* Video Preview */}
+                        <div className="p-4">
+                            <video
+                                ref={videoRef}
+                                autoPlay
+                                playsInline
+                                muted
+                                className="rounded-lg"
+                                style={{
+                                    maxWidth: '100%',
+                                    maxHeight: '60vh',
+                                    backgroundColor: '#000'
+                                }}
+                            />
+                        </div>
+
+                        {/* Capture Button */}
+                        <div
+                            className="px-6 py-4 flex justify-center"
+                            style={{ borderTop: '1px solid var(--border-color, #374151)' }}
+                        >
+                            <button
+                                onClick={capturePhoto}
+                                className="px-8 py-3 rounded-full font-semibold transition-all hover:scale-105 active:scale-95"
+                                style={{
+                                    backgroundColor: 'var(--accent-color, #3b82f6)',
+                                    color: 'white'
+                                }}
+                            >
+                                📸 Capture Photo
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
+
             <div className="text-center mt-4">
                 <p
                     className="text-[10px] font-mono tracking-widest uppercase"
