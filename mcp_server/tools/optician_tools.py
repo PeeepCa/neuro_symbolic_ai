@@ -249,6 +249,7 @@ def try_on_glasses(face_image_path: str, glasses_id: str = None, glasses_name: s
         # 1. Find the glasses image
         catalog = reader.get_catalog()
         selected_glasses = None
+
         
         # [NEW] Check for ordinal selection first if query is provided
         if query:

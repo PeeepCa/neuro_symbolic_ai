@@ -9329,3 +9329,297 @@ Please use the Async API instead.
 2026-01-04 18:12:02,946 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
 2026-01-04 18:12:02,946 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
 2026-01-04 18:12:08,211 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 5.27s
+2026-01-04 19:05:06,403 - [34mroot[0m - [32mINFO[0m - Logging system initialized
+2026-01-04 19:05:06,404 - [34m__main__[0m - [32mINFO[0m - Using configuration file: /Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/configs/runtime.yaml
+2026-01-04 19:05:06,404 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Hardware detected: HardwareInfo(platform=Darwin, cuda=False, mps=True, arc=False, intel_gpu=False, npu=False, cpu_count=8, memory_gb=8.0)
+2026-01-04 19:05:06,404 - [34mruntime.unified_inference[0m - [32mINFO[0m - Initializing unified inference API
+2026-01-04 19:05:06,404 - [34mruntime.unified_inference[0m - [32mINFO[0m - Hardware: HardwareInfo(platform=Darwin, cuda=False, mps=True, arc=False, intel_gpu=False, npu=False, cpu_count=8, memory_gb=8.0)
+2026-01-04 19:05:06,404 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Hardware detected: HardwareInfo(platform=Darwin, cuda=False, mps=True, arc=False, intel_gpu=False, npu=False, cpu_count=8, memory_gb=8.0)
+2026-01-04 19:05:06,404 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Detected Apple Silicon with Metal - using llama.cpp Metal runtime
+2026-01-04 19:05:06,405 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Applying Apple Silicon configuration
+2026-01-04 19:05:06,405 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Initializing llama.cpp runtime with Metal acceleration
+2026-01-04 19:05:06,436 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - llama-cpp-python imported successfully
+2026-01-04 19:05:06,437 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Initializing multi-model system for llama.cpp...
+2026-01-04 19:05:06,441 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loaded adapters config from configs/adapters.yaml
+2026-01-04 19:05:06,441 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading router model...
+2026-01-04 19:05:06,441 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/qwen2.5-0.5b-instruct-q4_k_m.gguf
+2026-01-04 19:05:07,130 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Multi-model initialized. Specialists: ['main', 'fallback', 'code', 'math', 'knowledge', 'summary', 'ocr', 'vision', 'vision_llm']
+2026-01-04 19:05:07,131 - [34mruntime.unified_inference[0m - [32mINFO[0m - Runtime initialized: llama.cpp
+2026-01-04 19:05:07,136 - [34morchestrator.adapter_manager[0m - [32mINFO[0m - Loaded 10 adapters from registry
+2026-01-04 19:05:07,136 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - Multi-model mode is enabled - router will be loaded automatically
+2026-01-04 19:05:07,136 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - Skipping base model loading
+2026-01-04 19:05:07,143 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - Auto-detected Apple Silicon, using MPS
+2026-01-04 19:05:07,143 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - EmbeddingService initialized
+2026-01-04 19:05:07,253 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - ChromaDB VectorStore initialized at knowledge_base/vectorstore
+2026-01-04 19:05:07,259 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - Collection loaded (0 vectors)
+2026-01-04 19:05:07,259 - [34mknowledge_base.ingest[0m - [32mINFO[0m - DocumentIngestion initialized
+2026-01-04 19:05:07,259 - [34mmcp_server.server[0m - [32mINFO[0m - Auto-discovering tools in mcp_server/tools
+2026-01-04 19:05:07,259 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: create_sqlite_table
+2026-01-04 19:05:07,259 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_sqlite_schema
+2026-01-04 19:05:07,259 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: insert_sqlite_data
+2026-01-04 19:05:07,260 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: query_sqlite
+2026-01-04 19:05:07,260 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded plugins from db_tools
+2026-01-04 19:05:07,294 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: download_file
+2026-01-04 19:05:07,294 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: fetch_webpage
+2026-01-04 19:05:07,294 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: http_get
+2026-01-04 19:05:07,294 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: http_post
+2026-01-04 19:05:07,294 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded plugins from http_tools
+2026-01-04 19:05:07,294 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: delete_file
+2026-01-04 19:05:07,294 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: list_directory
+2026-01-04 19:05:07,295 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: read_file
+2026-01-04 19:05:07,295 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: search_files
+2026-01-04 19:05:07,295 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: write_file
+2026-01-04 19:05:07,295 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded plugins from file_tools
+2026-01-04 19:05:07,295 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: convert_time
+2026-01-04 19:05:07,295 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_current_date
+2026-01-04 19:05:07,295 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_current_time
+2026-01-04 19:05:07,295 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_datetime
+2026-01-04 19:05:07,295 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded plugins from time_tools
+2026-01-04 19:05:07,422 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: analyze_user_face
+2026-01-04 19:05:07,422 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_glasses_recommendations
+2026-01-04 19:05:07,422 - [34mmcp_server.server[0m - [32mINFO[0m - Registered resource handler for scheme: optician
+2026-01-04 19:05:07,422 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: search_glasses_catalog
+2026-01-04 19:05:07,422 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: try_on_glasses
+2026-01-04 19:05:07,422 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded plugins from optician_tools
+2026-01-04 19:05:07,422 - [34mmcp_server.server[0m - [32mINFO[0m - MCPServer initialized with 21 tools
+2026-01-04 19:05:07,422 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - OrchestratorService initialized with adapter system
+2026-01-04 19:05:07,422 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - Auto-detected Apple Silicon, using MPS
+2026-01-04 19:05:07,422 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - EmbeddingService initialized
+2026-01-04 19:05:07,424 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - ChromaDB VectorStore initialized at knowledge_base/vectorstore
+2026-01-04 19:05:07,424 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - Collection loaded (0 vectors)
+2026-01-04 19:05:07,424 - [34mknowledge_base.ingest[0m - [32mINFO[0m - DocumentIngestion initialized
+2026-01-04 19:05:07,424 - [34m__main__[0m - [32mINFO[0m - Initializing OCR service...
+2026-01-04 19:05:07,424 - [34mmodel_services.ocr_service[0m - [32mINFO[0m - OCRService initialized (backend=easyocr, lang=en)
+2026-01-04 19:05:07,424 - [34m__main__[0m - [32mINFO[0m - OCR service backend: easyocr
+2026-01-04 19:05:07,424 - [34m__main__[0m - [32mINFO[0m - Pre-initializing EasyOCR reader...
+2026-01-04 19:05:07,424 - [34mmodel_services.ocr_service[0m - [32mINFO[0m - Initializing EasyOCR reader...
+2026-01-04 19:05:10,036 - [34mmodel_services.ocr_service[0m - [32mINFO[0m - EasyOCR reader initialized
+2026-01-04 19:05:10,037 - [34m__main__[0m - [32mINFO[0m - EasyOCR reader ready
+2026-01-04 19:05:10,037 - [34mmodel_services.vision_service[0m - [32mINFO[0m - Auto-detected Apple Silicon, using MPS
+2026-01-04 19:05:10,037 - [34mmodel_services.vision_service[0m - [32mINFO[0m - VisionService initialized
+2026-01-04 19:05:10,037 - [34m__main__[0m - [32mINFO[0m - FastAPI application initialized with config: /Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/configs/runtime.yaml
+2026-01-04 19:05:35,082 - [34m__main__[0m - [32mINFO[0m - File uploaded to: uploads/beacdd38-b76d-4462-96e1-e1613cc43915_6ca4baa2-02c6-4f93-a7e5-43cee86e281f_photo_1767466125211.jpg
+2026-01-04 19:05:35,086 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: 6ca4baa2-02c6-4f93-a7e5-43cee86e281f_photo_1767466125211.jpg
+2026-01-04 19:05:35,095 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 19:05:35,095 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 19:05:35,095 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 19:05:35,095 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 19:05:37,860 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 2.77s
+2026-01-04 19:05:41,874 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 6.79s (inference: 4.01s)
+2026-01-04 19:05:42,001 - [34m__main__[0m - [32mINFO[0m - Streaming chat request: What glasses fits my face?
+
+---
+**Attached Files:**
+
+[Image Uploaded: /Users/josefpokorny/Antigravit...
+2026-01-04 19:05:42,001 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - DEBUG: Extracted image_path: /Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/uploads/beacdd38-b76d-4462-96e1-e1613cc43915_6ca4baa2-02c6-4f93-a7e5-43cee86e281f_photo_1767466125211.jpg
+2026-01-04 19:05:42,002 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - DEBUG execute_stream: routing={'intent': 'tool_use', 'matched_rule': {'name': 'analyze_face', 'triggers': ['face shape', 'analyze face', 'what glasses fit', 'style advice', 'recommend glasses', 'glasses for me', 'spectacles'], 'model': 'optician_tools', 'action': 'analyze_user_face', 'parameters': {'image_path': None}, 'output_format': {'type': 'dict', 'key': 'recommendations', 'fallback_template': 'Face shape: {shape}\n\n{result}'}}, 'routing_decision': {'model': 'optician_tools', 'action': 'analyze_user_face', 'parameters': {'image_path': '/Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/uploads/beacdd38-b76d-4462-96e1-e1613cc43915_6ca4baa2-02c6-4f93-a7e5-43cee86e281f_photo_1767466125211.jpg'}}}
+2026-01-04 19:05:42,002 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - DEBUG _execute_single_step: model=optician_tools, action=analyze_user_face, params={'image_path': '/Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/uploads/beacdd38-b76d-4462-96e1-e1613cc43915_6ca4baa2-02c6-4f93-a7e5-43cee86e281f_photo_1767466125211.jpg'}
+2026-01-04 19:05:42,002 - [34mmcp_server.server[0m - [32mINFO[0m - Calling tool: analyze_user_face
+2026-01-04 19:05:42,392 - [34mmcp_server.optician.face_analyzer[0m - [32mINFO[0m - Analyzed face: shape=Oval, w/h=0.79, j/c=0.88
+2026-01-04 19:06:15,621 - [34m__main__[0m - [32mINFO[0m - Streaming chat request: Try on first ones...
+2026-01-04 19:06:15,621 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - DEBUG: Using persisted image_path: /Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/uploads/beacdd38-b76d-4462-96e1-e1613cc43915_6ca4baa2-02c6-4f93-a7e5-43cee86e281f_photo_1767466125211.jpg
+2026-01-04 19:06:15,622 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - DEBUG execute_stream: routing={'intent': 'tool_use', 'matched_rule': {'name': 'try_on', 'triggers': ['try on', 'virtual try on', 'put on', 'simulate glasses', 'try the', 'try these', 'wear', 'show me', 'first one', 'second one', 'third one'], 'model': 'optician_tools', 'action': 'try_on_glasses', 'parameters': {'query': None, 'face_image_path': None, 'glasses_id': None, 'glasses_name': None}, 'output_format': {'type': 'dict', 'key': 'markdown', 'header': "Here's your virtual try-on:\n\n", 'fallback_template': '{result}'}}, 'routing_decision': {'model': 'optician_tools', 'action': 'try_on_glasses', 'parameters': {'query': 'first ones', 'face_image_path': '/Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/uploads/beacdd38-b76d-4462-96e1-e1613cc43915_6ca4baa2-02c6-4f93-a7e5-43cee86e281f_photo_1767466125211.jpg', 'glasses_id': None, 'glasses_name': None}}}
+2026-01-04 19:06:15,623 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - DEBUG _execute_single_step: model=optician_tools, action=try_on_glasses, params={'query': 'first ones', 'face_image_path': '/Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/uploads/beacdd38-b76d-4462-96e1-e1613cc43915_6ca4baa2-02c6-4f93-a7e5-43cee86e281f_photo_1767466125211.jpg', 'glasses_id': None, 'glasses_name': None}
+2026-01-04 19:06:15,623 - [34mmcp_server.server[0m - [32mINFO[0m - Calling tool: try_on_glasses
+2026-01-04 19:06:15,657 - [34mmcp_server.tools.optician_tools[0m - [32mINFO[0m - Selected recommendation #1: Eyra EY2567 C4
+2026-01-04 19:06:15,688 - [34mmcp_server.optician.face_analyzer[0m - [32mINFO[0m - Analyzed face: shape=Oval, w/h=0.79, j/c=0.88
+2026-01-04 19:06:15,705 - [34mmcp_server.optician.virtual_tryon[0m - [33mWARNING[0m - Glasses image has no alpha channel. Attempting to add one.
+2026-01-04 19:06:15,742 - [34mmcp_server.optician.virtual_tryon[0m - [32mINFO[0m - Generated try-on image: mcp_server/optician/data/tryon_output/tryon_3ec1a7c7.jpg
+2026-01-04 19:06:46,578 - [34m__main__[0m - [32mINFO[0m - Streaming chat request: Second one now...
+2026-01-04 19:06:46,580 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - DEBUG: Using persisted image_path: /Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/uploads/beacdd38-b76d-4462-96e1-e1613cc43915_6ca4baa2-02c6-4f93-a7e5-43cee86e281f_photo_1767466125211.jpg
+2026-01-04 19:06:46,581 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - DEBUG execute_stream: routing={'intent': 'tool_use', 'matched_rule': {'name': 'try_on', 'triggers': ['try on', 'virtual try on', 'put on', 'simulate glasses', 'try the', 'try these', 'wear', 'show me', 'first one', 'second one', 'third one'], 'model': 'optician_tools', 'action': 'try_on_glasses', 'parameters': {'query': None, 'face_image_path': None, 'glasses_id': None, 'glasses_name': None}, 'output_format': {'type': 'dict', 'key': 'markdown', 'header': "Here's your virtual try-on:\n\n", 'fallback_template': '{result}'}}, 'routing_decision': {'model': 'optician_tools', 'action': 'try_on_glasses', 'parameters': {'query': 'now', 'face_image_path': '/Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/uploads/beacdd38-b76d-4462-96e1-e1613cc43915_6ca4baa2-02c6-4f93-a7e5-43cee86e281f_photo_1767466125211.jpg', 'glasses_id': None, 'glasses_name': None}}}
+2026-01-04 19:06:46,583 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - DEBUG _execute_single_step: model=optician_tools, action=try_on_glasses, params={'query': 'now', 'face_image_path': '/Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/uploads/beacdd38-b76d-4462-96e1-e1613cc43915_6ca4baa2-02c6-4f93-a7e5-43cee86e281f_photo_1767466125211.jpg', 'glasses_id': None, 'glasses_name': None}
+2026-01-04 19:06:46,584 - [34mmcp_server.server[0m - [32mINFO[0m - Calling tool: try_on_glasses
+2026-01-04 19:06:46,628 - [34mmcp_server.optician.face_analyzer[0m - [32mINFO[0m - Analyzed face: shape=Oval, w/h=0.79, j/c=0.88
+2026-01-04 19:06:46,632 - [34mmcp_server.optician.virtual_tryon[0m - [33mWARNING[0m - Glasses image has no alpha channel. Attempting to add one.
+2026-01-04 19:06:46,655 - [34mmcp_server.optician.virtual_tryon[0m - [32mINFO[0m - Generated try-on image: mcp_server/optician/data/tryon_output/tryon_7fcbec27.jpg
+2026-01-04 19:06:54,389 - [34m__main__[0m - [32mINFO[0m - Streaming chat request: Third ones...
+2026-01-04 19:06:54,389 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - DEBUG: Using persisted image_path: /Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/uploads/beacdd38-b76d-4462-96e1-e1613cc43915_6ca4baa2-02c6-4f93-a7e5-43cee86e281f_photo_1767466125211.jpg
+2026-01-04 19:06:54,390 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - DEBUG _fallback_routing: query_lower=third ones...
+2026-01-04 19:06:54,390 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - DEBUG execute_stream: routing={'intent': 'greeting', 'routing_decision': {'model': 'orchestrator', 'action': 'chat', 'parameters': {}}}
+2026-01-04 19:06:54,909 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading specialist model: main
+2026-01-04 19:06:54,910 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/qwen2.5-1.5b-instruct-q4_k_m.gguf
+2026-01-04 19:06:57,489 - [34mmcp_server.tools.optician_tools[0m - [31mERROR[0m - Error serving resource optician://tryon/tryon_3c64e315.jpg: Resource not found: optician://tryon/tryon_3c64e315.jpg
+2026-01-04 19:06:57,490 - [34m__main__[0m - [31mERROR[0m - Error serving resource optician://tryon/tryon_3c64e315.jpg: Resource not found: optician://tryon/tryon_3c64e315.jpg
+2026-01-04 19:07:08,732 - [34m__main__[0m - [32mINFO[0m - Streaming chat request: Third ones...
+2026-01-04 19:07:08,733 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - DEBUG: Using persisted image_path: /Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/uploads/beacdd38-b76d-4462-96e1-e1613cc43915_6ca4baa2-02c6-4f93-a7e5-43cee86e281f_photo_1767466125211.jpg
+2026-01-04 19:07:08,733 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - DEBUG _fallback_routing: query_lower=third ones...
+2026-01-04 19:07:08,734 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - DEBUG execute_stream: routing={'intent': 'greeting', 'routing_decision': {'model': 'orchestrator', 'action': 'chat', 'parameters': {}}}
+2026-01-04 19:07:10,036 - [34mmcp_server.tools.optician_tools[0m - [31mERROR[0m - Error serving resource optician://tryon/tryon_3c64e315.jpg: Resource not found: optician://tryon/tryon_3c64e315.jpg
+2026-01-04 19:07:10,036 - [34m__main__[0m - [31mERROR[0m - Error serving resource optician://tryon/tryon_3c64e315.jpg: Resource not found: optician://tryon/tryon_3c64e315.jpg
+2026-01-04 19:07:15,759 - [34m__main__[0m - [32mINFO[0m - Streaming chat request: Fourth ones...
+2026-01-04 19:07:15,760 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - DEBUG: Using persisted image_path: /Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/uploads/beacdd38-b76d-4462-96e1-e1613cc43915_6ca4baa2-02c6-4f93-a7e5-43cee86e281f_photo_1767466125211.jpg
+2026-01-04 19:07:15,851 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading specialist model: code
+2026-01-04 19:07:15,892 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf
+2026-01-04 19:07:17,608 - [34morchestrator.adapter_selector[0m - [32mINFO[0m - Router response: 'none'
+2026-01-04 19:07:17,609 - [34morchestrator.adapter_selector[0m - [32mINFO[0m - Selected adapter 'None' with confidence 0.80
+2026-01-04 19:07:17,609 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - DEBUG _fallback_routing: query_lower=fourth ones...
+2026-01-04 19:07:17,609 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - Fallback routing decision: model=orchestrator, action=chat
+2026-01-04 19:07:17,609 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - DEBUG execute_stream: routing={'intent': 'conversation', 'routing_decision': {'model': 'orchestrator', 'action': 'chat', 'parameters': {}}}
+2026-01-04 19:07:17,674 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading specialist model: main
+2026-01-04 19:07:17,694 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/qwen2.5-1.5b-instruct-q4_k_m.gguf
+2026-01-04 19:09:20,745 - [34m__main__[0m - [32mINFO[0m - Streaming chat request: Try on these Eyra EY2570 C1...
+2026-01-04 19:09:20,748 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - DEBUG: Using persisted image_path: /Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/uploads/beacdd38-b76d-4462-96e1-e1613cc43915_6ca4baa2-02c6-4f93-a7e5-43cee86e281f_photo_1767466125211.jpg
+2026-01-04 19:09:20,749 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - DEBUG execute_stream: routing={'intent': 'tool_use', 'matched_rule': {'name': 'try_on', 'triggers': ['try on', 'virtual try on', 'put on', 'simulate glasses', 'try the', 'try these', 'wear', 'show me', 'first one', 'second one', 'third one'], 'model': 'optician_tools', 'action': 'try_on_glasses', 'parameters': {'query': None, 'face_image_path': None, 'glasses_id': None, 'glasses_name': None}, 'output_format': {'type': 'dict', 'key': 'markdown', 'header': "Here's your virtual try-on:\n\n", 'fallback_template': '{result}'}}, 'routing_decision': {'model': 'optician_tools', 'action': 'try_on_glasses', 'parameters': {'query': 'these eyra ey2570 c1', 'face_image_path': '/Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/uploads/beacdd38-b76d-4462-96e1-e1613cc43915_6ca4baa2-02c6-4f93-a7e5-43cee86e281f_photo_1767466125211.jpg', 'glasses_id': None, 'glasses_name': None}}}
+2026-01-04 19:09:20,749 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - DEBUG _execute_single_step: model=optician_tools, action=try_on_glasses, params={'query': 'these eyra ey2570 c1', 'face_image_path': '/Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/uploads/beacdd38-b76d-4462-96e1-e1613cc43915_6ca4baa2-02c6-4f93-a7e5-43cee86e281f_photo_1767466125211.jpg', 'glasses_id': None, 'glasses_name': None}
+2026-01-04 19:09:20,749 - [34mmcp_server.server[0m - [32mINFO[0m - Calling tool: try_on_glasses
+2026-01-04 19:09:20,842 - [34mmcp_server.optician.face_analyzer[0m - [32mINFO[0m - Analyzed face: shape=Oval, w/h=0.79, j/c=0.88
+2026-01-04 19:09:20,854 - [34mmcp_server.optician.virtual_tryon[0m - [33mWARNING[0m - Glasses image has no alpha channel. Attempting to add one.
+2026-01-04 19:09:20,886 - [34mmcp_server.optician.virtual_tryon[0m - [32mINFO[0m - Generated try-on image: mcp_server/optician/data/tryon_output/tryon_0a8521eb.jpg
+2026-01-04 19:12:25,403 - [34m__main__[0m - [32mINFO[0m - Shutting down - cleaning up models...
+2026-01-04 19:12:25,405 - [34m__main__[0m - [32mINFO[0m - Cleanup completed successfully
+2026-01-04 20:32:07,265 - [34mroot[0m - [32mINFO[0m - Logging system initialized
+2026-01-04 20:32:07,266 - [34m__main__[0m - [32mINFO[0m - Using configuration file: /Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/configs/runtime.yaml
+2026-01-04 20:32:07,266 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Hardware detected: HardwareInfo(platform=Darwin, cuda=False, mps=True, arc=False, intel_gpu=False, npu=False, cpu_count=8, memory_gb=8.0)
+2026-01-04 20:32:07,266 - [34mruntime.unified_inference[0m - [32mINFO[0m - Initializing unified inference API
+2026-01-04 20:32:07,266 - [34mruntime.unified_inference[0m - [32mINFO[0m - Hardware: HardwareInfo(platform=Darwin, cuda=False, mps=True, arc=False, intel_gpu=False, npu=False, cpu_count=8, memory_gb=8.0)
+2026-01-04 20:32:07,266 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Hardware detected: HardwareInfo(platform=Darwin, cuda=False, mps=True, arc=False, intel_gpu=False, npu=False, cpu_count=8, memory_gb=8.0)
+2026-01-04 20:32:07,266 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Detected Apple Silicon with Metal - using llama.cpp Metal runtime
+2026-01-04 20:32:07,267 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Applying Apple Silicon configuration
+2026-01-04 20:32:07,267 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Initializing llama.cpp runtime with Metal acceleration
+2026-01-04 20:32:07,301 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - llama-cpp-python imported successfully
+2026-01-04 20:32:07,301 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Initializing multi-model system for llama.cpp...
+2026-01-04 20:32:07,305 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loaded adapters config from configs/adapters.yaml
+2026-01-04 20:32:07,305 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading router model...
+2026-01-04 20:32:07,306 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/qwen2.5-0.5b-instruct-q4_k_m.gguf
+2026-01-04 20:32:08,022 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Multi-model initialized. Specialists: ['main', 'fallback', 'code', 'math', 'knowledge', 'summary', 'ocr', 'vision', 'vision_llm']
+2026-01-04 20:32:08,022 - [34mruntime.unified_inference[0m - [32mINFO[0m - Runtime initialized: llama.cpp
+2026-01-04 20:32:08,027 - [34morchestrator.adapter_manager[0m - [32mINFO[0m - Loaded 10 adapters from registry
+2026-01-04 20:32:08,027 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - Multi-model mode is enabled - router will be loaded automatically
+2026-01-04 20:32:08,027 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - Skipping base model loading
+2026-01-04 20:32:08,034 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - Auto-detected Apple Silicon, using MPS
+2026-01-04 20:32:08,034 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - EmbeddingService initialized
+2026-01-04 20:32:08,142 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - ChromaDB VectorStore initialized at knowledge_base/vectorstore
+2026-01-04 20:32:08,147 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - Collection loaded (0 vectors)
+2026-01-04 20:32:08,147 - [34mknowledge_base.ingest[0m - [32mINFO[0m - DocumentIngestion initialized
+2026-01-04 20:32:08,147 - [34mmcp_server.server[0m - [32mINFO[0m - Auto-discovering tools in mcp_server/tools
+2026-01-04 20:32:08,148 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: create_sqlite_table
+2026-01-04 20:32:08,148 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_sqlite_schema
+2026-01-04 20:32:08,148 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: insert_sqlite_data
+2026-01-04 20:32:08,148 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: query_sqlite
+2026-01-04 20:32:08,148 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded plugins from db_tools
+2026-01-04 20:32:08,178 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: download_file
+2026-01-04 20:32:08,179 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: fetch_webpage
+2026-01-04 20:32:08,179 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: http_get
+2026-01-04 20:32:08,179 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: http_post
+2026-01-04 20:32:08,179 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded plugins from http_tools
+2026-01-04 20:32:08,179 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: delete_file
+2026-01-04 20:32:08,179 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: list_directory
+2026-01-04 20:32:08,179 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: read_file
+2026-01-04 20:32:08,179 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: search_files
+2026-01-04 20:32:08,179 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: write_file
+2026-01-04 20:32:08,179 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded plugins from file_tools
+2026-01-04 20:32:08,180 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: convert_time
+2026-01-04 20:32:08,180 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_current_date
+2026-01-04 20:32:08,180 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_current_time
+2026-01-04 20:32:08,180 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_datetime
+2026-01-04 20:32:08,180 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded plugins from time_tools
+2026-01-04 20:32:08,301 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: analyze_user_face
+2026-01-04 20:32:08,301 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_glasses_recommendations
+2026-01-04 20:32:08,301 - [34mmcp_server.server[0m - [32mINFO[0m - Registered resource handler for scheme: optician
+2026-01-04 20:32:08,301 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: search_glasses_catalog
+2026-01-04 20:32:08,301 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: try_on_glasses
+2026-01-04 20:32:08,301 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded plugins from optician_tools
+2026-01-04 20:32:08,301 - [34mmcp_server.server[0m - [32mINFO[0m - MCPServer initialized with 21 tools
+2026-01-04 20:32:08,301 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - OrchestratorService initialized with adapter system
+2026-01-04 20:32:08,301 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - Auto-detected Apple Silicon, using MPS
+2026-01-04 20:32:08,301 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - EmbeddingService initialized
+2026-01-04 20:32:08,302 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - ChromaDB VectorStore initialized at knowledge_base/vectorstore
+2026-01-04 20:32:08,303 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - Collection loaded (0 vectors)
+2026-01-04 20:32:08,303 - [34mknowledge_base.ingest[0m - [32mINFO[0m - DocumentIngestion initialized
+2026-01-04 20:32:08,303 - [34m__main__[0m - [32mINFO[0m - Initializing OCR service...
+2026-01-04 20:32:08,303 - [34mmodel_services.ocr_service[0m - [32mINFO[0m - OCRService initialized (backend=easyocr, lang=en)
+2026-01-04 20:32:08,303 - [34m__main__[0m - [32mINFO[0m - OCR service backend: easyocr
+2026-01-04 20:32:08,303 - [34m__main__[0m - [32mINFO[0m - Pre-initializing EasyOCR reader...
+2026-01-04 20:32:08,303 - [34mmodel_services.ocr_service[0m - [32mINFO[0m - Initializing EasyOCR reader...
+2026-01-04 20:32:10,724 - [34mmodel_services.ocr_service[0m - [32mINFO[0m - EasyOCR reader initialized
+2026-01-04 20:32:10,725 - [34m__main__[0m - [32mINFO[0m - EasyOCR reader ready
+2026-01-04 20:32:10,725 - [34mmodel_services.vision_service[0m - [32mINFO[0m - Auto-detected Apple Silicon, using MPS
+2026-01-04 20:32:10,725 - [34mmodel_services.vision_service[0m - [32mINFO[0m - VisionService initialized
+2026-01-04 20:32:10,725 - [34m__main__[0m - [32mINFO[0m - FastAPI application initialized with config: /Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/configs/runtime.yaml
+2026-01-04 20:32:36,515 - [34m__main__[0m - [32mINFO[0m - File uploaded to: uploads/89a9d4f5-d0d2-4081-b5fb-b310519366ec_photo_1767555153790.jpg
+2026-01-04 20:32:36,520 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: photo_1767555153790.jpg
+2026-01-04 20:32:36,528 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 20:32:36,529 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 20:32:36,529 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 20:32:36,529 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 20:32:39,689 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 3.17s
+2026-01-04 20:32:44,544 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 8.02s (inference: 4.85s)
+2026-01-04 20:32:44,679 - [34m__main__[0m - [32mINFO[0m - Streaming chat request: What glasses fits my face?
+
+---
+**Attached Files:**
+
+[Image Uploaded: /Users/josefpokorny/Antigravit...
+2026-01-04 20:32:44,679 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - DEBUG: Extracted image_path: /Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/uploads/89a9d4f5-d0d2-4081-b5fb-b310519366ec_photo_1767555153790.jpg
+2026-01-04 20:32:44,680 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - DEBUG execute_stream: routing={'intent': 'tool_use', 'matched_rule': {'name': 'analyze_face', 'triggers': ['face shape', 'analyze face', 'what glasses fit', 'style advice', 'recommend glasses', 'glasses for me', 'spectacles'], 'model': 'optician_tools', 'action': 'analyze_user_face', 'parameters': {'image_path': None}, 'output_format': {'type': 'dict', 'key': 'recommendations', 'fallback_template': 'Face shape: {shape}\n\n{result}'}}, 'routing_decision': {'model': 'optician_tools', 'action': 'analyze_user_face', 'parameters': {'image_path': '/Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/uploads/89a9d4f5-d0d2-4081-b5fb-b310519366ec_photo_1767555153790.jpg'}}}
+2026-01-04 20:32:44,681 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - DEBUG _execute_single_step: model=optician_tools, action=analyze_user_face, params={'image_path': '/Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/uploads/89a9d4f5-d0d2-4081-b5fb-b310519366ec_photo_1767555153790.jpg'}
+2026-01-04 20:32:44,681 - [34mmcp_server.server[0m - [32mINFO[0m - Calling tool: analyze_user_face
+2026-01-04 20:32:45,020 - [34mmcp_server.optician.face_analyzer[0m - [32mINFO[0m - Analyzed face: shape=Oval, w/h=0.78, j/c=0.87
+2026-01-04 20:33:01,983 - [34m__main__[0m - [32mINFO[0m - Streaming chat request: Try on first one...
+2026-01-04 20:33:01,984 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - DEBUG: Using persisted image_path: /Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/uploads/89a9d4f5-d0d2-4081-b5fb-b310519366ec_photo_1767555153790.jpg
+2026-01-04 20:33:01,984 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - DEBUG execute_stream: routing={'intent': 'tool_use', 'matched_rule': {'name': 'try_on', 'triggers': ['try on', 'virtual try on', 'put on', 'simulate glasses', 'try the', 'try these', 'wear', 'show me', 'first one', 'second one', 'third one'], 'model': 'optician_tools', 'action': 'try_on_glasses', 'parameters': {'query': None, 'face_image_path': None, 'glasses_id': None, 'glasses_name': None}, 'output_format': {'type': 'dict', 'key': 'markdown', 'header': "Here's your virtual try-on:\n\n", 'fallback_template': '{result}'}}, 'routing_decision': {'model': 'optician_tools', 'action': 'try_on_glasses', 'parameters': {'query': 'first one', 'face_image_path': '/Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/uploads/89a9d4f5-d0d2-4081-b5fb-b310519366ec_photo_1767555153790.jpg', 'glasses_id': None, 'glasses_name': None}}}
+2026-01-04 20:33:01,984 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - DEBUG _execute_single_step: model=optician_tools, action=try_on_glasses, params={'query': 'first one', 'face_image_path': '/Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/uploads/89a9d4f5-d0d2-4081-b5fb-b310519366ec_photo_1767555153790.jpg', 'glasses_id': None, 'glasses_name': None}
+2026-01-04 20:33:01,984 - [34mmcp_server.server[0m - [32mINFO[0m - Calling tool: try_on_glasses
+2026-01-04 20:33:01,992 - [34mmcp_server.tools.optician_tools[0m - [32mINFO[0m - TRY_ON DEBUG: query='first one', history=5
+2026-01-04 20:33:01,992 - [34mmcp_server.tools.optician_tools[0m - [32mINFO[0m - Selected recommendation #1: Eyra EY2567 C4
+2026-01-04 20:33:02,011 - [34mmcp_server.optician.face_analyzer[0m - [32mINFO[0m - Analyzed face: shape=Oval, w/h=0.78, j/c=0.87
+2026-01-04 20:33:02,040 - [34mmcp_server.optician.virtual_tryon[0m - [33mWARNING[0m - Glasses image has no alpha channel. Attempting to add one.
+2026-01-04 20:33:02,080 - [34mmcp_server.optician.virtual_tryon[0m - [32mINFO[0m - Generated try-on image: mcp_server/optician/data/tryon_output/tryon_066bb6c7.jpg
+2026-01-04 20:33:10,098 - [34m__main__[0m - [32mINFO[0m - Streaming chat request: Try on second one...
+2026-01-04 20:33:10,098 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - DEBUG: Using persisted image_path: /Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/uploads/89a9d4f5-d0d2-4081-b5fb-b310519366ec_photo_1767555153790.jpg
+2026-01-04 20:33:10,099 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - DEBUG execute_stream: routing={'intent': 'tool_use', 'matched_rule': {'name': 'try_on', 'triggers': ['try on', 'virtual try on', 'put on', 'simulate glasses', 'try the', 'try these', 'wear', 'show me', 'first one', 'second one', 'third one'], 'model': 'optician_tools', 'action': 'try_on_glasses', 'parameters': {'query': None, 'face_image_path': None, 'glasses_id': None, 'glasses_name': None}, 'output_format': {'type': 'dict', 'key': 'markdown', 'header': "Here's your virtual try-on:\n\n", 'fallback_template': '{result}'}}, 'routing_decision': {'model': 'optician_tools', 'action': 'try_on_glasses', 'parameters': {'query': 'second one', 'face_image_path': '/Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/uploads/89a9d4f5-d0d2-4081-b5fb-b310519366ec_photo_1767555153790.jpg', 'glasses_id': None, 'glasses_name': None}}}
+2026-01-04 20:33:10,099 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - DEBUG _execute_single_step: model=optician_tools, action=try_on_glasses, params={'query': 'second one', 'face_image_path': '/Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/uploads/89a9d4f5-d0d2-4081-b5fb-b310519366ec_photo_1767555153790.jpg', 'glasses_id': None, 'glasses_name': None}
+2026-01-04 20:33:10,099 - [34mmcp_server.server[0m - [32mINFO[0m - Calling tool: try_on_glasses
+2026-01-04 20:33:10,126 - [34mmcp_server.tools.optician_tools[0m - [32mINFO[0m - TRY_ON DEBUG: query='second one', history=5
+2026-01-04 20:33:10,126 - [34mmcp_server.tools.optician_tools[0m - [32mINFO[0m - Selected recommendation #2: Eyra EY2569 C4
+2026-01-04 20:33:10,155 - [34mmcp_server.optician.face_analyzer[0m - [32mINFO[0m - Analyzed face: shape=Oval, w/h=0.78, j/c=0.87
+2026-01-04 20:33:10,160 - [34mmcp_server.optician.virtual_tryon[0m - [33mWARNING[0m - Glasses image has no alpha channel. Attempting to add one.
+2026-01-04 20:33:10,180 - [34mmcp_server.optician.virtual_tryon[0m - [32mINFO[0m - Generated try-on image: mcp_server/optician/data/tryon_output/tryon_67429e11.jpg
+2026-01-04 20:33:17,047 - [34m__main__[0m - [32mINFO[0m - Streaming chat request: Try on third one...
+2026-01-04 20:33:17,047 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - DEBUG: Using persisted image_path: /Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/uploads/89a9d4f5-d0d2-4081-b5fb-b310519366ec_photo_1767555153790.jpg
+2026-01-04 20:33:17,048 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - DEBUG execute_stream: routing={'intent': 'tool_use', 'matched_rule': {'name': 'try_on', 'triggers': ['try on', 'virtual try on', 'put on', 'simulate glasses', 'try the', 'try these', 'wear', 'show me', 'first one', 'second one', 'third one'], 'model': 'optician_tools', 'action': 'try_on_glasses', 'parameters': {'query': None, 'face_image_path': None, 'glasses_id': None, 'glasses_name': None}, 'output_format': {'type': 'dict', 'key': 'markdown', 'header': "Here's your virtual try-on:\n\n", 'fallback_template': '{result}'}}, 'routing_decision': {'model': 'optician_tools', 'action': 'try_on_glasses', 'parameters': {'query': 'third one', 'face_image_path': '/Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/uploads/89a9d4f5-d0d2-4081-b5fb-b310519366ec_photo_1767555153790.jpg', 'glasses_id': None, 'glasses_name': None}}}
+2026-01-04 20:33:17,049 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - DEBUG _execute_single_step: model=optician_tools, action=try_on_glasses, params={'query': 'third one', 'face_image_path': '/Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/uploads/89a9d4f5-d0d2-4081-b5fb-b310519366ec_photo_1767555153790.jpg', 'glasses_id': None, 'glasses_name': None}
+2026-01-04 20:33:17,049 - [34mmcp_server.server[0m - [32mINFO[0m - Calling tool: try_on_glasses
+2026-01-04 20:33:17,060 - [34mmcp_server.tools.optician_tools[0m - [32mINFO[0m - TRY_ON DEBUG: query='third one', history=5
+2026-01-04 20:33:17,061 - [34mmcp_server.tools.optician_tools[0m - [32mINFO[0m - Selected recommendation #3: Eyra EY2570 C1
+2026-01-04 20:33:17,086 - [34mmcp_server.optician.face_analyzer[0m - [32mINFO[0m - Analyzed face: shape=Oval, w/h=0.78, j/c=0.87
+2026-01-04 20:33:17,091 - [34mmcp_server.optician.virtual_tryon[0m - [33mWARNING[0m - Glasses image has no alpha channel. Attempting to add one.
+2026-01-04 20:33:17,115 - [34mmcp_server.optician.virtual_tryon[0m - [32mINFO[0m - Generated try-on image: mcp_server/optician/data/tryon_output/tryon_ebe42370.jpg
+2026-01-04 20:33:25,032 - [34m__main__[0m - [32mINFO[0m - Streaming chat request: Try on fifth one...
+2026-01-04 20:33:25,032 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - DEBUG: Using persisted image_path: /Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/uploads/89a9d4f5-d0d2-4081-b5fb-b310519366ec_photo_1767555153790.jpg
+2026-01-04 20:33:25,032 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - DEBUG execute_stream: routing={'intent': 'tool_use', 'matched_rule': {'name': 'try_on', 'triggers': ['try on', 'virtual try on', 'put on', 'simulate glasses', 'try the', 'try these', 'wear', 'show me', 'first one', 'second one', 'third one'], 'model': 'optician_tools', 'action': 'try_on_glasses', 'parameters': {'query': None, 'face_image_path': None, 'glasses_id': None, 'glasses_name': None}, 'output_format': {'type': 'dict', 'key': 'markdown', 'header': "Here's your virtual try-on:\n\n", 'fallback_template': '{result}'}}, 'routing_decision': {'model': 'optician_tools', 'action': 'try_on_glasses', 'parameters': {'query': 'fifth one', 'face_image_path': '/Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/uploads/89a9d4f5-d0d2-4081-b5fb-b310519366ec_photo_1767555153790.jpg', 'glasses_id': None, 'glasses_name': None}}}
+2026-01-04 20:33:25,033 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - DEBUG _execute_single_step: model=optician_tools, action=try_on_glasses, params={'query': 'fifth one', 'face_image_path': '/Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/uploads/89a9d4f5-d0d2-4081-b5fb-b310519366ec_photo_1767555153790.jpg', 'glasses_id': None, 'glasses_name': None}
+2026-01-04 20:33:25,033 - [34mmcp_server.server[0m - [32mINFO[0m - Calling tool: try_on_glasses
+2026-01-04 20:33:25,045 - [34mmcp_server.tools.optician_tools[0m - [32mINFO[0m - TRY_ON DEBUG: query='fifth one', history=5
+2026-01-04 20:33:25,045 - [34mmcp_server.tools.optician_tools[0m - [32mINFO[0m - Selected recommendation #5: Eyra EY2571 C4
+2026-01-04 20:33:25,064 - [34mmcp_server.optician.face_analyzer[0m - [32mINFO[0m - Analyzed face: shape=Oval, w/h=0.78, j/c=0.87
+2026-01-04 20:33:25,069 - [34mmcp_server.optician.virtual_tryon[0m - [33mWARNING[0m - Glasses image has no alpha channel. Attempting to add one.
+2026-01-04 20:33:25,092 - [34mmcp_server.optician.virtual_tryon[0m - [32mINFO[0m - Generated try-on image: mcp_server/optician/data/tryon_output/tryon_c305a7e9.jpg
+2026-01-04 20:33:53,146 - [34m__main__[0m - [32mINFO[0m - Streaming chat request: Try on fourth one...
+2026-01-04 20:33:53,147 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - DEBUG: Using persisted image_path: /Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/uploads/89a9d4f5-d0d2-4081-b5fb-b310519366ec_photo_1767555153790.jpg
+2026-01-04 20:33:53,147 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - DEBUG execute_stream: routing={'intent': 'tool_use', 'matched_rule': {'name': 'try_on', 'triggers': ['try on', 'virtual try on', 'put on', 'simulate glasses', 'try the', 'try these', 'wear', 'show me', 'first one', 'second one', 'third one'], 'model': 'optician_tools', 'action': 'try_on_glasses', 'parameters': {'query': None, 'face_image_path': None, 'glasses_id': None, 'glasses_name': None}, 'output_format': {'type': 'dict', 'key': 'markdown', 'header': "Here's your virtual try-on:\n\n", 'fallback_template': '{result}'}}, 'routing_decision': {'model': 'optician_tools', 'action': 'try_on_glasses', 'parameters': {'query': 'fourth one', 'face_image_path': '/Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/uploads/89a9d4f5-d0d2-4081-b5fb-b310519366ec_photo_1767555153790.jpg', 'glasses_id': None, 'glasses_name': None}}}
+2026-01-04 20:33:53,147 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - DEBUG _execute_single_step: model=optician_tools, action=try_on_glasses, params={'query': 'fourth one', 'face_image_path': '/Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/uploads/89a9d4f5-d0d2-4081-b5fb-b310519366ec_photo_1767555153790.jpg', 'glasses_id': None, 'glasses_name': None}
+2026-01-04 20:33:53,147 - [34mmcp_server.server[0m - [32mINFO[0m - Calling tool: try_on_glasses
+2026-01-04 20:33:53,163 - [34mmcp_server.tools.optician_tools[0m - [32mINFO[0m - TRY_ON DEBUG: query='fourth one', history=5
+2026-01-04 20:33:53,163 - [34mmcp_server.tools.optician_tools[0m - [32mINFO[0m - Selected recommendation #4: Eyra EY2571 C2
+2026-01-04 20:33:53,183 - [34mmcp_server.optician.face_analyzer[0m - [32mINFO[0m - Analyzed face: shape=Oval, w/h=0.78, j/c=0.87
+2026-01-04 20:33:53,187 - [34mmcp_server.optician.virtual_tryon[0m - [33mWARNING[0m - Glasses image has no alpha channel. Attempting to add one.
+2026-01-04 20:33:53,210 - [34mmcp_server.optician.virtual_tryon[0m - [32mINFO[0m - Generated try-on image: mcp_server/optician/data/tryon_output/tryon_085a999a.jpg
+2026-01-04 20:36:13,331 - [34m__main__[0m - [32mINFO[0m - Streaming chat request: Create a Python function that implements a binary search algorithm with proper error handling and ty...
+2026-01-04 20:36:13,332 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - DEBUG: Using persisted image_path: /Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/uploads/89a9d4f5-d0d2-4081-b5fb-b310519366ec_photo_1767555153790.jpg
+2026-01-04 20:36:13,333 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading specialist model: code
+2026-01-04 20:36:13,333 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf
+2026-01-04 20:36:15,046 - [34morchestrator.adapter_selector[0m - [32mINFO[0m - Router response: 'code'
+2026-01-04 20:36:15,046 - [34morchestrator.adapter_selector[0m - [32mINFO[0m - Selected adapter 'code' with confidence 0.90
+2026-01-04 20:36:15,046 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - DEBUG execute_stream: routing={'intent': 'code', 'adapter': 'code', 'confidence': 0.9, 'method': 'reasoning', 'routing_decision': {'model': 'code', 'action': 'generate', 'parameters': {}}}
+2026-01-04 20:36:29,721 - [34m__main__[0m - [32mINFO[0m - Streaming chat request: Given the premises: 'All humans are mortal' and 'Socrates is human', use logical reasoning to derive...
+2026-01-04 20:36:29,721 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - DEBUG: Using persisted image_path: /Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/uploads/89a9d4f5-d0d2-4081-b5fb-b310519366ec_photo_1767555153790.jpg
+2026-01-04 20:36:30,234 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading specialist model: main
+2026-01-04 20:36:30,264 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/qwen2.5-1.5b-instruct-q4_k_m.gguf
+2026-01-04 20:36:31,993 - [34morchestrator.adapter_selector[0m - [32mINFO[0m - Router response: 'knowledge'
+2026-01-04 20:36:31,993 - [34morchestrator.adapter_selector[0m - [32mINFO[0m - Selected adapter 'knowledge' with confidence 0.90
+2026-01-04 20:36:31,993 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - DEBUG execute_stream: routing={'intent': 'answer_question', 'adapter': 'knowledge', 'confidence': 0.9, 'method': 'reasoning', 'routing_decision': {'model': 'knowledge', 'action': 'answer', 'parameters': {}}}
+2026-01-04 20:36:51,731 - [34m__main__[0m - [32mINFO[0m - Shutting down - cleaning up models...
+2026-01-04 20:36:51,732 - [34m__main__[0m - [32mINFO[0m - Cleanup completed successfully
