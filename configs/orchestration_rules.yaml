@@ -94,69 +94,109 @@ multi_step_patterns:
       - model: "file_tools"
         action: "search_files"
 
-# MCP Tool Selection Rules
-mcp_tool_rules:
-  - trigger: "file operation"
-    tool_category: "file_tools"
-    examples:
-      - "read file"
-      - "write file"
-      - "list directory"
-      - "search files"
-      - "delete file"
-      - "open file"
-      - "save file"
-      - "show contents"
-      - "what's in file"
-      - "find files"
-      - "show files"
-      - "ls"
-      - "cat"
-  
-  - trigger: "web request"
-    tool_category: "http_tools"
-    examples:
-      - "fetch webpage"
-      - "make http request"
-      - "download"
-      - "get from url"
-      - "http_get"
-      - "call api"
-      - "access website"
-      - "retrieve from url"
-      - "get data from"
-      - "fetch from"
-      - "request url"
-      - "download file"
-      - "http_post"
-      - "post data"
-  
-  - trigger: "database query"
-    tool_category: "db_tools"
-    examples:
-      - "query database"
-      - "sql"
-      - "database"
-      - "query_sqlite"
-      - "select from"
-      - "insert into"
-      - "create table"
-      - "show tables"
-      - "get schema"
-      - "db query"
-      - "sqlite"
+  - name: "summarize_file"
+    pattern: "summarize.*file|explain.*file|analyze.*file|describe.*file"
+    steps:
+      - model: "file_tools"
+        action: "read_file"
+      - model: "summarizer"
+        action: "summarize"
 
-  - trigger: "time info"
-    tool_category: "time_tools"
-    examples:
-      - "what time is it"
-      - "current time"
-      - "get date"
-      - "todays date"
-      - "check time"
-      - "time in london"
-      - "date and time"
-      - "current datetime"
+# MCP Tool Selection Rules
+# Each rule can define an optional 'output_format' for dynamic response formatting.
+# Format types: 'template' (simple string), 'list' (for arrays), 'dict' (for objects)
+mcp_tool_rules:
+  # Optician Tools
+  - name: "refresh_catalog"
+    triggers: ["refresh catalog", "update catalog", "fetch glasses"]
+    model: "optician_tools"
+    action: "refresh_glasses_catalog"
+    parameters:
+      limit: 500
+    output_format:
+      template: "Catalog refreshed successfully. Stats: {result}"
+
+  - name: "search_catalog"
+    triggers: ["search glasses", "find frames", "lookup spectacles", "search catalog"]
+    model: "optician_tools"
+    action: "search_glasses_catalog"
+    parameters:
+      limit: 10
+    output_format:
+      type: "list"
+      header: "Found {count} glasses:"
+      item_template: "- {name} ({price})"
+      empty_message: "No glasses found matching your query."
+
+  - name: "try_on"
+    triggers: ["try on", "virtual try on", "put on", "simulate glasses", "try the", "try these", "wear", "show me", "first one", "second one", "third one"]
+    model: "optician_tools"
+    action: "try_on_glasses"
+    parameters: 
+      query: null # Extracts "the third one" etc.
+      face_image_path: null
+      glasses_id: null
+      glasses_name: null
+    output_format:
+      type: "dict"
+      key: "markdown"
+      header: "Here's your virtual try-on:\n\n"
+      fallback_template: "{result}"
+
+  - name: "analyze_face"
+    triggers: ["face shape", "analyze face", "what glasses fit", "style advice", "recommend glasses", "glasses for me", "spectacles"]
+    model: "optician_tools"
+    action: "analyze_user_face"
+    parameters: 
+      image_path: null
+    output_format:
+      type: "dict"
+      key: "recommendations"
+      fallback_template: "Face shape: {shape}\n\n{result}"
+
+  # File Tools
+  - name: "list_files"
+    triggers: ["list files", "ls", "show files", "list directory"]
+    model: "file_tools"
+    action: "list_directory"
+    parameters: 
+      path: "."
+    output_format:
+      type: "list"
+      header: "Files in directory:"
+      item_template: "- {item}"
+      empty_message: "Directory is empty."
+
+  - name: "read_file"
+    triggers: ["read file", "show contents", "what's in file", "open file"]
+    model: "file_tools"
+    action: "read_file"
+    parameters: 
+      path: null
+    output_format:
+      template: "```\n{result}\n```"
+
+  - name: "search_files"
+    triggers: ["search files", "find files", "grep", "search in"]
+    model: "file_tools"
+    action: "search_files"
+    parameters: 
+      path: "."
+      content_search: null
+    output_format:
+      type: "list"
+      header: "Search results:"
+      item_template: "- {item}"
+      empty_message: "No matches found."
+
+  # Time Tools
+  - name: "get_time"
+    triggers: ["what time", "current time", "date"]
+    model: "time_tools"
+    action: "get_current_time"
+    parameters: {}
+    output_format:
+      template: "Current time: {result}"
 
 # Symbolic Reasoning Triggers
 symbolic_triggers:

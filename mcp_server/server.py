@@ -27,6 +27,7 @@ class MCPServer:
         self.mcp_config = self.config['mcp_server']
         self.tools = {}
         self.tool_schemas = {}
+        self.resource_handlers = {}
         
         # Load tools
         self._load_tools()
@@ -67,11 +68,15 @@ class MCPServer:
                 
                 # Find all tool functions in the module
                 for name, obj in inspect.getmembers(module):
-                    if inspect.isfunction(obj) and hasattr(obj, '__mcp_tool__'):
-                        tool_name = getattr(obj, '__tool_name__', name)
-                        self.register_tool(tool_name, obj)
+                    if inspect.isfunction(obj):
+                        if hasattr(obj, '__mcp_tool__'):
+                            tool_name = getattr(obj, '__tool_name__', name)
+                            self.register_tool(tool_name, obj)
+                        elif hasattr(obj, '__mcp_resource__'):
+                            scheme = getattr(obj, '__resource_scheme__')
+                            self.register_resource_handler(scheme, obj)
                 
-                logger.info(f"Loaded tools from {tool_module}")
+                logger.info(f"Loaded plugins from {tool_module}")
             
             except Exception as e:
                 logger.error(f"Failed to load tool module {tool_module}: {e}")
@@ -173,6 +178,31 @@ class MCPServer:
         """Get schema for a specific tool."""
         return self.tool_schemas.get(tool_name)
 
+    def register_resource_handler(self, scheme: str, handler: Callable) -> None:
+        """Register a handler for a resource scheme."""
+        self.resource_handlers[scheme] = handler
+        logger.info(f"Registered resource handler for scheme: {scheme}")
+
+    def read_resource(self, uri: str) -> tuple[bytes, str]:
+        """
+        Read a resource by URI.
+        
+        Args:
+            uri: Resource URI (e.g. optician://path/to/img.jpg)
+            
+        Returns:
+            Tuple of (content_bytes, mime_type)
+        """
+        if "://" not in uri:
+            raise ValueError(f"Invalid URI format: {uri}")
+            
+        scheme = uri.split("://")[0]
+        
+        if scheme not in self.resource_handlers:
+            raise ValueError(f"No handler registered for scheme: {scheme}")
+            
+        return self.resource_handlers[scheme](uri)
+
 
 # Decorator for marking functions as MCP tools
 def mcp_tool(name: Optional[str] = None):
@@ -185,5 +215,20 @@ def mcp_tool(name: Optional[str] = None):
     def decorator(func):
         func.__mcp_tool__ = True
         func.__tool_name__ = name or func.__name__
+        return func
+    return decorator
+
+
+# Decorator for marking functions as MCP resource handlers
+def mcp_resource(scheme: str):
+    """
+    Decorator to mark a function as an MCP resource handler.
+    
+    Args:
+        scheme: URI scheme to handle (e.g. 'optician')
+    """
+    def decorator(func):
+        func.__mcp_resource__ = True
+        func.__resource_scheme__ = scheme
         return func
     return decorator

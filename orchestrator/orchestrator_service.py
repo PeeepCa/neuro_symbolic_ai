@@ -110,8 +110,9 @@ class OrchestratorService:
         self.memory_log_interval = self.config.get('logging', {}).get('memory_log_interval', 10)
         self.operation_count = 0
         
-        # Track last active path for file operations (preserved)
+        # Track active files (Context Window)
         self.last_active_path = None
+        self.last_active_image_path = None # [NEW] Persist image path across turns
         
         logger.info("OrchestratorService initialized with adapter system")
     
@@ -254,6 +255,79 @@ class OrchestratorService:
                 return yaml.safe_load(f)
         return {}
     
+    def _check_dynamic_tool_rules(self, query: str, extracted_path: Optional[str] = None, image_path: Optional[str] = None) -> Optional[Dict]:
+        """Check against dynamic MCP tool rules from YAML."""
+        rules = self.routing_rules.get('mcp_tool_rules', [])
+        query_lower = query.lower()
+        
+        for rule in rules:
+            triggers = rule.get('triggers', [])
+            # Also support legacy 'trigger' and 'examples' format if mixed
+            if not triggers and rule.get('examples'):
+                triggers = rule.get('examples')
+                
+            # Check if any trigger matches (Flexible word matching)
+            matched_trigger = None
+            query_words = set(query_lower.split())
+            
+            for t in triggers:
+                trigger_words = set(t.lower().split())
+                if trigger_words.issubset(query_words):
+                    matched_trigger = t
+                    break
+            
+            if matched_trigger:
+                # Construct routing decision
+                params = rule.get('parameters', {}).copy()
+                
+                # Special handling for file path injection
+                if extracted_path:
+                    # Helper to check if any param expects a path
+                    if 'path' in params:
+                        params['path'] = extracted_path
+
+                # Special handling for Image Path injection
+                if image_path:
+                    if 'image_path' in params:
+                        params['image_path'] = image_path
+                    elif 'face_image_path' in params:
+                        params['face_image_path'] = image_path
+                
+                # Special handling for Query/Content extraction
+                # If the rule has a parameter named 'query' or 'content_search' defined as null or specific placeholder,
+                # we attempt to extract the text following the trigger.
+                for param_key in ['query', 'content_search', 'q']:
+                    if param_key in params:
+                        val = None
+                        # Strategy 1: exact substring split (most accurate if applicable)
+                        if matched_trigger in query_lower:
+                             parts = query_lower.split(matched_trigger)
+                             if len(parts) > 1:
+                                 val = parts[1].strip()
+                        
+                        # Strategy 2: Remove trigger words (fallback for non-contiguous)
+                        if not val:
+                             val = query_lower
+                             for word in matched_trigger.split():
+                                 val = val.replace(word, " ")
+                             val = " ".join(val.split()) # normalize spaces
+                        
+                        if val:
+                            params[param_key] = val
+                        elif params[param_key] is None:
+                            params[param_key] = "all" # Default if empty
+                
+                return {
+                    'intent': 'tool_use',
+                    'matched_rule': rule,  # Include full rule for output formatting
+                    'routing_decision': {
+                        'model': rule.get('model'),
+                        'action': rule.get('action'),
+                        'parameters': params
+                    }
+                }
+        return None
+
     def route_request(self, user_query: str, context: Optional[Dict] = None) -> Dict:
         """
         Route user request to appropriate adapter.
@@ -269,6 +343,40 @@ class OrchestratorService:
         path = self._extract_path(user_query)
         if path:
             self.last_active_path = path
+
+        # [NEW] Extract Image Upload Path from frontend metadata
+        image_path = None
+        import re
+        # Frontend adds "[Image Uploaded: /path/to/file]"
+        upload_match = re.search(r'\[Image Uploaded: (.*?)\]', user_query)
+        if upload_match:
+            image_path = upload_match.group(1).strip()
+            self.last_active_image_path = image_path
+            logger.info(f"DEBUG: Extracted image_path: {image_path}")
+        else:
+             # Fallback: Use persistent path or search history
+             if self.last_active_image_path:
+                 image_path = self.last_active_image_path
+                 logger.info(f"DEBUG: Using persisted image_path: {image_path}")
+             elif context and 'history' in context:
+                 # Search history in reverse
+                 for item in reversed(context['history']):
+                     content = item.get('content', '') or item.get('message', '')
+                     hist_match = re.search(r'\[Image Uploaded: (.*?)\]', content)
+                     if hist_match:
+                         image_path = hist_match.group(1).strip()
+                         self.last_active_image_path = image_path
+                         logger.info(f"DEBUG: Recovered image_path from history: {image_path}")
+                         break
+             
+             if not image_path:
+                 logger.info(f"DEBUG: No image path extracted from user_query: {user_query[:50]}...")
+        
+        # [NEW] Dynamic Rule Check (Prioritize YAML rules)
+        # Pass both conventional path and image_path
+        dynamic_routing = self._check_dynamic_tool_rules(user_query, path, image_path)
+        if dynamic_routing:
+            return dynamic_routing
         
         if not path and context and 'history' in context:
             for item in reversed(context['history']):
@@ -281,6 +389,9 @@ class OrchestratorService:
         # PRIORITY: Check for file/tool operations FIRST before adapter selection
         # This ensures "read file X and summarize" triggers file reading, not just summary adapter
         query_lower = user_query.lower()
+        # Note: Dynamic rule check already done above (lines 351-353)
+
+        # [LEGACY] Fallback to hardcoded checks
         if self._requires_tool_use(query_lower, path):
             return self._fallback_routing(user_query)
         
@@ -288,6 +399,9 @@ class OrchestratorService:
         selection = self.adapter_selector.select_adapter(user_query, context)
         
         # Map adapter selection to routing decision format
+        if selection is None:
+            logger.error("adapter_selector.select_adapter returned None!")
+            selection = {'adapter': None, 'confidence': 0.0}
         adapter_name = selection.get('adapter')
         
         if adapter_name:
@@ -335,100 +449,14 @@ class OrchestratorService:
     def _fallback_routing(self, user_query: str) -> Dict:
         """Fallback routing based on keyword matching (preserved)."""
         query_lower = user_query.lower()
+        logger.info(f"DEBUG _fallback_routing: query_lower={query_lower[:80]}...")
         
-        # File operations
-        if 'list files' in query_lower or 'list directory' in query_lower:
-            path = self._extract_path(user_query) or '.'
-            return {
-                'intent': 'tool_use',
-                'routing_decision': {
-                    'model': 'file_tools',
-                    'action': 'list_directory',
-                    'parameters': {'path': path}
-                }
-            }
-        elif 'read file' in query_lower or 'cat ' in query_lower:
-            path = self._extract_path(user_query)
-            if path:
-                # Check if user also wants analysis/summary
-                wants_analysis = any(word in query_lower for word in ['summarize', 'analyze', 'explain', 'describe'])
-                if wants_analysis:
-                    return {
-                        'intent': 'tool_use',
-                        'multi_step': True,
-                        'steps': [
-                            {
-                                'step': 1,
-                                'model': 'file_tools',
-                                'action': 'read_file',
-                                'parameters': {'path': path}
-                            },
-                            {
-                                'step': 2,
-                                'model': 'summary',
-                                'action': 'summarize',
-                                'parameters': {'use_context': True}
-                            }
-                        ],
-                        'routing_decision': {
-                            'model': 'file_tools',
-                            'action': 'read_file',
-                            'parameters': {'path': path}
-                        }
-                    }
-                else:
-                    return {
-                        'intent': 'tool_use',
-                        'routing_decision': {
-                            'model': 'file_tools',
-                            'action': 'read_file',
-                            'parameters': {'path': path}
-                        }
-                    }
-        elif 'search in' in query_lower or 'find in' in query_lower:
-            path = self._extract_path(user_query) or getattr(self, 'last_active_path', '.')
-            content_search = None
-            if 'find' in query_lower:
-                parts = user_query.split('find')
-                if len(parts) > 1:
-                    content_search = parts[1].strip().split(' in ')[0].strip()
-            
 
-            return {
-                'intent': 'tool_use',
-                'routing_decision': {
-                    'model': 'file_tools',
-                    'action': 'search_files',
-                    'parameters': {
-                        'directory': path,
-                        'pattern': '*',
-                        'content_search': content_search
-                    }
-                }
-            }
         
-        # Time and Date
-        elif any(word in query_lower for word in ['time', 'clock']) and 'what' in query_lower:
-             return {
-                'intent': 'tool_use',
-                'routing_decision': {
-                    'model': 'time_tools',
-                    'action': 'get_current_time',
-                    'parameters': {}
-                }
-            }
-        elif 'date' in query_lower and ('what' in query_lower or 'current' in query_lower or 'today' in query_lower):
-             return {
-                'intent': 'tool_use',
-                'routing_decision': {
-                    'model': 'time_tools',
-                    'action': 'get_current_date',
-                    'parameters': {}
-                }
-            }
+
         
         # Greetings/conversation
-        elif any(word in query_lower for word in ['hi', 'hello', 'hey', 'greetings']):
+        if any(word in query_lower for word in ['hi', 'hello', 'hey', 'greetings']):
             return {
                 'intent': 'greeting',
                 'routing_decision': {
@@ -468,6 +496,80 @@ class OrchestratorService:
         
         return None
     
+    def _format_tool_output(self, result: Any, rule: Optional[Dict]) -> str:
+        """
+        Format tool output based on YAML-defined output_format rules.
+        
+        Args:
+            result: The raw result from the tool execution
+            rule: The matched YAML rule containing output_format config
+            
+        Returns:
+            Formatted string for display
+        """
+        if not rule or 'output_format' not in rule:
+            # Default formatting
+            return f"Tool executed successfully:\n{result}"
+        
+        fmt = rule['output_format']
+        fmt_type = fmt.get('type', 'template')
+        
+        try:
+            # Simple template formatting
+            if 'template' in fmt and fmt_type == 'template':
+                return fmt['template'].format(result=result)
+            
+            # List formatting
+            if fmt_type == 'list':
+                if not result or (isinstance(result, (list, tuple)) and len(result) == 0):
+                    return fmt.get('empty_message', 'No results.')
+                
+                items = result if isinstance(result, (list, tuple)) else [result]
+                header = fmt.get('header', '').format(count=len(items))
+                item_template = fmt.get('item_template', '- {item}')
+                
+                lines = [header] if header else []
+                for item in items:
+                    if isinstance(item, dict):
+                        # Format using dict keys
+                        try:
+                            lines.append(item_template.format(**item))
+                        except KeyError:
+                            lines.append(item_template.format(item=str(item)))
+                    else:
+                        lines.append(item_template.format(item=str(item)))
+                
+                return '\n'.join(lines)
+            
+            # Dict formatting (extract specific key)
+            if fmt_type == 'dict':
+                key = fmt.get('key')
+                header = fmt.get('header', '')
+                fallback_template = fmt.get('fallback_template', '{result}')
+                
+                if isinstance(result, dict):
+                    if key and key in result:
+                        value = result[key]
+                        if isinstance(value, str) and len(value) > 20:
+                            # Use the extracted value directly
+                            return header + value
+                    # Use fallback template with all dict keys available
+                    try:
+                        return fallback_template.format(**result, result=result)
+                    except (KeyError, TypeError):
+                        return fallback_template.format(result=str(result))
+                else:
+                    return fallback_template.format(result=str(result))
+            
+            # Default: use template or stringify
+            if 'template' in fmt:
+                return fmt['template'].format(result=result)
+            return str(result)
+            
+        except Exception as e:
+            logger.warning(f"Error formatting tool output: {e}")
+            return f"Tool executed successfully:\n{result}"
+    
     def _requires_tool_use(self, query_lower: str, path: Optional[str]) -> bool:
         """
         Check if query requires tool use before adapter selection.
@@ -482,19 +584,8 @@ class OrchestratorService:
         Returns:
             True if query requires tool use
         """
-        # File operations
-        if 'list files' in query_lower or 'list directory' in query_lower:
-            return True
-        if ('read file' in query_lower or 'cat ' in query_lower) and path:
-            return True
-        if 'search in' in query_lower or 'find in' in query_lower:
-            return True
+        # Obsolete tool checks removed - relying on dynamic YAML rules
         
-        # Time and date queries
-        if any(word in query_lower for word in ['time', 'clock']) and 'what' in query_lower:
-            return True
-        if 'date' in query_lower and ('what' in query_lower or 'current' in query_lower or 'today' in query_lower):
-            return True
         
         # Greetings (simple, don't need adapter)
         if any(word in query_lower for word in ['hi', 'hello', 'hey', 'greetings']) and len(query_lower.split()) < 5:
@@ -529,6 +620,8 @@ class OrchestratorService:
         action = decision.get('action')
         parameters = decision.get('parameters', {}).copy() # Copy to avoid mutating original dict
         
+        logger.info(f"DEBUG _execute_single_step: model={model_name}, action={action}, params={parameters}")
+        
         # Propagate flags from context to parameters
         if context and context.get('show_thoughts'):
             parameters['show_thoughts'] = True
@@ -545,15 +638,17 @@ class OrchestratorService:
                     'result': results
                 }
             
-            # Handle file tools
-            if model_name == 'file_tools' or model_name == 'time_tools':
-                result = self._execute_file_tool(action, parameters)
+            # Generic MCP tool execution (all tools go through mcp_server)
+            # This replaces hardcoded file_tools, time_tools, optician_tools checks
+            if routing.get('intent') == 'tool_use' and action:
+                result = self.mcp_server.call_tool(action, **parameters)
                 return {
                     'success': True,
                     'intent': routing.get('intent'),
                     'model': model_name,
                     'action': action,
-                    'result': result
+                    'result': result,
+                    'matched_rule': routing.get('matched_rule')  # Pass rule for output formatting
                 }
             
             # Handle orchestrator self-execution (chat/greeting)
@@ -647,7 +742,44 @@ class OrchestratorService:
             Dict chunks with 'token' and/or 'done' keys
         """
         try:
-            # Build simple messages for streaming (skip complex routing)
+            # 1. Check routing first to see if tool use is required
+            # Note: Streaming usually bypasses complex reasoning, but we need simple tool triggers
+            routing = self.route_request(user_query, context)
+            
+            logger.info(f"DEBUG execute_stream: routing={routing}")
+            
+            if routing is None:
+                logger.error("route_request returned None!")
+                yield {'token': 'Error: Internal routing failure'}
+                yield {'done': True, 'model': 'error'}
+                return
+            
+            if routing.get('intent') == 'tool_use':
+                # Execute tool synchronously
+                # Yield "Thinking..." token?
+                yield {'token': 'Processing request... '}
+                
+                result = self._execute_single_step(routing, user_query, context)
+                
+                # Format result as text for the stream
+                output_text = ""
+                if result and result.get('success'):
+                    tool_res = result.get('result')
+                    matched_rule = result.get('matched_rule') or routing.get('matched_rule')
+                    
+                    # Use generic YAML-driven formatter
+                    output_text = self._format_tool_output(tool_res, matched_rule)
+                elif result:
+                    output_text = f"Error executing tool: {result.get('error', 'Unknown error')}"
+                else:
+                    output_text = "Error: Tool returned no result"
+                
+                # Yield the response
+                yield {'token': output_text}
+                yield {'done': True, 'model': 'tool'}
+                return
+
+            # 2. Normal Chat Streaming (Fallback)
             system_msg = "You are a helpful AI assistant. Answer concisely and accurately."
             show_thoughts = context.get('show_thoughts', False) if context else False
             if show_thoughts:

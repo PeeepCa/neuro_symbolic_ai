@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { sendMessage, sendMessageStream, learn, search, listTools, readFile, listDirectory, performOCR, extractFileText, describeImage } from '../services/api';
+import { sendMessage, sendMessageStream, learn, search, listTools, readFile, listDirectory, performOCR, extractFileText, describeImage, uploadFile } from '../services/api';
 
 export interface Message {
     id: string;
@@ -224,6 +224,16 @@ const ChatInput = ({ onSendMessage, onUpdateMessage, onModelDetected, isLoading,
         try {
             for (const attached of attachedFiles) {
                 if (attached.type === 'image') {
+                    // Upload file for backend persistent access
+                    try {
+                        const uploadRes = await uploadFile(attached.file);
+                        if (uploadRes.success) {
+                            fileContext += `\n\n[Image Uploaded: ${uploadRes.file_path}]`;
+                        }
+                    } catch (e) {
+                        console.error("Failed to upload image:", e);
+                    }
+
                     if (useOCR) {
                         // Text extraction path: Use OCR
                         const ocrResult = await performOCR(attached.file);

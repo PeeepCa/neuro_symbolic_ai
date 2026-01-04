@@ -29,3 +29,15 @@ Thumbs.db
 
 # Temp files
 staged_files.txt
+
+# Logs
+logs/
+
+# Uploads
+uploads/
+
+# Knowledge Base
+knowledge_base/vectorstore/
+
+# temporary files
+mcp_server/optician/data/

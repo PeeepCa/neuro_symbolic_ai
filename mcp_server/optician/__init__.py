@@ -1,0 +1,1 @@
+"""Symboliq Optician plugin module."""

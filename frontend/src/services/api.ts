@@ -297,6 +297,35 @@ export interface IngestResponse {
     error?: string;
 }
 
+export interface UploadResponse {
+    success: boolean;
+    filename: string;
+    saved_filename: string;
+    file_path: string;
+    error?: string;
+}
+
+export const uploadFile = async (file: File): Promise<UploadResponse> => {
+    try {
+        const formData = new FormData();
+        formData.append('file', file);
+
+        const response = await fetch(`${API_URL}/upload`, {
+            method: 'POST',
+            body: formData,
+        });
+
+        if (!response.ok) {
+            throw new Error(`Error: ${response.statusText}`);
+        }
+
+        return await response.json();
+    } catch (error) {
+        console.error("Upload File API Error:", error);
+        throw error;
+    }
+};
+
 export const ingestFile = async (file: File): Promise<IngestResponse> => {
     try {
         const formData = new FormData();

@@ -98,9 +98,32 @@ const renderContent = (content: string) => {
     if (!content || typeof content !== 'string') {
         return String(content ?? '');
     }
-    // Replace **text** with bold and `code` with inline code
-    const parts = content.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
+    // Replace markdown images, **text** with bold and `code` with inline code
+    const parts = content.split(/(!\[.*?\]\(.*?\)|\*\*[^*]+\*\*|`[^`]+`)/g);
     return parts.map((part, i) => {
+        // Image: ![alt](url)
+        const imageMatch = part.match(/!\[(.*?)\]\((.*?)\)/);
+        if (imageMatch) {
+            return (
+                <div key={i} className="my-3">
+                    <img
+                        src={imageMatch[2]}
+                        alt={imageMatch[1]}
+                        className="rounded-lg shadow-md border border-[var(--border-color)]"
+                        style={{ maxWidth: '100%', maxHeight: '400px', objectFit: 'contain' }}
+                        onError={(e) => {
+                            e.currentTarget.style.display = 'none';
+                            // Show error text instead
+                            const span = document.createElement('span');
+                            span.innerText = `[Image: ${imageMatch[1]} (failed to load)]`;
+                            span.style.color = 'var(--text-muted)';
+                            span.style.fontSize = '0.8rem';
+                            e.currentTarget.parentElement?.appendChild(span);
+                        }}
+                    />
+                </div>
+            );
+        }
         if (part.startsWith('**') && part.endsWith('**')) {
             return <strong key={i} className="font-semibold" style={{ color: 'var(--text-primary)' }}>{part.slice(2, -2)}</strong>;
         }

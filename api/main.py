@@ -1,6 +1,7 @@
 """FastAPI application for the neuro-symbolic AI system."""
 
 from fastapi import FastAPI, File, UploadFile, HTTPException, Form
+from fastapi.responses import FileResponse, Response
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from typing import Optional, List, Dict, Any
@@ -10,6 +11,7 @@ import sys
 from pathlib import Path
 import tempfile
 import shutil
+import uuid
 
 # Add project root to sys.path
 sys.path.insert(0, str(Path(__file__).parent.parent))
@@ -499,6 +501,53 @@ async def extract_text_from_image(file: UploadFile = File(...)):
         # Clean up
         Path(tmp_path).unlink()
         
+        return OCRResponse(
+            success=True,
+            text=result.get("text", ""),
+            segments=result.get("segments", []),
+            confidence=result.get("confidence", 0.0)
+        )
+    
+    except Exception as e:
+        logger.error(f"Error in OCR endpoint: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.post("/upload")
+async def upload_file(file: UploadFile = File(...)):
+    """
+    Upload a persistent file for tool usage.
+    
+    Args:
+        file: File to upload
+        
+    Returns:
+        File path and metadata
+    """
+    try:
+        UPLOAD_DIR = Path("uploads")
+        UPLOAD_DIR.mkdir(exist_ok=True)
+        
+        # Create unique filename
+        safe_name = f"{uuid.uuid4()}_{file.filename}"
+        file_path = UPLOAD_DIR / safe_name
+        
+        with open(file_path, "wb") as f:
+            shutil.copyfileobj(file.file, f)
+            
+        logger.info(f"File uploaded to: {file_path}")
+        
+        return {
+            "success": True,
+            "filename": file.filename,
+            "saved_filename": safe_name,
+            "file_path": str(file_path.absolute())
+        }
+    except Exception as e:
+        logger.error(f"Upload failed: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+        Path(tmp_path).unlink()
+        
         # Check for errors
         if 'error' in result:
             return {
@@ -708,6 +757,27 @@ async def list_tools():
         raise HTTPException(status_code=500, detail=str(e))
 
 
+@app.get("/mcp/resource")
+async def get_resource(uri: str):
+    """
+    Get a resource content by URI from registered handlers.
+    
+    Args:
+        uri: Resource URI (e.g. optician://tryon/file.jpg)
+        
+    Returns:
+        Resource content with appropriate content type
+    """
+    try:
+        content, mime_type = orchestrator.mcp_server.read_resource(uri)
+        return Response(content=content, media_type=mime_type)
+    except Exception as e:
+        logger.error(f"Error serving resource {uri}: {e}")
+        if "No handler" in str(e) or "not found" in str(e).lower():
+            raise HTTPException(status_code=404, detail=str(e))
+        raise HTTPException(status_code=500, detail=str(e))
+
+
 class ReadFileRequest(BaseModel):
     file_path: str
 
@@ -764,6 +834,28 @@ async def list_directory(request: ListDirectoryRequest):
     except Exception as e:
         logger.error(f"Error in list endpoint: {e}")
         raise HTTPException(status_code=500, detail=str(e))
+
+
+# -----------------------------------------------------------------------------
+# Optician Plugin Endpoints
+# -----------------------------------------------------------------------------
+
+TRYON_OUTPUT_DIR = Path("mcp_server/optician/data/tryon_output")
+
+@app.get("/optician/tryon/{image_name}")
+async def serve_tryon_image(image_name: str):
+    """
+    Serve generated virtual try-on images.
+    
+    Args:
+        image_name: Name of the image file
+    """
+    image_path = TRYON_OUTPUT_DIR / image_name
+    
+    if not image_path.exists():
+        raise HTTPException(status_code=404, detail="Image not found")
+        
+    return FileResponse(image_path, media_type="image/jpeg")
 
 
 if __name__ == "__main__":
