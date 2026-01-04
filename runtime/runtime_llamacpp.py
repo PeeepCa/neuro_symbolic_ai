@@ -57,6 +57,7 @@ class LlamaCppRuntime:
         self.current_specialist = None
         self.current_specialist_type = None
         self.model_metadata = {}
+        self.vision_model = None  # Persistent vision model
         
         # Try to import llama-cpp-python
         try:
@@ -83,6 +84,14 @@ class LlamaCppRuntime:
         Call this before exiting to avoid llama-cpp-python cleanup errors.
         """
         try:
+            # Close vision model
+            if hasattr(self, 'vision_model') and self.vision_model is not None:
+                try:
+                    self.vision_model.close()
+                except Exception:
+                    pass
+                self.vision_model = None
+
             # Close specialist model first
             if hasattr(self, 'current_specialist') and self.current_specialist is not None:
                 if self.current_specialist != getattr(self, 'router_model', None):
@@ -621,23 +630,25 @@ class LlamaCppRuntime:
             # Calculate GPU layers
             n_gpu_layers = self._get_gpu_layers()
             
-            # Load vision model with chat handler
-            vision_model = self.Llama(
-                model_path=model_path,
-                n_ctx=vision_config.get('max_tokens', 512) + 2048,  # Extra context for image embeddings
-                n_threads=self.threads,
-                n_gpu_layers=n_gpu_layers,
-                chat_handler=chat_handler,
-                verbose=False
-            )
-            
-            load_time = time.time() - start_time
-            logger.info(f"Vision model loaded in {load_time:.2f}s")
+            # Load vision model with chat handler (if not already loaded)
+            if self.vision_model is None:
+                self.vision_model = self.Llama(
+                    model_path=model_path,
+                    n_ctx=vision_config.get('max_tokens', 512) + 2048,  # Extra context for image embeddings
+                    n_threads=self.threads,
+                    n_gpu_layers=n_gpu_layers,
+                    chat_handler=chat_handler,
+                    verbose=False
+                )
+                load_time = time.time() - start_time
+                logger.info(f"Vision model loaded in {load_time:.2f}s")
+            else:
+                logger.info("Using cached vision model")
             
             # Read and encode image as base64 data URI
             image_file = ImagePath(image_path)
             if not image_file.exists():
-                vision_model.close()
+                # self.vision_model.close() # Keep loaded
                 return {'text': '', 'error': f'Image file not found: {image_path}'}
             
             # Determine MIME type
@@ -670,7 +681,7 @@ class LlamaCppRuntime:
             
             # Run inference
             inference_start = time.time()
-            response = vision_model.create_chat_completion(
+            response = self.vision_model.create_chat_completion(
                 messages=messages,
                 max_tokens=max_tokens,
                 temperature=vision_config.get('temperature', 0.7)
@@ -680,8 +691,7 @@ class LlamaCppRuntime:
             # Extract text
             text = response['choices'][0]['message']['content'] if response.get('choices') else ''
             
-            # Clean up vision model
-            vision_model.close()
+            # Cleanup handled by class close() method, do not close per-request
             
             total_time = time.time() - start_time
             logger.info(f"Vision inference complete in {total_time:.2f}s (inference: {inference_time:.2f}s)")
