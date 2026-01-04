@@ -8039,3 +8039,1028 @@ Please use the Async API instead.
 2026-01-04 10:27:41,932 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - No new items loaded (attempt 3/3)
 2026-01-04 10:27:41,932 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Stopping: No new items after 3 tries.
 2026-01-04 10:27:42,072 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Found 296 total products
+2026-01-04 11:02:47,021 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Processed 20 items...
+2026-01-04 11:50:10,521 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Processed 40 items...
+2026-01-04 12:10:18,190 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Processed 60 items...
+2026-01-04 12:16:43,655 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Processed 80 items...
+2026-01-04 12:22:02,775 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Processed 100 items...
+2026-01-04 14:16:23,048 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Processed 120 items...
+2026-01-04 14:21:41,658 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Processed 140 items...
+2026-01-04 14:27:00,116 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Processed 160 items...
+2026-01-04 14:32:18,260 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Processed 180 items...
+2026-01-04 14:37:37,148 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Processed 200 items...
+2026-01-04 14:42:55,953 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Processed 220 items...
+2026-01-04 14:48:14,409 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Processed 240 items...
+2026-01-04 15:01:37,390 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Processed 260 items...
+2026-01-04 15:06:56,687 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Processed 280 items...
+2026-01-04 15:11:12,094 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Saved 296 products to mcp_server/optician/data/catalog.csv
+2026-01-04 15:12:00,412 - [34m__main__[0m - [32mINFO[0m - File uploaded to: uploads/d4112dd1-bd9c-4a24-ab0b-645e19b0ec58_6ca4baa2-02c6-4f93-a7e5-43cee86e281f_photo_1767466125211.jpg
+2026-01-04 15:12:00,420 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: 6ca4baa2-02c6-4f93-a7e5-43cee86e281f_photo_1767466125211.jpg
+2026-01-04 15:12:00,439 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 15:12:00,440 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 15:12:00,440 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 15:12:00,440 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 15:12:06,576 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 6.15s
+2026-01-04 15:12:12,051 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 11.62s (inference: 5.41s)
+2026-01-04 15:12:12,355 - [34m__main__[0m - [32mINFO[0m - Streaming chat request: What glasses fit my face?
+
+---
+**Attached Files:**
+
+[Image Uploaded: /Users/josefpokorny/Antigravity...
+2026-01-04 15:12:12,362 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - DEBUG: Extracted image_path: /Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/uploads/d4112dd1-bd9c-4a24-ab0b-645e19b0ec58_6ca4baa2-02c6-4f93-a7e5-43cee86e281f_photo_1767466125211.jpg
+2026-01-04 15:12:12,368 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - DEBUG execute_stream: routing={'intent': 'tool_use', 'matched_rule': {'name': 'analyze_face', 'triggers': ['face shape', 'analyze face', 'what glasses fit', 'style advice', 'recommend glasses', 'glasses for me', 'spectacles'], 'model': 'optician_tools', 'action': 'analyze_user_face', 'parameters': {'image_path': None}, 'output_format': {'type': 'dict', 'key': 'recommendations', 'fallback_template': 'Face shape: {shape}\n\n{result}'}}, 'routing_decision': {'model': 'optician_tools', 'action': 'analyze_user_face', 'parameters': {'image_path': '/Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/uploads/d4112dd1-bd9c-4a24-ab0b-645e19b0ec58_6ca4baa2-02c6-4f93-a7e5-43cee86e281f_photo_1767466125211.jpg'}}}
+2026-01-04 15:12:12,371 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - DEBUG _execute_single_step: model=optician_tools, action=analyze_user_face, params={'image_path': '/Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/uploads/d4112dd1-bd9c-4a24-ab0b-645e19b0ec58_6ca4baa2-02c6-4f93-a7e5-43cee86e281f_photo_1767466125211.jpg'}
+2026-01-04 15:12:12,373 - [34mmcp_server.server[0m - [32mINFO[0m - Calling tool: analyze_user_face
+2026-01-04 15:12:12,377 - [34mmcp_server.tools.optician_tools[0m - [31mERROR[0m - Error in analyze_user_face: name '_analyzer' is not defined
+2026-01-04 15:12:12,377 - [34morchestrator.orchestrator_service[0m - [33mWARNING[0m - Error formatting tool output: 'shape'
+2026-01-04 15:13:49,602 - [34m__main__[0m - [32mINFO[0m - Shutting down - cleaning up models...
+2026-01-04 15:13:49,603 - [34m__main__[0m - [32mINFO[0m - Cleanup completed successfully
+2026-01-04 15:14:02,662 - [34mroot[0m - [32mINFO[0m - Logging system initialized
+2026-01-04 15:14:02,662 - [34m__main__[0m - [32mINFO[0m - Using configuration file: /Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/configs/runtime.yaml
+2026-01-04 15:14:02,662 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Hardware detected: HardwareInfo(platform=Darwin, cuda=False, mps=True, arc=False, intel_gpu=False, npu=False, cpu_count=8, memory_gb=8.0)
+2026-01-04 15:14:02,662 - [34mruntime.unified_inference[0m - [32mINFO[0m - Initializing unified inference API
+2026-01-04 15:14:02,662 - [34mruntime.unified_inference[0m - [32mINFO[0m - Hardware: HardwareInfo(platform=Darwin, cuda=False, mps=True, arc=False, intel_gpu=False, npu=False, cpu_count=8, memory_gb=8.0)
+2026-01-04 15:14:02,662 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Hardware detected: HardwareInfo(platform=Darwin, cuda=False, mps=True, arc=False, intel_gpu=False, npu=False, cpu_count=8, memory_gb=8.0)
+2026-01-04 15:14:02,662 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Detected Apple Silicon with Metal - using llama.cpp Metal runtime
+2026-01-04 15:14:02,663 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Applying Apple Silicon configuration
+2026-01-04 15:14:02,663 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Initializing llama.cpp runtime with Metal acceleration
+2026-01-04 15:14:02,695 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - llama-cpp-python imported successfully
+2026-01-04 15:14:02,696 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Initializing multi-model system for llama.cpp...
+2026-01-04 15:14:02,700 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loaded adapters config from configs/adapters.yaml
+2026-01-04 15:14:02,700 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading router model...
+2026-01-04 15:14:02,700 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/qwen2.5-0.5b-instruct-q4_k_m.gguf
+2026-01-04 15:14:03,422 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Multi-model initialized. Specialists: ['main', 'fallback', 'code', 'math', 'knowledge', 'summary', 'ocr', 'vision', 'vision_llm']
+2026-01-04 15:14:03,422 - [34mruntime.unified_inference[0m - [32mINFO[0m - Runtime initialized: llama.cpp
+2026-01-04 15:14:03,427 - [34morchestrator.adapter_manager[0m - [32mINFO[0m - Loaded 10 adapters from registry
+2026-01-04 15:14:03,427 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - Multi-model mode is enabled - router will be loaded automatically
+2026-01-04 15:14:03,427 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - Skipping base model loading
+2026-01-04 15:14:03,434 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - Auto-detected Apple Silicon, using MPS
+2026-01-04 15:14:03,434 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - EmbeddingService initialized
+2026-01-04 15:14:03,549 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - ChromaDB VectorStore initialized at knowledge_base/vectorstore
+2026-01-04 15:14:03,555 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - Collection loaded (0 vectors)
+2026-01-04 15:14:03,555 - [34mknowledge_base.ingest[0m - [32mINFO[0m - DocumentIngestion initialized
+2026-01-04 15:14:03,555 - [34mmcp_server.server[0m - [32mINFO[0m - Auto-discovering tools in mcp_server/tools
+2026-01-04 15:14:03,556 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: create_sqlite_table
+2026-01-04 15:14:03,556 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_sqlite_schema
+2026-01-04 15:14:03,556 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: insert_sqlite_data
+2026-01-04 15:14:03,556 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: query_sqlite
+2026-01-04 15:14:03,556 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded plugins from db_tools
+2026-01-04 15:14:03,588 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: download_file
+2026-01-04 15:14:03,588 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: fetch_webpage
+2026-01-04 15:14:03,588 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: http_get
+2026-01-04 15:14:03,588 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: http_post
+2026-01-04 15:14:03,588 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded plugins from http_tools
+2026-01-04 15:14:03,588 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: delete_file
+2026-01-04 15:14:03,589 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: list_directory
+2026-01-04 15:14:03,589 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: read_file
+2026-01-04 15:14:03,589 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: search_files
+2026-01-04 15:14:03,589 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: write_file
+2026-01-04 15:14:03,589 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded plugins from file_tools
+2026-01-04 15:14:03,589 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: convert_time
+2026-01-04 15:14:03,589 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_current_date
+2026-01-04 15:14:03,589 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_current_time
+2026-01-04 15:14:03,589 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_datetime
+2026-01-04 15:14:03,589 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded plugins from time_tools
+2026-01-04 15:14:03,740 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: analyze_user_face
+2026-01-04 15:14:03,740 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_glasses_recommendations
+2026-01-04 15:14:03,740 - [34mmcp_server.server[0m - [32mINFO[0m - Registered resource handler for scheme: optician
+2026-01-04 15:14:03,740 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: refresh_glasses_catalog
+2026-01-04 15:14:03,740 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: search_glasses_catalog
+2026-01-04 15:14:03,740 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: try_on_glasses
+2026-01-04 15:14:03,740 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded plugins from optician_tools
+2026-01-04 15:14:03,740 - [34mmcp_server.server[0m - [32mINFO[0m - MCPServer initialized with 22 tools
+2026-01-04 15:14:03,740 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - OrchestratorService initialized with adapter system
+2026-01-04 15:14:03,740 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - Auto-detected Apple Silicon, using MPS
+2026-01-04 15:14:03,740 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - EmbeddingService initialized
+2026-01-04 15:14:03,741 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - ChromaDB VectorStore initialized at knowledge_base/vectorstore
+2026-01-04 15:14:03,742 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - Collection loaded (0 vectors)
+2026-01-04 15:14:03,742 - [34mknowledge_base.ingest[0m - [32mINFO[0m - DocumentIngestion initialized
+2026-01-04 15:14:03,742 - [34m__main__[0m - [32mINFO[0m - Initializing OCR service...
+2026-01-04 15:14:03,742 - [34mmodel_services.ocr_service[0m - [32mINFO[0m - OCRService initialized (backend=easyocr, lang=en)
+2026-01-04 15:14:03,742 - [34m__main__[0m - [32mINFO[0m - OCR service backend: easyocr
+2026-01-04 15:14:03,742 - [34m__main__[0m - [32mINFO[0m - Pre-initializing EasyOCR reader...
+2026-01-04 15:14:03,742 - [34mmodel_services.ocr_service[0m - [32mINFO[0m - Initializing EasyOCR reader...
+2026-01-04 15:14:06,354 - [34mmodel_services.ocr_service[0m - [32mINFO[0m - EasyOCR reader initialized
+2026-01-04 15:14:06,357 - [34m__main__[0m - [32mINFO[0m - EasyOCR reader ready
+2026-01-04 15:14:06,357 - [34mmodel_services.vision_service[0m - [32mINFO[0m - Auto-detected Apple Silicon, using MPS
+2026-01-04 15:14:06,357 - [34mmodel_services.vision_service[0m - [32mINFO[0m - VisionService initialized
+2026-01-04 15:14:06,357 - [34m__main__[0m - [32mINFO[0m - FastAPI application initialized with config: /Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/configs/runtime.yaml
+2026-01-04 15:14:29,340 - [34m__main__[0m - [32mINFO[0m - File uploaded to: uploads/cc3dead5-dc80-4807-83f7-38ce60f6aea4_6ca4baa2-02c6-4f93-a7e5-43cee86e281f_photo_1767466125211.jpg
+2026-01-04 15:14:29,353 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: 6ca4baa2-02c6-4f93-a7e5-43cee86e281f_photo_1767466125211.jpg
+2026-01-04 15:14:29,365 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 15:14:29,366 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 15:14:29,366 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 15:14:29,366 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 15:14:33,193 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 3.84s
+2026-01-04 15:14:37,456 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 8.10s (inference: 4.10s)
+2026-01-04 15:14:37,506 - [34m__main__[0m - [32mINFO[0m - Streaming chat request: What glasses fits my face?
+
+---
+**Attached Files:**
+
+[Image Uploaded: /Users/josefpokorny/Antigravit...
+2026-01-04 15:14:37,506 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - DEBUG: Extracted image_path: /Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/uploads/cc3dead5-dc80-4807-83f7-38ce60f6aea4_6ca4baa2-02c6-4f93-a7e5-43cee86e281f_photo_1767466125211.jpg
+2026-01-04 15:14:37,507 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - DEBUG execute_stream: routing={'intent': 'tool_use', 'matched_rule': {'name': 'analyze_face', 'triggers': ['face shape', 'analyze face', 'what glasses fit', 'style advice', 'recommend glasses', 'glasses for me', 'spectacles'], 'model': 'optician_tools', 'action': 'analyze_user_face', 'parameters': {'image_path': None}, 'output_format': {'type': 'dict', 'key': 'recommendations', 'fallback_template': 'Face shape: {shape}\n\n{result}'}}, 'routing_decision': {'model': 'optician_tools', 'action': 'analyze_user_face', 'parameters': {'image_path': '/Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/uploads/cc3dead5-dc80-4807-83f7-38ce60f6aea4_6ca4baa2-02c6-4f93-a7e5-43cee86e281f_photo_1767466125211.jpg'}}}
+2026-01-04 15:14:37,507 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - DEBUG _execute_single_step: model=optician_tools, action=analyze_user_face, params={'image_path': '/Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/uploads/cc3dead5-dc80-4807-83f7-38ce60f6aea4_6ca4baa2-02c6-4f93-a7e5-43cee86e281f_photo_1767466125211.jpg'}
+2026-01-04 15:14:37,507 - [34mmcp_server.server[0m - [32mINFO[0m - Calling tool: analyze_user_face
+2026-01-04 15:14:37,873 - [34mmcp_server.optician.face_analyzer[0m - [32mINFO[0m - Analyzed face: shape=Oval, w/h=0.79, j/c=0.88
+2026-01-04 15:19:16,899 - [34m__main__[0m - [32mINFO[0m - Shutting down - cleaning up models...
+2026-01-04 15:19:16,901 - [34m__main__[0m - [32mINFO[0m - Cleanup completed successfully
+2026-01-04 15:19:27,776 - [34mroot[0m - [32mINFO[0m - Logging system initialized
+2026-01-04 15:19:27,776 - [34m__main__[0m - [32mINFO[0m - Using configuration file: /Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/configs/runtime.yaml
+2026-01-04 15:19:27,776 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Hardware detected: HardwareInfo(platform=Darwin, cuda=False, mps=True, arc=False, intel_gpu=False, npu=False, cpu_count=8, memory_gb=8.0)
+2026-01-04 15:19:27,776 - [34mruntime.unified_inference[0m - [32mINFO[0m - Initializing unified inference API
+2026-01-04 15:19:27,776 - [34mruntime.unified_inference[0m - [32mINFO[0m - Hardware: HardwareInfo(platform=Darwin, cuda=False, mps=True, arc=False, intel_gpu=False, npu=False, cpu_count=8, memory_gb=8.0)
+2026-01-04 15:19:27,776 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Hardware detected: HardwareInfo(platform=Darwin, cuda=False, mps=True, arc=False, intel_gpu=False, npu=False, cpu_count=8, memory_gb=8.0)
+2026-01-04 15:19:27,776 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Detected Apple Silicon with Metal - using llama.cpp Metal runtime
+2026-01-04 15:19:27,777 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Applying Apple Silicon configuration
+2026-01-04 15:19:27,777 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Initializing llama.cpp runtime with Metal acceleration
+2026-01-04 15:19:27,808 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - llama-cpp-python imported successfully
+2026-01-04 15:19:27,808 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Initializing multi-model system for llama.cpp...
+2026-01-04 15:19:27,812 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loaded adapters config from configs/adapters.yaml
+2026-01-04 15:19:27,812 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading router model...
+2026-01-04 15:19:27,812 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/qwen2.5-0.5b-instruct-q4_k_m.gguf
+2026-01-04 15:19:28,468 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Multi-model initialized. Specialists: ['main', 'fallback', 'code', 'math', 'knowledge', 'summary', 'ocr', 'vision', 'vision_llm']
+2026-01-04 15:19:28,469 - [34mruntime.unified_inference[0m - [32mINFO[0m - Runtime initialized: llama.cpp
+2026-01-04 15:19:28,473 - [34morchestrator.adapter_manager[0m - [32mINFO[0m - Loaded 10 adapters from registry
+2026-01-04 15:19:28,473 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - Multi-model mode is enabled - router will be loaded automatically
+2026-01-04 15:19:28,473 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - Skipping base model loading
+2026-01-04 15:19:28,480 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - Auto-detected Apple Silicon, using MPS
+2026-01-04 15:19:28,480 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - EmbeddingService initialized
+2026-01-04 15:19:28,597 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - ChromaDB VectorStore initialized at knowledge_base/vectorstore
+2026-01-04 15:19:28,603 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - Collection loaded (0 vectors)
+2026-01-04 15:19:28,603 - [34mknowledge_base.ingest[0m - [32mINFO[0m - DocumentIngestion initialized
+2026-01-04 15:19:28,603 - [34mmcp_server.server[0m - [32mINFO[0m - Auto-discovering tools in mcp_server/tools
+2026-01-04 15:19:28,604 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: create_sqlite_table
+2026-01-04 15:19:28,604 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_sqlite_schema
+2026-01-04 15:19:28,604 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: insert_sqlite_data
+2026-01-04 15:19:28,604 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: query_sqlite
+2026-01-04 15:19:28,604 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded plugins from db_tools
+2026-01-04 15:19:28,637 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: download_file
+2026-01-04 15:19:28,637 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: fetch_webpage
+2026-01-04 15:19:28,637 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: http_get
+2026-01-04 15:19:28,638 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: http_post
+2026-01-04 15:19:28,638 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded plugins from http_tools
+2026-01-04 15:19:28,638 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: delete_file
+2026-01-04 15:19:28,638 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: list_directory
+2026-01-04 15:19:28,638 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: read_file
+2026-01-04 15:19:28,638 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: search_files
+2026-01-04 15:19:28,638 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: write_file
+2026-01-04 15:19:28,638 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded plugins from file_tools
+2026-01-04 15:19:28,638 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: convert_time
+2026-01-04 15:19:28,639 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_current_date
+2026-01-04 15:19:28,639 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_current_time
+2026-01-04 15:19:28,639 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_datetime
+2026-01-04 15:19:28,639 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded plugins from time_tools
+2026-01-04 15:19:28,776 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: analyze_user_face
+2026-01-04 15:19:28,776 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_glasses_recommendations
+2026-01-04 15:19:28,776 - [34mmcp_server.server[0m - [32mINFO[0m - Registered resource handler for scheme: optician
+2026-01-04 15:19:28,776 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: refresh_glasses_catalog
+2026-01-04 15:19:28,776 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: search_glasses_catalog
+2026-01-04 15:19:28,776 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: try_on_glasses
+2026-01-04 15:19:28,776 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded plugins from optician_tools
+2026-01-04 15:19:28,776 - [34mmcp_server.server[0m - [32mINFO[0m - MCPServer initialized with 22 tools
+2026-01-04 15:19:28,776 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - OrchestratorService initialized with adapter system
+2026-01-04 15:19:28,776 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - Auto-detected Apple Silicon, using MPS
+2026-01-04 15:19:28,776 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - EmbeddingService initialized
+2026-01-04 15:19:28,778 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - ChromaDB VectorStore initialized at knowledge_base/vectorstore
+2026-01-04 15:19:28,778 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - Collection loaded (0 vectors)
+2026-01-04 15:19:28,778 - [34mknowledge_base.ingest[0m - [32mINFO[0m - DocumentIngestion initialized
+2026-01-04 15:19:28,778 - [34m__main__[0m - [32mINFO[0m - Initializing OCR service...
+2026-01-04 15:19:28,778 - [34mmodel_services.ocr_service[0m - [32mINFO[0m - OCRService initialized (backend=easyocr, lang=en)
+2026-01-04 15:19:28,778 - [34m__main__[0m - [32mINFO[0m - OCR service backend: easyocr
+2026-01-04 15:19:28,778 - [34m__main__[0m - [32mINFO[0m - Pre-initializing EasyOCR reader...
+2026-01-04 15:19:28,778 - [34mmodel_services.ocr_service[0m - [32mINFO[0m - Initializing EasyOCR reader...
+2026-01-04 15:19:31,485 - [34mmodel_services.ocr_service[0m - [32mINFO[0m - EasyOCR reader initialized
+2026-01-04 15:19:31,486 - [34m__main__[0m - [32mINFO[0m - EasyOCR reader ready
+2026-01-04 15:19:31,486 - [34mmodel_services.vision_service[0m - [32mINFO[0m - Auto-detected Apple Silicon, using MPS
+2026-01-04 15:19:31,486 - [34mmodel_services.vision_service[0m - [32mINFO[0m - VisionService initialized
+2026-01-04 15:19:31,487 - [34m__main__[0m - [32mINFO[0m - FastAPI application initialized with config: /Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/configs/runtime.yaml
+2026-01-04 15:20:00,805 - [34m__main__[0m - [32mINFO[0m - Streaming chat request: Refresh glasses catalog....
+2026-01-04 15:20:00,806 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - DEBUG: No image path extracted from user_query: Refresh glasses catalog....
+2026-01-04 15:20:01,166 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading specialist model: main
+2026-01-04 15:20:01,167 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/qwen2.5-1.5b-instruct-q4_k_m.gguf
+2026-01-04 15:20:02,812 - [34morchestrator.adapter_selector[0m - [32mINFO[0m - Router response: 'router'
+2026-01-04 15:20:02,821 - [34morchestrator.adapter_selector[0m - [32mINFO[0m - Selected adapter 'router' with confidence 0.90
+2026-01-04 15:20:02,821 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - DEBUG execute_stream: routing={'intent': 'router', 'adapter': 'router', 'confidence': 0.9, 'method': 'reasoning', 'routing_decision': {'model': 'router', 'action': 'process', 'parameters': {}}}
+2026-01-04 15:20:40,363 - [34m__main__[0m - [32mINFO[0m - Streaming chat request: Refresh the glasses catalog...
+2026-01-04 15:20:40,364 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - DEBUG: No image path extracted from user_query: Refresh the glasses catalog...
+2026-01-04 15:20:40,365 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - DEBUG execute_stream: routing={'intent': 'tool_use', 'matched_rule': {'name': 'refresh_catalog', 'triggers': ['refresh catalog', 'update catalog', 'fetch glasses'], 'model': 'optician_tools', 'action': 'refresh_glasses_catalog', 'parameters': {'limit': 500}, 'output_format': {'template': 'Catalog refreshed successfully. Stats: {result}'}}, 'routing_decision': {'model': 'optician_tools', 'action': 'refresh_glasses_catalog', 'parameters': {'limit': 500}}}
+2026-01-04 15:20:40,366 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - DEBUG _execute_single_step: model=optician_tools, action=refresh_glasses_catalog, params={'limit': 500}
+2026-01-04 15:20:40,366 - [34mmcp_server.server[0m - [32mINFO[0m - Calling tool: refresh_glasses_catalog
+2026-01-04 15:20:40,368 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Starting enhanced catalog refresh with Playwright...
+2026-01-04 15:20:41,966 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Loading https://doctoroptic.cz/katalog-bryli/...
+2026-01-04 15:20:44,333 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Scrolling to load all products...
+2026-01-04 15:20:44,380 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Initial load: 31 products
+2026-01-04 15:20:44,390 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Waiting for lazy load...
+2026-01-04 15:20:48,432 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Current count: 62
+2026-01-04 15:20:48,435 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Waiting for lazy load...
+2026-01-04 15:20:52,495 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Current count: 124
+2026-01-04 15:20:52,498 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Waiting for lazy load...
+2026-01-04 15:20:56,551 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Current count: 186
+2026-01-04 15:20:56,556 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Waiting for lazy load...
+2026-01-04 15:21:00,657 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Current count: 248
+2026-01-04 15:21:00,663 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Waiting for lazy load...
+2026-01-04 15:21:04,751 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Current count: 296
+2026-01-04 15:21:04,759 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Waiting for lazy load...
+2026-01-04 15:21:08,838 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Current count: 296
+2026-01-04 15:21:08,838 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - No new items loaded (attempt 1/3)
+2026-01-04 15:21:08,846 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Waiting for lazy load...
+2026-01-04 15:21:12,934 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Current count: 296
+2026-01-04 15:21:12,934 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - No new items loaded (attempt 2/3)
+2026-01-04 15:21:12,940 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Waiting for lazy load...
+2026-01-04 15:21:17,039 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Current count: 296
+2026-01-04 15:21:17,039 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - No new items loaded (attempt 3/3)
+2026-01-04 15:21:17,039 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Stopping: No new items after 3 tries.
+2026-01-04 15:21:17,192 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Found 296 total products
+2026-01-04 15:22:17,215 - [34mmcp_server.optician.scraper[0m - [31mERROR[0m - Vision style detection failed: HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=30)
+2026-01-04 15:23:17,713 - [34mmcp_server.optician.scraper[0m - [31mERROR[0m - Vision style detection failed: HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=30)
+2026-01-04 15:24:40,917 - [34mroot[0m - [32mINFO[0m - Logging system initialized
+2026-01-04 15:24:40,918 - [34m__main__[0m - [32mINFO[0m - Using configuration file: /Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/configs/runtime.yaml
+2026-01-04 15:24:40,918 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Hardware detected: HardwareInfo(platform=Darwin, cuda=False, mps=True, arc=False, intel_gpu=False, npu=False, cpu_count=8, memory_gb=8.0)
+2026-01-04 15:24:40,918 - [34mruntime.unified_inference[0m - [32mINFO[0m - Initializing unified inference API
+2026-01-04 15:24:40,918 - [34mruntime.unified_inference[0m - [32mINFO[0m - Hardware: HardwareInfo(platform=Darwin, cuda=False, mps=True, arc=False, intel_gpu=False, npu=False, cpu_count=8, memory_gb=8.0)
+2026-01-04 15:24:40,918 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Hardware detected: HardwareInfo(platform=Darwin, cuda=False, mps=True, arc=False, intel_gpu=False, npu=False, cpu_count=8, memory_gb=8.0)
+2026-01-04 15:24:40,918 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Detected Apple Silicon with Metal - using llama.cpp Metal runtime
+2026-01-04 15:24:40,919 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Applying Apple Silicon configuration
+2026-01-04 15:24:40,919 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Initializing llama.cpp runtime with Metal acceleration
+2026-01-04 15:24:40,955 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - llama-cpp-python imported successfully
+2026-01-04 15:24:40,956 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Initializing multi-model system for llama.cpp...
+2026-01-04 15:24:40,961 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loaded adapters config from configs/adapters.yaml
+2026-01-04 15:24:40,961 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading router model...
+2026-01-04 15:24:40,961 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/qwen2.5-0.5b-instruct-q4_k_m.gguf
+2026-01-04 15:24:41,683 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Multi-model initialized. Specialists: ['main', 'fallback', 'code', 'math', 'knowledge', 'summary', 'ocr', 'vision', 'vision_llm']
+2026-01-04 15:24:41,683 - [34mruntime.unified_inference[0m - [32mINFO[0m - Runtime initialized: llama.cpp
+2026-01-04 15:24:41,688 - [34morchestrator.adapter_manager[0m - [32mINFO[0m - Loaded 10 adapters from registry
+2026-01-04 15:24:41,688 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - Multi-model mode is enabled - router will be loaded automatically
+2026-01-04 15:24:41,688 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - Skipping base model loading
+2026-01-04 15:24:41,695 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - Auto-detected Apple Silicon, using MPS
+2026-01-04 15:24:41,695 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - EmbeddingService initialized
+2026-01-04 15:24:41,802 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - ChromaDB VectorStore initialized at knowledge_base/vectorstore
+2026-01-04 15:24:41,808 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - Collection loaded (0 vectors)
+2026-01-04 15:24:41,808 - [34mknowledge_base.ingest[0m - [32mINFO[0m - DocumentIngestion initialized
+2026-01-04 15:24:41,808 - [34mmcp_server.server[0m - [32mINFO[0m - Auto-discovering tools in mcp_server/tools
+2026-01-04 15:24:41,809 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: create_sqlite_table
+2026-01-04 15:24:41,809 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_sqlite_schema
+2026-01-04 15:24:41,809 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: insert_sqlite_data
+2026-01-04 15:24:41,809 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: query_sqlite
+2026-01-04 15:24:41,809 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded plugins from db_tools
+2026-01-04 15:24:41,839 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: download_file
+2026-01-04 15:24:41,839 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: fetch_webpage
+2026-01-04 15:24:41,839 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: http_get
+2026-01-04 15:24:41,839 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: http_post
+2026-01-04 15:24:41,839 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded plugins from http_tools
+2026-01-04 15:24:41,839 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: delete_file
+2026-01-04 15:24:41,839 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: list_directory
+2026-01-04 15:24:41,839 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: read_file
+2026-01-04 15:24:41,840 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: search_files
+2026-01-04 15:24:41,840 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: write_file
+2026-01-04 15:24:41,840 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded plugins from file_tools
+2026-01-04 15:24:41,840 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: convert_time
+2026-01-04 15:24:41,840 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_current_date
+2026-01-04 15:24:41,840 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_current_time
+2026-01-04 15:24:41,840 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_datetime
+2026-01-04 15:24:41,840 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded plugins from time_tools
+2026-01-04 15:24:41,966 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: analyze_user_face
+2026-01-04 15:24:41,966 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_glasses_recommendations
+2026-01-04 15:24:41,966 - [34mmcp_server.server[0m - [32mINFO[0m - Registered resource handler for scheme: optician
+2026-01-04 15:24:41,966 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: refresh_glasses_catalog
+2026-01-04 15:24:41,966 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: search_glasses_catalog
+2026-01-04 15:24:41,966 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: try_on_glasses
+2026-01-04 15:24:41,966 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded plugins from optician_tools
+2026-01-04 15:24:41,966 - [34mmcp_server.server[0m - [32mINFO[0m - MCPServer initialized with 22 tools
+2026-01-04 15:24:41,967 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - OrchestratorService initialized with adapter system
+2026-01-04 15:24:41,967 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - Auto-detected Apple Silicon, using MPS
+2026-01-04 15:24:41,967 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - EmbeddingService initialized
+2026-01-04 15:24:41,968 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - ChromaDB VectorStore initialized at knowledge_base/vectorstore
+2026-01-04 15:24:41,968 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - Collection loaded (0 vectors)
+2026-01-04 15:24:41,968 - [34mknowledge_base.ingest[0m - [32mINFO[0m - DocumentIngestion initialized
+2026-01-04 15:24:41,968 - [34m__main__[0m - [32mINFO[0m - Initializing OCR service...
+2026-01-04 15:24:41,968 - [34mmodel_services.ocr_service[0m - [32mINFO[0m - OCRService initialized (backend=easyocr, lang=en)
+2026-01-04 15:24:41,968 - [34m__main__[0m - [32mINFO[0m - OCR service backend: easyocr
+2026-01-04 15:24:41,968 - [34m__main__[0m - [32mINFO[0m - Pre-initializing EasyOCR reader...
+2026-01-04 15:24:41,968 - [34mmodel_services.ocr_service[0m - [32mINFO[0m - Initializing EasyOCR reader...
+2026-01-04 15:24:44,945 - [34mmodel_services.ocr_service[0m - [32mINFO[0m - EasyOCR reader initialized
+2026-01-04 15:24:44,950 - [34m__main__[0m - [32mINFO[0m - EasyOCR reader ready
+2026-01-04 15:24:44,950 - [34mmodel_services.vision_service[0m - [32mINFO[0m - Auto-detected Apple Silicon, using MPS
+2026-01-04 15:24:44,950 - [34mmodel_services.vision_service[0m - [32mINFO[0m - VisionService initialized
+2026-01-04 15:24:44,950 - [34m__main__[0m - [32mINFO[0m - FastAPI application initialized with config: /Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/configs/runtime.yaml
+2026-01-04 15:24:51,412 - [34m__main__[0m - [32mINFO[0m - Streaming chat request: Refresh the glasses catalog...
+2026-01-04 15:24:51,413 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - DEBUG: No image path extracted from user_query: Refresh the glasses catalog...
+2026-01-04 15:24:51,413 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - DEBUG execute_stream: routing={'intent': 'tool_use', 'matched_rule': {'name': 'refresh_catalog', 'triggers': ['refresh catalog', 'update catalog', 'fetch glasses'], 'model': 'optician_tools', 'action': 'refresh_glasses_catalog', 'parameters': {'limit': 500}, 'output_format': {'template': 'Catalog refreshed successfully. Stats: {result}'}}, 'routing_decision': {'model': 'optician_tools', 'action': 'refresh_glasses_catalog', 'parameters': {'limit': 500}}}
+2026-01-04 15:24:51,414 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - DEBUG _execute_single_step: model=optician_tools, action=refresh_glasses_catalog, params={'limit': 500}
+2026-01-04 15:24:51,414 - [34mmcp_server.server[0m - [32mINFO[0m - Calling tool: refresh_glasses_catalog
+2026-01-04 15:24:51,415 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Starting enhanced catalog refresh with Playwright...
+2026-01-04 15:24:52,598 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Loading https://doctoroptic.cz/katalog-bryli/...
+2026-01-04 15:24:54,908 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Scrolling to load all products...
+2026-01-04 15:24:54,973 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Initial load: 31 products
+2026-01-04 15:24:54,976 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Waiting for lazy load...
+2026-01-04 15:24:59,006 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Current count: 62
+2026-01-04 15:24:59,009 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Waiting for lazy load...
+2026-01-04 15:25:03,042 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Current count: 124
+2026-01-04 15:25:03,045 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Waiting for lazy load...
+2026-01-04 15:25:07,119 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Current count: 186
+2026-01-04 15:25:07,123 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Waiting for lazy load...
+2026-01-04 15:25:11,199 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Current count: 217
+2026-01-04 15:25:11,204 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Waiting for lazy load...
+2026-01-04 15:25:15,305 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Current count: 279
+2026-01-04 15:25:15,312 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Waiting for lazy load...
+2026-01-04 15:25:19,406 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Current count: 296
+2026-01-04 15:25:19,412 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Waiting for lazy load...
+2026-01-04 15:25:23,505 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Current count: 296
+2026-01-04 15:25:23,505 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - No new items loaded (attempt 1/3)
+2026-01-04 15:25:23,511 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Waiting for lazy load...
+2026-01-04 15:25:27,581 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Current count: 296
+2026-01-04 15:25:27,581 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - No new items loaded (attempt 2/3)
+2026-01-04 15:25:27,588 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Waiting for lazy load...
+2026-01-04 15:25:31,699 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Current count: 296
+2026-01-04 15:25:31,699 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - No new items loaded (attempt 3/3)
+2026-01-04 15:25:31,699 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Stopping: No new items after 3 tries.
+2026-01-04 15:25:31,851 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Found 296 total products
+2026-01-04 15:29:31,878 - [34mmcp_server.optician.scraper[0m - [31mERROR[0m - Vision style detection failed: HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=120)
+2026-01-04 15:33:32,347 - [34mmcp_server.optician.scraper[0m - [31mERROR[0m - Vision style detection failed: HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=120)
+2026-01-04 15:35:30,887 - [34mroot[0m - [32mINFO[0m - Logging system initialized
+2026-01-04 15:35:30,887 - [34m__main__[0m - [32mINFO[0m - Using configuration file: /Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/configs/runtime.yaml
+2026-01-04 15:35:30,887 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Hardware detected: HardwareInfo(platform=Darwin, cuda=False, mps=True, arc=False, intel_gpu=False, npu=False, cpu_count=8, memory_gb=8.0)
+2026-01-04 15:35:30,887 - [34mruntime.unified_inference[0m - [32mINFO[0m - Initializing unified inference API
+2026-01-04 15:35:30,887 - [34mruntime.unified_inference[0m - [32mINFO[0m - Hardware: HardwareInfo(platform=Darwin, cuda=False, mps=True, arc=False, intel_gpu=False, npu=False, cpu_count=8, memory_gb=8.0)
+2026-01-04 15:35:30,887 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Hardware detected: HardwareInfo(platform=Darwin, cuda=False, mps=True, arc=False, intel_gpu=False, npu=False, cpu_count=8, memory_gb=8.0)
+2026-01-04 15:35:30,887 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Detected Apple Silicon with Metal - using llama.cpp Metal runtime
+2026-01-04 15:35:30,888 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Applying Apple Silicon configuration
+2026-01-04 15:35:30,888 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Initializing llama.cpp runtime with Metal acceleration
+2026-01-04 15:35:30,923 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - llama-cpp-python imported successfully
+2026-01-04 15:35:30,923 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Initializing multi-model system for llama.cpp...
+2026-01-04 15:35:30,928 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loaded adapters config from configs/adapters.yaml
+2026-01-04 15:35:30,928 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading router model...
+2026-01-04 15:35:30,928 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/qwen2.5-0.5b-instruct-q4_k_m.gguf
+2026-01-04 15:35:31,637 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Multi-model initialized. Specialists: ['main', 'fallback', 'code', 'math', 'knowledge', 'summary', 'ocr', 'vision', 'vision_llm']
+2026-01-04 15:35:31,638 - [34mruntime.unified_inference[0m - [32mINFO[0m - Runtime initialized: llama.cpp
+2026-01-04 15:35:31,642 - [34morchestrator.adapter_manager[0m - [32mINFO[0m - Loaded 10 adapters from registry
+2026-01-04 15:35:31,642 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - Multi-model mode is enabled - router will be loaded automatically
+2026-01-04 15:35:31,642 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - Skipping base model loading
+2026-01-04 15:35:31,650 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - Auto-detected Apple Silicon, using MPS
+2026-01-04 15:35:31,650 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - EmbeddingService initialized
+2026-01-04 15:35:31,763 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - ChromaDB VectorStore initialized at knowledge_base/vectorstore
+2026-01-04 15:35:31,771 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - Collection loaded (0 vectors)
+2026-01-04 15:35:31,771 - [34mknowledge_base.ingest[0m - [32mINFO[0m - DocumentIngestion initialized
+2026-01-04 15:35:31,771 - [34mmcp_server.server[0m - [32mINFO[0m - Auto-discovering tools in mcp_server/tools
+2026-01-04 15:35:31,772 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: create_sqlite_table
+2026-01-04 15:35:31,772 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_sqlite_schema
+2026-01-04 15:35:31,772 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: insert_sqlite_data
+2026-01-04 15:35:31,772 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: query_sqlite
+2026-01-04 15:35:31,772 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded plugins from db_tools
+2026-01-04 15:35:31,805 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: download_file
+2026-01-04 15:35:31,805 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: fetch_webpage
+2026-01-04 15:35:31,805 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: http_get
+2026-01-04 15:35:31,805 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: http_post
+2026-01-04 15:35:31,805 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded plugins from http_tools
+2026-01-04 15:35:31,805 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: delete_file
+2026-01-04 15:35:31,805 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: list_directory
+2026-01-04 15:35:31,806 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: read_file
+2026-01-04 15:35:31,806 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: search_files
+2026-01-04 15:35:31,806 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: write_file
+2026-01-04 15:35:31,806 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded plugins from file_tools
+2026-01-04 15:35:31,806 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: convert_time
+2026-01-04 15:35:31,806 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_current_date
+2026-01-04 15:35:31,806 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_current_time
+2026-01-04 15:35:31,806 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_datetime
+2026-01-04 15:35:31,806 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded plugins from time_tools
+2026-01-04 15:35:31,947 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: analyze_user_face
+2026-01-04 15:35:31,948 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_glasses_recommendations
+2026-01-04 15:35:31,948 - [34mmcp_server.server[0m - [32mINFO[0m - Registered resource handler for scheme: optician
+2026-01-04 15:35:31,948 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: refresh_glasses_catalog
+2026-01-04 15:35:31,948 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: search_glasses_catalog
+2026-01-04 15:35:31,948 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: try_on_glasses
+2026-01-04 15:35:31,948 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded plugins from optician_tools
+2026-01-04 15:35:31,948 - [34mmcp_server.server[0m - [32mINFO[0m - MCPServer initialized with 22 tools
+2026-01-04 15:35:31,948 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - OrchestratorService initialized with adapter system
+2026-01-04 15:35:31,948 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - Auto-detected Apple Silicon, using MPS
+2026-01-04 15:35:31,948 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - EmbeddingService initialized
+2026-01-04 15:35:31,949 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - ChromaDB VectorStore initialized at knowledge_base/vectorstore
+2026-01-04 15:35:31,950 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - Collection loaded (0 vectors)
+2026-01-04 15:35:31,950 - [34mknowledge_base.ingest[0m - [32mINFO[0m - DocumentIngestion initialized
+2026-01-04 15:35:31,950 - [34m__main__[0m - [32mINFO[0m - Initializing OCR service...
+2026-01-04 15:35:31,950 - [34mmodel_services.ocr_service[0m - [32mINFO[0m - OCRService initialized (backend=easyocr, lang=en)
+2026-01-04 15:35:31,950 - [34m__main__[0m - [32mINFO[0m - OCR service backend: easyocr
+2026-01-04 15:35:31,950 - [34m__main__[0m - [32mINFO[0m - Pre-initializing EasyOCR reader...
+2026-01-04 15:35:31,950 - [34mmodel_services.ocr_service[0m - [32mINFO[0m - Initializing EasyOCR reader...
+2026-01-04 15:35:34,548 - [34mmodel_services.ocr_service[0m - [32mINFO[0m - EasyOCR reader initialized
+2026-01-04 15:35:34,550 - [34m__main__[0m - [32mINFO[0m - EasyOCR reader ready
+2026-01-04 15:35:34,550 - [34mmodel_services.vision_service[0m - [32mINFO[0m - Auto-detected Apple Silicon, using MPS
+2026-01-04 15:35:34,550 - [34mmodel_services.vision_service[0m - [32mINFO[0m - VisionService initialized
+2026-01-04 15:35:34,550 - [34m__main__[0m - [32mINFO[0m - FastAPI application initialized with config: /Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/configs/runtime.yaml
+2026-01-04 15:35:36,556 - [34m__main__[0m - [32mINFO[0m - Streaming chat request: Refresh the glasses catalog...
+2026-01-04 15:35:36,557 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - DEBUG: No image path extracted from user_query: Refresh the glasses catalog...
+2026-01-04 15:35:36,557 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - DEBUG execute_stream: routing={'intent': 'tool_use', 'matched_rule': {'name': 'refresh_catalog', 'triggers': ['refresh catalog', 'update catalog', 'fetch glasses'], 'model': 'optician_tools', 'action': 'refresh_glasses_catalog', 'parameters': {'limit': 500}, 'output_format': {'template': 'Catalog refreshed successfully. Stats: {result}'}}, 'routing_decision': {'model': 'optician_tools', 'action': 'refresh_glasses_catalog', 'parameters': {'limit': 500}}}
+2026-01-04 15:35:36,558 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - DEBUG _execute_single_step: model=optician_tools, action=refresh_glasses_catalog, params={'limit': 500}
+2026-01-04 15:35:36,558 - [34mmcp_server.server[0m - [32mINFO[0m - Calling tool: refresh_glasses_catalog
+2026-01-04 15:35:36,558 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Starting enhanced catalog refresh with Playwright...
+2026-01-04 15:35:38,488 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Loading https://doctoroptic.cz/katalog-bryli/...
+2026-01-04 15:35:40,875 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Scrolling to load all products...
+2026-01-04 15:35:40,921 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Initial load: 31 products
+2026-01-04 15:35:40,931 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Waiting for lazy load...
+2026-01-04 15:35:44,994 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Current count: 62
+2026-01-04 15:35:44,996 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Waiting for lazy load...
+2026-01-04 15:35:49,070 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Current count: 124
+2026-01-04 15:35:49,087 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Waiting for lazy load...
+2026-01-04 15:35:53,169 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Current count: 186
+2026-01-04 15:35:53,175 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Waiting for lazy load...
+2026-01-04 15:35:57,272 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Current count: 248
+2026-01-04 15:35:57,281 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Waiting for lazy load...
+2026-01-04 15:36:01,363 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Current count: 296
+2026-01-04 15:36:01,370 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Waiting for lazy load...
+2026-01-04 15:36:05,464 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Current count: 296
+2026-01-04 15:36:05,464 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - No new items loaded (attempt 1/3)
+2026-01-04 15:36:05,470 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Waiting for lazy load...
+2026-01-04 15:36:09,562 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Current count: 296
+2026-01-04 15:36:09,562 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - No new items loaded (attempt 2/3)
+2026-01-04 15:36:09,568 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Waiting for lazy load...
+2026-01-04 15:36:13,668 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Current count: 296
+2026-01-04 15:36:13,668 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - No new items loaded (attempt 3/3)
+2026-01-04 15:36:13,668 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Stopping: No new items after 3 tries.
+2026-01-04 15:36:13,880 - [34mmcp_server.optician.scraper[0m - [32mINFO[0m - Found 296 total products
+2026-01-04 15:38:13,890 - [34mmcp_server.optician.scraper[0m - [31mERROR[0m - Vision AI analysis failed: HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=120)
+2026-01-04 15:40:14,228 - [34mmcp_server.optician.scraper[0m - [31mERROR[0m - Vision AI analysis failed: HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=120)
+2026-01-04 15:42:14,478 - [34mmcp_server.optician.scraper[0m - [31mERROR[0m - Vision AI analysis failed: HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=120)
+2026-01-04 17:32:38,602 - [34mroot[0m - [32mINFO[0m - Logging system initialized
+2026-01-04 17:32:38,603 - [34m__main__[0m - [32mINFO[0m - Using configuration file: /Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/configs/runtime.yaml
+2026-01-04 17:32:38,603 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Hardware detected: HardwareInfo(platform=Darwin, cuda=False, mps=True, arc=False, intel_gpu=False, npu=False, cpu_count=8, memory_gb=8.0)
+2026-01-04 17:32:38,603 - [34mruntime.unified_inference[0m - [32mINFO[0m - Initializing unified inference API
+2026-01-04 17:32:38,603 - [34mruntime.unified_inference[0m - [32mINFO[0m - Hardware: HardwareInfo(platform=Darwin, cuda=False, mps=True, arc=False, intel_gpu=False, npu=False, cpu_count=8, memory_gb=8.0)
+2026-01-04 17:32:38,603 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Hardware detected: HardwareInfo(platform=Darwin, cuda=False, mps=True, arc=False, intel_gpu=False, npu=False, cpu_count=8, memory_gb=8.0)
+2026-01-04 17:32:38,603 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Detected Apple Silicon with Metal - using llama.cpp Metal runtime
+2026-01-04 17:32:38,604 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Applying Apple Silicon configuration
+2026-01-04 17:32:38,604 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Initializing llama.cpp runtime with Metal acceleration
+2026-01-04 17:32:38,641 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - llama-cpp-python imported successfully
+2026-01-04 17:32:38,642 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Initializing multi-model system for llama.cpp...
+2026-01-04 17:32:38,646 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loaded adapters config from configs/adapters.yaml
+2026-01-04 17:32:38,646 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading router model...
+2026-01-04 17:32:38,646 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/qwen2.5-0.5b-instruct-q4_k_m.gguf
+2026-01-04 17:32:39,474 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Multi-model initialized. Specialists: ['main', 'fallback', 'code', 'math', 'knowledge', 'summary', 'ocr', 'vision', 'vision_llm']
+2026-01-04 17:32:39,474 - [34mruntime.unified_inference[0m - [32mINFO[0m - Runtime initialized: llama.cpp
+2026-01-04 17:32:39,479 - [34morchestrator.adapter_manager[0m - [32mINFO[0m - Loaded 10 adapters from registry
+2026-01-04 17:32:39,480 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - Multi-model mode is enabled - router will be loaded automatically
+2026-01-04 17:32:39,480 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - Skipping base model loading
+2026-01-04 17:32:39,497 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - Auto-detected Apple Silicon, using MPS
+2026-01-04 17:32:39,497 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - EmbeddingService initialized
+2026-01-04 17:32:39,935 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - ChromaDB VectorStore initialized at knowledge_base/vectorstore
+2026-01-04 17:32:39,943 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - Collection loaded (0 vectors)
+2026-01-04 17:32:39,943 - [34mknowledge_base.ingest[0m - [32mINFO[0m - DocumentIngestion initialized
+2026-01-04 17:32:39,943 - [34mmcp_server.server[0m - [32mINFO[0m - Auto-discovering tools in mcp_server/tools
+2026-01-04 17:32:39,944 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: create_sqlite_table
+2026-01-04 17:32:39,944 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_sqlite_schema
+2026-01-04 17:32:39,944 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: insert_sqlite_data
+2026-01-04 17:32:39,944 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: query_sqlite
+2026-01-04 17:32:39,944 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded plugins from db_tools
+2026-01-04 17:32:39,977 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: download_file
+2026-01-04 17:32:39,977 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: fetch_webpage
+2026-01-04 17:32:39,977 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: http_get
+2026-01-04 17:32:39,977 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: http_post
+2026-01-04 17:32:39,977 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded plugins from http_tools
+2026-01-04 17:32:39,978 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: delete_file
+2026-01-04 17:32:39,978 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: list_directory
+2026-01-04 17:32:39,978 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: read_file
+2026-01-04 17:32:39,978 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: search_files
+2026-01-04 17:32:39,978 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: write_file
+2026-01-04 17:32:39,978 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded plugins from file_tools
+2026-01-04 17:32:39,978 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: convert_time
+2026-01-04 17:32:39,978 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_current_date
+2026-01-04 17:32:39,978 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_current_time
+2026-01-04 17:32:39,978 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_datetime
+2026-01-04 17:32:39,979 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded plugins from time_tools
+2026-01-04 17:32:40,133 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: analyze_user_face
+2026-01-04 17:32:40,133 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_glasses_recommendations
+2026-01-04 17:32:40,133 - [34mmcp_server.server[0m - [32mINFO[0m - Registered resource handler for scheme: optician
+2026-01-04 17:32:40,134 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: refresh_glasses_catalog
+2026-01-04 17:32:40,134 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: search_glasses_catalog
+2026-01-04 17:32:40,134 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: try_on_glasses
+2026-01-04 17:32:40,134 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded plugins from optician_tools
+2026-01-04 17:32:40,134 - [34mmcp_server.server[0m - [32mINFO[0m - MCPServer initialized with 22 tools
+2026-01-04 17:32:40,134 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - OrchestratorService initialized with adapter system
+2026-01-04 17:32:40,134 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - Auto-detected Apple Silicon, using MPS
+2026-01-04 17:32:40,134 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - EmbeddingService initialized
+2026-01-04 17:32:40,135 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - ChromaDB VectorStore initialized at knowledge_base/vectorstore
+2026-01-04 17:32:40,136 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - Collection loaded (0 vectors)
+2026-01-04 17:32:40,136 - [34mknowledge_base.ingest[0m - [32mINFO[0m - DocumentIngestion initialized
+2026-01-04 17:32:40,136 - [34m__main__[0m - [32mINFO[0m - Initializing OCR service...
+2026-01-04 17:32:40,136 - [34mmodel_services.ocr_service[0m - [32mINFO[0m - OCRService initialized (backend=easyocr, lang=en)
+2026-01-04 17:32:40,136 - [34m__main__[0m - [32mINFO[0m - OCR service backend: easyocr
+2026-01-04 17:32:40,136 - [34m__main__[0m - [32mINFO[0m - Pre-initializing EasyOCR reader...
+2026-01-04 17:32:40,136 - [34mmodel_services.ocr_service[0m - [32mINFO[0m - Initializing EasyOCR reader...
+2026-01-04 17:32:42,652 - [34mmodel_services.ocr_service[0m - [32mINFO[0m - EasyOCR reader initialized
+2026-01-04 17:32:42,653 - [34m__main__[0m - [32mINFO[0m - EasyOCR reader ready
+2026-01-04 17:32:42,653 - [34mmodel_services.vision_service[0m - [32mINFO[0m - Auto-detected Apple Silicon, using MPS
+2026-01-04 17:32:42,653 - [34mmodel_services.vision_service[0m - [32mINFO[0m - VisionService initialized
+2026-01-04 17:32:42,653 - [34m__main__[0m - [32mINFO[0m - FastAPI application initialized with config: /Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/configs/runtime.yaml
+2026-01-04 17:47:24,404 - [34m__main__[0m - [32mINFO[0m - Shutting down - cleaning up models...
+2026-01-04 17:47:24,406 - [34m__main__[0m - [32mINFO[0m - Cleanup completed successfully
+2026-01-04 17:50:29,979 - [34mroot[0m - [32mINFO[0m - Logging system initialized
+2026-01-04 17:50:29,979 - [34m__main__[0m - [32mINFO[0m - Using configuration file: /Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/configs/runtime.yaml
+2026-01-04 17:50:29,980 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Hardware detected: HardwareInfo(platform=Darwin, cuda=False, mps=True, arc=False, intel_gpu=False, npu=False, cpu_count=8, memory_gb=8.0)
+2026-01-04 17:50:29,980 - [34mruntime.unified_inference[0m - [32mINFO[0m - Initializing unified inference API
+2026-01-04 17:50:29,980 - [34mruntime.unified_inference[0m - [32mINFO[0m - Hardware: HardwareInfo(platform=Darwin, cuda=False, mps=True, arc=False, intel_gpu=False, npu=False, cpu_count=8, memory_gb=8.0)
+2026-01-04 17:50:29,980 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Hardware detected: HardwareInfo(platform=Darwin, cuda=False, mps=True, arc=False, intel_gpu=False, npu=False, cpu_count=8, memory_gb=8.0)
+2026-01-04 17:50:29,980 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Detected Apple Silicon with Metal - using llama.cpp Metal runtime
+2026-01-04 17:50:29,980 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Applying Apple Silicon configuration
+2026-01-04 17:50:29,980 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Initializing llama.cpp runtime with Metal acceleration
+2026-01-04 17:50:30,015 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - llama-cpp-python imported successfully
+2026-01-04 17:50:30,015 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Initializing multi-model system for llama.cpp...
+2026-01-04 17:50:30,019 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loaded adapters config from configs/adapters.yaml
+2026-01-04 17:50:30,019 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading router model...
+2026-01-04 17:50:30,020 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/qwen2.5-0.5b-instruct-q4_k_m.gguf
+2026-01-04 17:50:30,748 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Multi-model initialized. Specialists: ['main', 'fallback', 'code', 'math', 'knowledge', 'summary', 'ocr', 'vision', 'vision_llm']
+2026-01-04 17:50:30,748 - [34mruntime.unified_inference[0m - [32mINFO[0m - Runtime initialized: llama.cpp
+2026-01-04 17:50:30,753 - [34morchestrator.adapter_manager[0m - [32mINFO[0m - Loaded 10 adapters from registry
+2026-01-04 17:50:30,753 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - Multi-model mode is enabled - router will be loaded automatically
+2026-01-04 17:50:30,753 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - Skipping base model loading
+2026-01-04 17:50:30,760 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - Auto-detected Apple Silicon, using MPS
+2026-01-04 17:50:30,760 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - EmbeddingService initialized
+2026-01-04 17:50:30,857 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - ChromaDB VectorStore initialized at knowledge_base/vectorstore
+2026-01-04 17:50:30,861 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - Collection loaded (0 vectors)
+2026-01-04 17:50:30,861 - [34mknowledge_base.ingest[0m - [32mINFO[0m - DocumentIngestion initialized
+2026-01-04 17:50:30,861 - [34mmcp_server.server[0m - [32mINFO[0m - Auto-discovering tools in mcp_server/tools
+2026-01-04 17:50:30,862 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: create_sqlite_table
+2026-01-04 17:50:30,862 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_sqlite_schema
+2026-01-04 17:50:30,862 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: insert_sqlite_data
+2026-01-04 17:50:30,862 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: query_sqlite
+2026-01-04 17:50:30,862 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded plugins from db_tools
+2026-01-04 17:50:30,891 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: download_file
+2026-01-04 17:50:30,891 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: fetch_webpage
+2026-01-04 17:50:30,892 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: http_get
+2026-01-04 17:50:30,892 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: http_post
+2026-01-04 17:50:30,892 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded plugins from http_tools
+2026-01-04 17:50:30,892 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: delete_file
+2026-01-04 17:50:30,892 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: list_directory
+2026-01-04 17:50:30,892 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: read_file
+2026-01-04 17:50:30,892 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: search_files
+2026-01-04 17:50:30,892 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: write_file
+2026-01-04 17:50:30,892 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded plugins from file_tools
+2026-01-04 17:50:30,893 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: convert_time
+2026-01-04 17:50:30,893 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_current_date
+2026-01-04 17:50:30,893 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_current_time
+2026-01-04 17:50:30,893 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_datetime
+2026-01-04 17:50:30,893 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded plugins from time_tools
+2026-01-04 17:50:31,037 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: analyze_user_face
+2026-01-04 17:50:31,037 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_glasses_recommendations
+2026-01-04 17:50:31,037 - [34mmcp_server.server[0m - [32mINFO[0m - Registered resource handler for scheme: optician
+2026-01-04 17:50:31,038 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: refresh_glasses_catalog
+2026-01-04 17:50:31,038 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: search_glasses_catalog
+2026-01-04 17:50:31,038 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: try_on_glasses
+2026-01-04 17:50:31,038 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded plugins from optician_tools
+2026-01-04 17:50:31,038 - [34mmcp_server.server[0m - [32mINFO[0m - MCPServer initialized with 22 tools
+2026-01-04 17:50:31,038 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - OrchestratorService initialized with adapter system
+2026-01-04 17:50:31,038 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - Auto-detected Apple Silicon, using MPS
+2026-01-04 17:50:31,038 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - EmbeddingService initialized
+2026-01-04 17:50:31,039 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - ChromaDB VectorStore initialized at knowledge_base/vectorstore
+2026-01-04 17:50:31,039 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - Collection loaded (0 vectors)
+2026-01-04 17:50:31,040 - [34mknowledge_base.ingest[0m - [32mINFO[0m - DocumentIngestion initialized
+2026-01-04 17:50:31,040 - [34m__main__[0m - [32mINFO[0m - Initializing OCR service...
+2026-01-04 17:50:31,040 - [34mmodel_services.ocr_service[0m - [32mINFO[0m - OCRService initialized (backend=easyocr, lang=en)
+2026-01-04 17:50:31,040 - [34m__main__[0m - [32mINFO[0m - OCR service backend: easyocr
+2026-01-04 17:50:31,040 - [34m__main__[0m - [32mINFO[0m - Pre-initializing EasyOCR reader...
+2026-01-04 17:50:31,040 - [34mmodel_services.ocr_service[0m - [32mINFO[0m - Initializing EasyOCR reader...
+2026-01-04 17:50:33,564 - [34mmodel_services.ocr_service[0m - [32mINFO[0m - EasyOCR reader initialized
+2026-01-04 17:50:33,565 - [34m__main__[0m - [32mINFO[0m - EasyOCR reader ready
+2026-01-04 17:50:33,566 - [34mmodel_services.vision_service[0m - [32mINFO[0m - Auto-detected Apple Silicon, using MPS
+2026-01-04 17:50:33,566 - [34mmodel_services.vision_service[0m - [32mINFO[0m - VisionService initialized
+2026-01-04 17:50:33,566 - [34m__main__[0m - [32mINFO[0m - FastAPI application initialized with config: /Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/configs/runtime.yaml
+2026-01-04 17:50:36,523 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_000.jpg
+2026-01-04 17:50:36,529 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:50:36,529 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:50:36,529 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:50:36,529 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:50:40,519 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 3.99s
+2026-01-04 17:50:46,452 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 9.93s (inference: 5.90s)
+2026-01-04 17:50:47,507 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_001.jpg
+2026-01-04 17:50:47,518 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:50:47,518 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:50:47,518 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:50:47,518 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:50:47,817 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.31s
+2026-01-04 17:50:52,157 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 4.65s (inference: 4.31s)
+2026-01-04 17:50:53,199 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_002.jpg
+2026-01-04 17:50:53,218 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:50:53,218 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:50:53,218 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:50:53,218 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:50:53,518 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.32s
+2026-01-04 17:50:57,016 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 3.81s (inference: 3.47s)
+2026-01-04 17:50:58,047 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_003.jpg
+2026-01-04 17:50:58,059 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:50:58,060 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:50:58,060 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:50:58,060 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:50:58,370 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.32s
+2026-01-04 17:51:15,997 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 17.94s (inference: 17.58s)
+2026-01-04 17:51:17,190 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_004.jpg
+2026-01-04 17:51:17,204 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:51:17,204 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:51:17,204 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:51:17,204 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:51:17,566 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.37s
+2026-01-04 17:51:21,912 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 4.71s (inference: 4.32s)
+2026-01-04 17:52:16,507 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_000.jpg
+2026-01-04 17:52:16,515 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:52:16,515 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:52:16,515 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:52:16,515 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:52:19,578 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 3.07s
+2026-01-04 17:52:22,726 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 6.21s (inference: 3.12s)
+2026-01-04 17:52:23,778 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_001.jpg
+2026-01-04 17:52:23,790 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:52:23,790 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:52:23,790 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:52:23,790 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:52:25,256 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 1.48s
+2026-01-04 17:52:29,317 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 5.54s (inference: 4.03s)
+2026-01-04 17:52:30,416 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_002.jpg
+2026-01-04 17:52:30,427 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:52:30,428 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:52:30,428 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:52:30,428 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:52:30,834 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.42s
+2026-01-04 17:52:34,164 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 3.75s (inference: 3.30s)
+2026-01-04 17:52:35,218 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_003.jpg
+2026-01-04 17:52:35,232 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:52:35,232 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:52:35,232 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:52:35,232 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:52:35,574 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.35s
+2026-01-04 17:52:55,722 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 20.50s (inference: 20.07s)
+2026-01-04 17:52:56,793 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_004.jpg
+2026-01-04 17:52:56,807 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:52:56,809 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:52:56,809 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:52:56,809 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:52:57,241 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.44s
+2026-01-04 17:53:00,871 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 4.07s (inference: 3.60s)
+2026-01-04 17:53:01,916 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_005.jpg
+2026-01-04 17:53:01,929 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:53:01,929 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:53:01,929 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:53:01,929 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:53:02,226 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.31s
+2026-01-04 17:53:05,833 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 3.91s (inference: 3.58s)
+2026-01-04 17:53:06,862 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_006.jpg
+2026-01-04 17:53:06,875 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:53:06,875 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:53:06,875 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:53:06,875 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:53:07,297 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.43s
+2026-01-04 17:53:10,828 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 3.96s (inference: 3.50s)
+2026-01-04 17:53:11,845 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_007.jpg
+2026-01-04 17:53:11,851 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:53:11,851 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:53:11,851 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:53:11,851 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:53:12,158 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.31s
+2026-01-04 17:53:15,263 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 3.42s (inference: 3.08s)
+2026-01-04 17:53:16,295 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_008.jpg
+2026-01-04 17:53:16,310 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:53:16,311 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:53:16,311 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:53:16,311 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:53:16,620 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.32s
+2026-01-04 17:53:20,419 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 4.12s (inference: 3.77s)
+2026-01-04 17:53:21,478 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_009.jpg
+2026-01-04 17:53:21,667 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:53:21,668 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:53:21,668 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:53:21,668 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:53:21,987 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.51s
+2026-01-04 17:53:26,043 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 4.56s (inference: 4.03s)
+2026-01-04 17:53:27,214 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_010.jpg
+2026-01-04 17:53:27,219 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:53:27,220 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:53:27,220 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:53:27,220 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:53:28,733 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 1.52s
+2026-01-04 17:53:36,434 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 9.21s (inference: 7.65s)
+2026-01-04 17:53:37,600 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_011.jpg
+2026-01-04 17:53:37,624 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:53:37,624 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:53:37,624 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:53:37,624 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:53:38,079 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.47s
+2026-01-04 17:53:47,626 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 10.02s (inference: 9.49s)
+2026-01-04 17:53:48,777 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_012.jpg
+2026-01-04 17:53:48,804 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:53:48,804 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:53:48,804 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:53:48,804 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:53:49,319 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.52s
+2026-01-04 17:53:59,140 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 10.33s (inference: 9.74s)
+2026-01-04 17:54:00,347 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_013.jpg
+2026-01-04 17:54:00,387 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:54:00,387 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:54:00,387 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:54:00,387 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:54:00,887 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.53s
+2026-01-04 17:54:09,687 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 9.30s (inference: 8.65s)
+2026-01-04 17:54:11,005 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_014.jpg
+2026-01-04 17:54:11,031 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:54:11,031 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:54:11,031 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:54:11,032 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:54:15,924 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 4.89s
+2026-01-04 17:54:20,850 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 9.81s (inference: 4.85s)
+2026-01-04 17:54:21,958 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_015.jpg
+2026-01-04 17:54:21,966 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:54:21,966 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:54:21,966 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:54:21,966 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:54:22,494 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.53s
+2026-01-04 17:54:25,984 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 4.02s (inference: 3.45s)
+2026-01-04 17:54:27,924 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_016.jpg
+2026-01-04 17:54:27,947 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:54:27,947 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:54:27,947 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:54:27,947 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:54:30,664 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 2.73s
+2026-01-04 17:54:43,346 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 15.40s (inference: 12.63s)
+2026-01-04 17:54:44,523 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_017.jpg
+2026-01-04 17:54:44,544 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:54:44,544 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:54:44,544 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:54:44,544 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:54:45,032 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.50s
+2026-01-04 17:54:54,775 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 10.23s (inference: 9.69s)
+2026-01-04 17:54:55,926 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_018.jpg
+2026-01-04 17:54:55,934 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:54:55,934 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:54:55,934 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:54:55,934 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:54:56,416 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.49s
+2026-01-04 17:55:01,704 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 5.77s (inference: 4.79s)
+2026-01-04 17:55:02,959 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_019.jpg
+2026-01-04 17:55:03,004 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:55:03,005 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:55:03,005 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:55:03,005 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:55:03,560 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.59s
+2026-01-04 17:55:18,374 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 15.36s (inference: 14.68s)
+2026-01-04 17:55:20,056 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_020.jpg
+2026-01-04 17:55:20,102 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:55:20,102 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:55:20,105 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:55:20,105 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:55:27,632 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 7.52s
+2026-01-04 17:55:37,621 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 17.52s (inference: 9.68s)
+2026-01-04 17:55:39,235 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_021.jpg
+2026-01-04 17:55:39,256 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:55:39,256 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:55:39,256 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:55:39,256 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:55:40,449 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 1.20s
+2026-01-04 17:55:47,935 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 8.68s (inference: 7.43s)
+2026-01-04 17:55:49,105 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_022.jpg
+2026-01-04 17:55:49,123 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:55:49,123 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:55:49,123 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:55:49,123 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:55:49,601 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.49s
+2026-01-04 17:56:14,203 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 25.09s (inference: 24.53s)
+2026-01-04 17:56:15,274 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_023.jpg
+2026-01-04 17:56:15,286 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:56:15,287 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:56:15,287 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:56:15,287 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:56:16,518 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 1.24s
+2026-01-04 17:56:23,714 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 8.43s (inference: 7.13s)
+2026-01-04 17:56:24,961 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_024.jpg
+2026-01-04 17:56:24,982 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:56:24,982 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:56:24,982 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:56:24,982 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:56:25,514 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.54s
+2026-01-04 17:56:30,696 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 5.71s (inference: 5.12s)
+2026-01-04 17:56:31,894 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_025.jpg
+2026-01-04 17:56:31,912 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:56:31,913 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:56:31,913 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:56:31,913 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:56:32,348 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.45s
+2026-01-04 17:56:58,942 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 27.01s (inference: 26.29s)
+2026-01-04 17:57:00,197 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_026.jpg
+2026-01-04 17:57:00,225 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:57:00,227 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:57:00,227 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:57:00,228 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:57:01,528 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 1.32s
+2026-01-04 17:57:08,277 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 8.04s (inference: 6.66s)
+2026-01-04 17:57:09,466 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_027.jpg
+2026-01-04 17:57:09,474 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:57:09,474 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:57:09,474 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:57:09,474 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:57:10,808 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 1.34s
+2026-01-04 17:57:16,507 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 7.00s (inference: 5.59s)
+2026-01-04 17:57:17,895 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_028.jpg
+2026-01-04 17:57:17,907 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:57:17,907 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:57:17,907 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:57:17,907 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:57:18,492 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.59s
+2026-01-04 17:57:30,502 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 12.59s (inference: 11.94s)
+2026-01-04 17:57:31,779 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_029.jpg
+2026-01-04 17:57:31,826 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:57:31,827 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:57:31,827 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:57:31,827 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:57:32,761 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.98s
+2026-01-04 17:57:45,229 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 13.44s (inference: 12.39s)
+2026-01-04 17:57:46,486 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_030.jpg
+2026-01-04 17:57:46,494 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:57:46,494 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:57:46,494 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:57:46,494 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:57:46,971 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.48s
+2026-01-04 17:57:50,832 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 4.33s (inference: 3.79s)
+2026-01-04 17:57:52,096 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_031.jpg
+2026-01-04 17:57:52,110 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:57:52,110 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:57:52,110 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:57:52,110 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:57:53,979 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 1.88s
+2026-01-04 17:58:04,522 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 12.42s (inference: 10.48s)
+2026-01-04 17:58:05,618 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_032.jpg
+2026-01-04 17:58:05,631 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:58:05,631 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:58:05,631 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:58:05,631 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:58:06,915 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 1.30s
+2026-01-04 17:58:15,423 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 9.80s (inference: 8.04s)
+2026-01-04 17:58:16,604 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_033.jpg
+2026-01-04 17:58:16,618 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:58:16,619 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:58:16,619 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:58:16,619 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:58:17,063 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.46s
+2026-01-04 17:58:20,653 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 4.04s (inference: 3.54s)
+2026-01-04 17:58:21,858 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_034.jpg
+2026-01-04 17:58:21,880 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:58:21,899 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:58:21,900 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:58:21,900 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:58:22,321 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.45s
+2026-01-04 17:58:32,696 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 10.82s (inference: 10.30s)
+2026-01-04 17:58:33,959 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_035.jpg
+2026-01-04 17:58:33,982 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:58:33,992 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:58:33,992 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:58:33,992 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:58:34,534 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.57s
+2026-01-04 17:58:56,255 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 22.29s (inference: 21.61s)
+2026-01-04 17:58:57,392 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_036.jpg
+2026-01-04 17:58:57,404 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:58:57,406 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:58:57,406 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:58:57,406 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:58:58,008 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.61s
+2026-01-04 17:59:22,650 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 25.23s (inference: 23.86s)
+2026-01-04 17:59:24,391 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_037.jpg
+2026-01-04 17:59:24,463 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:59:24,470 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:59:24,470 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:59:24,470 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:59:26,465 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 2.03s
+2026-01-04 17:59:31,906 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 7.47s (inference: 4.11s)
+2026-01-04 17:59:33,480 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_038.jpg
+2026-01-04 17:59:33,515 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:59:33,516 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:59:33,516 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:59:33,516 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:59:34,322 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.83s
+2026-01-04 17:59:44,861 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 11.36s (inference: 10.47s)
+2026-01-04 17:59:46,034 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_039.jpg
+2026-01-04 17:59:46,122 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:59:46,122 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:59:46,122 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 17:59:46,123 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 17:59:46,526 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.48s
+2026-01-04 18:04:27,765 - [34mroot[0m - [32mINFO[0m - Logging system initialized
+2026-01-04 18:04:27,765 - [34m__main__[0m - [32mINFO[0m - Using configuration file: /Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/configs/runtime.yaml
+2026-01-04 18:04:27,766 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Hardware detected: HardwareInfo(platform=Darwin, cuda=False, mps=True, arc=False, intel_gpu=False, npu=False, cpu_count=8, memory_gb=8.0)
+2026-01-04 18:04:27,766 - [34mruntime.unified_inference[0m - [32mINFO[0m - Initializing unified inference API
+2026-01-04 18:04:27,766 - [34mruntime.unified_inference[0m - [32mINFO[0m - Hardware: HardwareInfo(platform=Darwin, cuda=False, mps=True, arc=False, intel_gpu=False, npu=False, cpu_count=8, memory_gb=8.0)
+2026-01-04 18:04:27,766 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Hardware detected: HardwareInfo(platform=Darwin, cuda=False, mps=True, arc=False, intel_gpu=False, npu=False, cpu_count=8, memory_gb=8.0)
+2026-01-04 18:04:27,766 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Detected Apple Silicon with Metal - using llama.cpp Metal runtime
+2026-01-04 18:04:27,766 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Applying Apple Silicon configuration
+2026-01-04 18:04:27,767 - [34mruntime.runtime_auto[0m - [32mINFO[0m - Initializing llama.cpp runtime with Metal acceleration
+2026-01-04 18:04:27,803 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - llama-cpp-python imported successfully
+2026-01-04 18:04:27,804 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Initializing multi-model system for llama.cpp...
+2026-01-04 18:04:27,808 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loaded adapters config from configs/adapters.yaml
+2026-01-04 18:04:27,808 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading router model...
+2026-01-04 18:04:27,808 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/qwen2.5-0.5b-instruct-q4_k_m.gguf
+2026-01-04 18:04:28,634 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Multi-model initialized. Specialists: ['main', 'fallback', 'code', 'math', 'knowledge', 'summary', 'ocr', 'vision', 'vision_llm']
+2026-01-04 18:04:28,635 - [34mruntime.unified_inference[0m - [32mINFO[0m - Runtime initialized: llama.cpp
+2026-01-04 18:04:28,640 - [34morchestrator.adapter_manager[0m - [32mINFO[0m - Loaded 10 adapters from registry
+2026-01-04 18:04:28,640 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - Multi-model mode is enabled - router will be loaded automatically
+2026-01-04 18:04:28,640 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - Skipping base model loading
+2026-01-04 18:04:28,646 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - Auto-detected Apple Silicon, using MPS
+2026-01-04 18:04:28,646 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - EmbeddingService initialized
+2026-01-04 18:04:28,743 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - ChromaDB VectorStore initialized at knowledge_base/vectorstore
+2026-01-04 18:04:28,747 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - Collection loaded (0 vectors)
+2026-01-04 18:04:28,747 - [34mknowledge_base.ingest[0m - [32mINFO[0m - DocumentIngestion initialized
+2026-01-04 18:04:28,747 - [34mmcp_server.server[0m - [32mINFO[0m - Auto-discovering tools in mcp_server/tools
+2026-01-04 18:04:28,748 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: create_sqlite_table
+2026-01-04 18:04:28,748 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_sqlite_schema
+2026-01-04 18:04:28,748 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: insert_sqlite_data
+2026-01-04 18:04:28,748 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: query_sqlite
+2026-01-04 18:04:28,748 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded plugins from db_tools
+2026-01-04 18:04:28,778 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: download_file
+2026-01-04 18:04:28,778 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: fetch_webpage
+2026-01-04 18:04:28,778 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: http_get
+2026-01-04 18:04:28,778 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: http_post
+2026-01-04 18:04:28,778 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded plugins from http_tools
+2026-01-04 18:04:28,778 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: delete_file
+2026-01-04 18:04:28,778 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: list_directory
+2026-01-04 18:04:28,778 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: read_file
+2026-01-04 18:04:28,778 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: search_files
+2026-01-04 18:04:28,778 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: write_file
+2026-01-04 18:04:28,778 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded plugins from file_tools
+2026-01-04 18:04:28,779 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: convert_time
+2026-01-04 18:04:28,779 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_current_date
+2026-01-04 18:04:28,779 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_current_time
+2026-01-04 18:04:28,779 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_datetime
+2026-01-04 18:04:28,779 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded plugins from time_tools
+2026-01-04 18:04:28,916 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: analyze_user_face
+2026-01-04 18:04:28,917 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: get_glasses_recommendations
+2026-01-04 18:04:28,917 - [34mmcp_server.server[0m - [32mINFO[0m - Registered resource handler for scheme: optician
+2026-01-04 18:04:28,917 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: search_glasses_catalog
+2026-01-04 18:04:28,917 - [34mmcp_server.server[0m - [32mINFO[0m - Registered tool: try_on_glasses
+2026-01-04 18:04:28,917 - [34mmcp_server.server[0m - [32mINFO[0m - Loaded plugins from optician_tools
+2026-01-04 18:04:28,917 - [34mmcp_server.server[0m - [32mINFO[0m - MCPServer initialized with 21 tools
+2026-01-04 18:04:28,917 - [34morchestrator.orchestrator_service[0m - [32mINFO[0m - OrchestratorService initialized with adapter system
+2026-01-04 18:04:28,917 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - Auto-detected Apple Silicon, using MPS
+2026-01-04 18:04:28,917 - [34mmodels.embeddings.embedding_service[0m - [32mINFO[0m - EmbeddingService initialized
+2026-01-04 18:04:28,918 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - ChromaDB VectorStore initialized at knowledge_base/vectorstore
+2026-01-04 18:04:28,919 - [34mknowledge_base.vectorstore[0m - [32mINFO[0m - Collection loaded (0 vectors)
+2026-01-04 18:04:28,919 - [34mknowledge_base.ingest[0m - [32mINFO[0m - DocumentIngestion initialized
+2026-01-04 18:04:28,919 - [34m__main__[0m - [32mINFO[0m - Initializing OCR service...
+2026-01-04 18:04:28,919 - [34mmodel_services.ocr_service[0m - [32mINFO[0m - OCRService initialized (backend=easyocr, lang=en)
+2026-01-04 18:04:28,919 - [34m__main__[0m - [32mINFO[0m - OCR service backend: easyocr
+2026-01-04 18:04:28,919 - [34m__main__[0m - [32mINFO[0m - Pre-initializing EasyOCR reader...
+2026-01-04 18:04:28,919 - [34mmodel_services.ocr_service[0m - [32mINFO[0m - Initializing EasyOCR reader...
+2026-01-04 18:04:31,530 - [34mmodel_services.ocr_service[0m - [32mINFO[0m - EasyOCR reader initialized
+2026-01-04 18:04:31,531 - [34m__main__[0m - [32mINFO[0m - EasyOCR reader ready
+2026-01-04 18:04:31,531 - [34mmodel_services.vision_service[0m - [32mINFO[0m - Auto-detected Apple Silicon, using MPS
+2026-01-04 18:04:31,531 - [34mmodel_services.vision_service[0m - [32mINFO[0m - VisionService initialized
+2026-01-04 18:04:31,531 - [34m__main__[0m - [32mINFO[0m - FastAPI application initialized with config: /Users/josefpokorny/AntigravityProjects/neuro_symbolic_ai/configs/runtime.yaml
+2026-01-04 18:04:37,548 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_000.jpg
+2026-01-04 18:04:37,555 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:04:37,555 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:04:37,555 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:04:37,555 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:04:41,117 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 3.57s
+2026-01-04 18:04:46,755 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 9.20s (inference: 5.58s)
+2026-01-04 18:04:49,056 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_001.jpg
+2026-01-04 18:04:49,064 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:04:49,064 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:04:49,064 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:04:49,064 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:04:49,618 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.56s
+2026-01-04 18:04:53,784 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 4.72s (inference: 4.14s)
+2026-01-04 18:04:54,861 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_002.jpg
+2026-01-04 18:04:54,887 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:04:54,887 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:04:54,887 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:04:54,887 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:04:55,220 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.36s
+2026-01-04 18:04:58,559 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 3.70s (inference: 3.30s)
+2026-01-04 18:04:59,624 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_003.jpg
+2026-01-04 18:04:59,633 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:04:59,633 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:04:59,633 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:04:59,633 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:05:00,192 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.57s
+2026-01-04 18:05:18,403 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 18.77s (inference: 18.17s)
+2026-01-04 18:05:19,481 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_004.jpg
+2026-01-04 18:05:19,491 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:05:19,491 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:05:19,491 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:05:19,491 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:05:19,874 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.39s
+2026-01-04 18:05:23,523 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 4.04s (inference: 3.60s)
+2026-01-04 18:05:24,781 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_005.jpg
+2026-01-04 18:05:24,800 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:05:24,800 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:05:24,800 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:05:24,800 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:05:25,222 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.43s
+2026-01-04 18:05:29,211 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 4.42s (inference: 3.96s)
+2026-01-04 18:05:30,269 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_006.jpg
+2026-01-04 18:05:30,284 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:05:30,284 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:05:30,284 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:05:30,284 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:05:30,833 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.56s
+2026-01-04 18:05:34,531 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 4.26s (inference: 3.65s)
+2026-01-04 18:05:35,636 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_007.jpg
+2026-01-04 18:05:35,644 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:05:35,644 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:05:35,644 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:05:35,644 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:05:36,174 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.54s
+2026-01-04 18:05:39,833 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 4.19s (inference: 3.61s)

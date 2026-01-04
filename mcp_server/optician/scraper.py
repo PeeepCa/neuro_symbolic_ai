@@ -11,7 +11,7 @@ import random
 import asyncio
 import concurrent.futures
 from pathlib import Path
-from typing import Dict, List, Optional, Any
+from typing import Dict, List, Optional, Any, Tuple
 from utils.logging import get_logger
 
 logger = get_logger(__name__)
@@ -43,12 +43,15 @@ class CatalogScraper:
         
         self.images_dir.mkdir(parents=True, exist_ok=True)
         
-    def refresh_catalog(self, limit: int = 500, use_vision_ai: bool = True) -> dict:
-        """Scrape website with infinite scroll and update catalog."""
+    def scrape_basic(self, limit: int = 500) -> dict:
+        """
+        Scrape website using Playwright to get basic data + images.
+        Does NOT use Vision AI. Fast.
+        """
         try:
-            logger.info("Starting enhanced catalog refresh with Playwright...")
+            logger.info("Starting basic catalog scrape with Playwright...")
             
-            # Run async scraper in a new thread to avoid asyncio conflicts
+            # Run async scraper
             def run_async_scraper():
                 loop = asyncio.new_event_loop()
                 asyncio.set_event_loop(loop)
@@ -64,7 +67,6 @@ class CatalogScraper:
             # Parse with BeautifulSoup
             soup = BeautifulSoup(html_content, 'html.parser')
             product_elements = soup.select('.product-item')
-            
             logger.info(f"Found {len(product_elements)} total products")
             
             products = []
@@ -98,24 +100,6 @@ class CatalogScraper:
                         
                         style = self._infer_style(name)
                         color = self._infer_color(name, image_url)
-                        
-                        if use_vision_ai and local_img_path.exists():
-                            try:
-                                ai_color = self._detect_color_with_vision(str(local_img_path))
-                                if ai_color:
-                                    color = ai_color
-                            except Exception as e:
-                                logger.debug(f"Vision AI color failed: {e}")
-                                
-                        # [NEW] Vision AI Style Detection
-                        if use_vision_ai and local_img_path.exists():
-                            try:
-                                ai_style = self._detect_style_with_vision(str(local_img_path))
-                                if ai_style:
-                                    style = ai_style
-                            except Exception as e:
-                                logger.debug(f"Vision AI style failed: {e}")
-                        
                         gender = self._infer_gender(name, color)
                         
                         products.append({
@@ -133,8 +117,7 @@ class CatalogScraper:
                         count += 1
                         if count % 20 == 0:
                             logger.info(f"Processed {count} items...")
-                        
-                        time.sleep(random.uniform(0.2, 0.5))
+                        time.sleep(random.uniform(0.1, 0.3))
                         
                 except Exception as e:
                     logger.warning(f"Error parsing product: {e}")
@@ -155,6 +138,67 @@ class CatalogScraper:
         except Exception as e:
             logger.error(f"Catalog scrape failed: {e}")
             raise
+
+    def enrich_data(self, limit: int = 0, delay: float = 1.0) -> dict:
+        """
+        Enrich existing catalog using Vision AI.
+        Slow but accurate. Runs on existing CSV.
+        """
+        if not self.catalog_path.exists():
+            return {"success": False, "error": "Catalog not found. Run scrape first."}
+            
+        try:
+            df = pd.read_csv(self.catalog_path)
+            df = df.fillna("")
+            total = len(df)
+            limit = limit if limit > 0 else total
+            updated_count = 0
+            
+            logger.info(f"Enriching {limit} items with Vision AI...")
+            
+            for idx, row in df.iterrows():
+                if idx >= limit:
+                    break
+                    
+                image_path = row.get('local_image_path', '')
+                if not Path(image_path).exists():
+                    continue
+                    
+                name = row.get('name', 'Unknown')
+                logger.debug(f"[{idx}] Analzying {name}...")
+                
+                try:
+                    ai_style, ai_color = self._analyze_visual_features(image_path)
+                    
+                    if ai_style:
+                        df.at[idx, 'style'] = ai_style
+                        updated_count += 1
+                    if ai_color:
+                        df.at[idx, 'color'] = ai_color
+                except Exception as e:
+                    logger.warning(f"Vision AI failed for {name}: {e}")
+                    
+                time.sleep(delay)
+                
+                if (idx + 1) % 10 == 0:
+                    df.to_csv(self.catalog_path, index=False)
+                    logger.info(f"Enrichment progress: {idx + 1}/{limit}")
+            
+            df.to_csv(self.catalog_path, index=False)
+            logger.info("Enrichment complete.")
+            
+            return {"success": True, "updated": updated_count}
+            
+        except Exception as e:
+            logger.error(f"Enrichment failed: {e}")
+            raise
+
+    def refresh_catalog(self, limit: int = 500, use_vision_ai: bool = False) -> dict:
+        """Wrapper for backward compatibility."""
+        result = self.scrape_basic(limit)
+        if use_vision_ai and result['success']:
+            self.enrich_data(limit=limit)
+        return result
     
     async def _async_scrape(self, limit: int) -> tuple:
         """Async scraper using Playwright."""
@@ -282,61 +326,59 @@ class CatalogScraper:
             return 'feminine'
         return 'unisex'
     
-    def _detect_color_with_vision(self, image_path: str) -> Optional[str]:
-        """Use local Vision AI to detect frame color."""
+    
+    def _analyze_visual_features(self, image_path: str) -> Tuple[Optional[str], Optional[str]]:
+        """
+        Use Vision AI to detect both style and color in a single request.
+        Returns: (style, color)
+        """
         try:
             with open(image_path, 'rb') as f:
                 files = {'file': f}
-                resp = requests.post(
-                    'http://localhost:8000/vision/describe',
-                    files=files,
-                    data={'prompt': 'What is the main color of these eyeglass frames? Answer with just the color name.'},
-                    timeout=30
+                prompt = (
+                    "Analyze these glasses. "
+                    "1. Classify the shape (Options: Round, Square, Rectangular, Cat Eye, Aviator, Browline, Wayfarer, Clubmaster, Oval). "
+                    "2. Identify the main frame color. "
+                    "Format the answer exactly like this: 'Shape: [Shape], Color: [Color]'."
                 )
-            
-            if resp.status_code == 200:
-                result = resp.json()
-                description = result.get('description', '').lower()
-                color_words = ['black', 'brown', 'gold', 'silver', 'grey', 'gray', 'blue', 'navy', 
-                              'green', 'red', 'pink', 'purple', 'transparent', 'clear', 'tortoise']
-                for color in color_words:
-                    if color in description:
-                        return color
-        except Exception as e:
-            logger.debug(f"Vision color detection failed: {e}")
-        return None
-
-    def _detect_style_with_vision(self, image_path: str) -> Optional[str]:
-        """Use local Vision AI to detect frame style/shape."""
-        try:
-            with open(image_path, 'rb') as f:
-                files = {'file': f}
-                # Prompt specifically asks for shape classification
-                prompt = "Classify the shape of these glasses. Options: Round, Square, Rectangular, Cat Eye, Aviator, Browline, Wayfarer, Clubmaster, Oval. Answer with just the shape name."
                 
                 resp = requests.post(
                     'http://localhost:8000/vision/describe',
                     files=files,
                     data={'prompt': prompt},
-                    timeout=30
+                    timeout=120
                 )
             
             if resp.status_code == 200:
                 result = resp.json()
-                description = result.get('description', '').strip().title()
+                description = result.get('description', '').strip()
+                logger.info(f"Vision AI Raw Output for {image_path}: '{description}'")
                 
-                # Normalize and validate
+                detected_style = None
+                detected_color = None
+                
+                # Parse output
+                # Expected: "Shape: Round, Color: Black"
+                lower_desc = description.lower()
+                
+                # 1. Parse Style
                 valid_styles = ['Round', 'Square', 'Rectangular', 'Cat Eye', 'Aviator', 'Browline', 'Wayfarer', 'Clubmaster', 'Oval']
-                
-                # Check for direct match
                 for s in valid_styles:
-                    if s.lower() in description.lower():
-                        return s
+                    if s.lower() in lower_desc:
+                        detected_style = s
+                        break
                         
-                # If short Description is just the style
-                if description in valid_styles:
-                    return description
-                    
+                # 2. Parse Color
+                color_words = ['black', 'brown', 'gold', 'silver', 'grey', 'gray', 'blue', 'navy', 
+                              'green', 'red', 'pink', 'purple', 'transparent', 'clear', 'tortoise']
+                for c in color_words:
+                    if c in lower_desc:
+                        detected_color = c
+                        break
+                        
+                return detected_style, detected_color
+                
         except Exception as e:
-            logger.debug(f"Vision style detection failed: {e}")
-        return None
+            logger.error(f"Vision AI analysis failed: {e}")
+            
+        return None, None

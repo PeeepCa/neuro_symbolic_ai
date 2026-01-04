@@ -16,6 +16,7 @@ from utils.logging import get_logger
 logger = get_logger(__name__)
 
 # Lazy singleton storage
+_analyzer = None
 _tryon = None
 _scraper = None
 _last_recommendations = [] # Store last recommended items for easy "try on the first one" flows
@@ -388,21 +389,3 @@ def search_glasses_catalog(query: str, limit: int = 10) -> List[dict]:
         logger.error(f"Error in search_glasses_catalog: {e}")
         return [{"error": str(e)}]
 
-
-@mcp_tool(name="refresh_glasses_catalog")
-def refresh_glasses_catalog(limit: int = 20) -> dict:
-    """
-    Scrape and refresh the glasses catalog from doctoroptic.cz.
-    
-    Args:
-        limit: Max items to scrape
-        
-    Returns:
-        Scraping statistics
-    """
-    try:
-        scraper = get_scraper()
-        return scraper.refresh_catalog(limit=limit)
-    except Exception as e:
-        logger.error(f"Error in refresh_glasses_catalog: {e}")
-        return {"error": str(e)}

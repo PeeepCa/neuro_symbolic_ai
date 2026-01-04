@@ -30,9 +30,6 @@ Thumbs.db
 # Temp files
 staged_files.txt
 
-# Logs
-logs/
-
 # Uploads
 uploads/
 

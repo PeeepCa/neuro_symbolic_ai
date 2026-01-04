@@ -107,14 +107,7 @@ multi_step_patterns:
 # Format types: 'template' (simple string), 'list' (for arrays), 'dict' (for objects)
 mcp_tool_rules:
   # Optician Tools
-  - name: "refresh_catalog"
-    triggers: ["refresh catalog", "update catalog", "fetch glasses"]
-    model: "optician_tools"
-    action: "refresh_glasses_catalog"
-    parameters:
-      limit: 500
-    output_format:
-      template: "Catalog refreshed successfully. Stats: {result}"
+
 
   - name: "search_catalog"
     triggers: ["search glasses", "find frames", "lookup spectacles", "search catalog"]
