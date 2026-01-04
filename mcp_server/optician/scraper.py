@@ -12,11 +12,12 @@ import asyncio
 import concurrent.futures
 from pathlib import Path
 from typing import Dict, List, Optional, Any, Tuple
+from mcp_server.optician.catalog_reader import CatalogReader
 from utils.logging import get_logger
 
 logger = get_logger(__name__)
 
-class CatalogScraper:
+class CatalogScraper(CatalogReader):
     """Scrapes glasses catalog from website with enhanced features."""
     
     BASE_URL = "https://doctoroptic.cz/katalog-bryli/"
@@ -37,10 +38,8 @@ class CatalogScraper:
     }
     
     def __init__(self, data_dir: str = "mcp_server/optician/data"):
-        self.data_dir = Path(data_dir)
+        super().__init__(data_dir)
         self.images_dir = self.data_dir / "images"
-        self.catalog_path = self.data_dir / "catalog.csv"
-        
         self.images_dir.mkdir(parents=True, exist_ok=True)
         
     def scrape_basic(self, limit: int = 500) -> dict:
@@ -139,13 +138,21 @@ class CatalogScraper:
             logger.error(f"Catalog scrape failed: {e}")
             raise
 
-    def enrich_data(self, limit: int = 0, delay: float = 1.0) -> dict:
+    def enrich_data(self, limit: int = 0, delay: float = 1.0, vision_runtime=None) -> dict:
         """
         Enrich existing catalog using Vision AI.
         Slow but accurate. Runs on existing CSV.
+        
+        Args:
+            limit: Max items to process
+            delay: Sleep between items
+            vision_runtime: Optional LlamaCppRuntime instance for offline inference
         """
         if not self.catalog_path.exists():
             return {"success": False, "error": "Catalog not found. Run scrape first."}
+            
+        # Store runtime for helper method
+        self.vision_runtime = vision_runtime
             
         try:
             df = pd.read_csv(self.catalog_path)
@@ -263,16 +270,7 @@ class CatalogScraper:
             
         return html_content, prev_product_count
 
-    def get_catalog(self) -> List[Dict]:
-        """Load catalog from CSV."""
-        if not self.catalog_path.exists():
-            return []
-        try:
-            df = pd.read_csv(self.catalog_path)
-            df = df.fillna("")
-            return df.to_dict('records')
-        except Exception:
-            return []
+
 
     def _download_image(self, url: str, path: Path):
         """Download image to path."""
@@ -332,26 +330,46 @@ class CatalogScraper:
         Use Vision AI to detect both style and color in a single request.
         Returns: (style, color)
         """
+        prompt = (
+            "Analyze these glasses. "
+            "1. Classify the shape (Options: Round, Square, Rectangular, Cat Eye, Aviator, Browline, Wayfarer, Clubmaster, Oval). "
+            "2. Identify the main frame color. "
+            "Format the answer exactly like this: 'Shape: [Shape], Color: [Color]'."
+        )
+
+        description = ""
+
         try:
-            with open(image_path, 'rb') as f:
-                files = {'file': f}
-                prompt = (
-                    "Analyze these glasses. "
-                    "1. Classify the shape (Options: Round, Square, Rectangular, Cat Eye, Aviator, Browline, Wayfarer, Clubmaster, Oval). "
-                    "2. Identify the main frame color. "
-                    "Format the answer exactly like this: 'Shape: [Shape], Color: [Color]'."
+            # 1. Try Offline Runtime (Function Calling / Direct Inference)
+            if hasattr(self, 'vision_runtime') and self.vision_runtime:
+                logger.debug(f"Using Offline Vision Runtime for {image_path}")
+                result = self.vision_runtime.infer_vision(
+                    image_path=image_path,
+                    prompt=prompt,
+                    max_tokens=128
                 )
+                if result.get('error'):
+                    logger.warning(f"Offline Vision Error: {result['error']}")
+                else:
+                    description = result.get('text', '').strip()
+
+            # 2. Fallback to HTTP API (if no runtime provided or runtime failed?)
+            # Actually, if runtime provided, we rely on it. If not, use HTTP.
+            elif not hasattr(self, 'vision_runtime') or not self.vision_runtime:
+                with open(image_path, 'rb') as f:
+                    files = {'file': f}
+                    resp = requests.post(
+                        'http://localhost:8000/vision/describe',
+                        files=files,
+                        data={'prompt': prompt},
+                        timeout=120
+                    )
                 
-                resp = requests.post(
-                    'http://localhost:8000/vision/describe',
-                    files=files,
-                    data={'prompt': prompt},
-                    timeout=120
-                )
+                if resp.status_code == 200:
+                    result = resp.json()
+                    description = result.get('description', '').strip()
             
-            if resp.status_code == 200:
-                result = resp.json()
-                description = result.get('description', '').strip()
+            if description:
                 logger.info(f"Vision AI Raw Output for {image_path}: '{description}'")
                 
                 detected_style = None

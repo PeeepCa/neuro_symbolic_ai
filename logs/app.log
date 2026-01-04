@@ -9064,3 +9064,268 @@ Please use the Async API instead.
 2026-01-04 18:05:35,644 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
 2026-01-04 18:05:36,174 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.54s
 2026-01-04 18:05:39,833 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 4.19s (inference: 3.61s)
+2026-01-04 18:05:43,015 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_008.jpg
+2026-01-04 18:05:43,028 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:05:43,028 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:05:43,028 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:05:43,028 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:05:43,912 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.89s
+2026-01-04 18:05:47,939 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 4.92s (inference: 3.98s)
+2026-01-04 18:05:48,988 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_009.jpg
+2026-01-04 18:05:48,998 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:05:48,998 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:05:48,998 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:05:48,998 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:05:49,321 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.33s
+2026-01-04 18:05:53,106 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 4.11s (inference: 3.74s)
+2026-01-04 18:05:54,953 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_010.jpg
+2026-01-04 18:05:54,967 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:05:54,967 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:05:54,967 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:05:54,967 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:05:56,736 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 1.78s
+2026-01-04 18:06:01,004 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 6.04s (inference: 4.22s)
+2026-01-04 18:06:02,136 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_011.jpg
+2026-01-04 18:06:02,143 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:06:02,143 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:06:02,143 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:06:02,143 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:06:02,701 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.56s
+2026-01-04 18:06:06,771 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 4.63s (inference: 4.01s)
+2026-01-04 18:06:07,961 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_012.jpg
+2026-01-04 18:06:07,978 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:06:07,978 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:06:07,978 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:06:07,978 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:06:11,923 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 3.95s
+2026-01-04 18:06:18,278 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 10.30s (inference: 6.31s)
+2026-01-04 18:06:19,448 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_013.jpg
+2026-01-04 18:06:19,456 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:06:19,456 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:06:19,456 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:06:19,456 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:06:20,331 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.88s
+2026-01-04 18:06:24,026 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 4.58s (inference: 3.65s)
+2026-01-04 18:06:25,094 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_014.jpg
+2026-01-04 18:06:25,263 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:06:25,263 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:06:25,263 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:06:25,263 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:06:25,886 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.79s
+2026-01-04 18:06:29,514 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 4.41s (inference: 3.56s)
+2026-01-04 18:06:30,690 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_015.jpg
+2026-01-04 18:06:30,698 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:06:30,699 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:06:30,699 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:06:30,699 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:06:31,263 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.57s
+2026-01-04 18:06:36,194 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 5.49s (inference: 4.85s)
+2026-01-04 18:06:37,352 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_016.jpg
+2026-01-04 18:06:37,361 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:06:37,361 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:06:37,361 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:06:37,361 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:06:40,733 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 3.38s
+2026-01-04 18:06:45,053 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 7.69s (inference: 4.28s)
+2026-01-04 18:06:46,516 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_017.jpg
+2026-01-04 18:06:46,524 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:06:46,524 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:06:46,524 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:06:46,524 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:06:49,302 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 2.78s
+2026-01-04 18:06:57,941 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 11.41s (inference: 8.21s)
+2026-01-04 18:06:59,937 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_018.jpg
+2026-01-04 18:06:59,990 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:06:59,990 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:06:59,990 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:06:59,990 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:07:03,499 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 3.54s
+2026-01-04 18:07:07,208 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 7.23s (inference: 3.62s)
+2026-01-04 18:07:08,990 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_019.jpg
+2026-01-04 18:07:08,998 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:07:08,998 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:07:08,998 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:07:08,998 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:07:09,482 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.49s
+2026-01-04 18:07:22,261 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 13.26s (inference: 11.60s)
+2026-01-04 18:07:23,483 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_020.jpg
+2026-01-04 18:07:23,490 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:07:23,490 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:07:23,490 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:07:23,490 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:07:23,862 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.38s
+2026-01-04 18:07:31,749 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 8.25s (inference: 7.25s)
+2026-01-04 18:07:32,919 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_021.jpg
+2026-01-04 18:07:32,938 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:07:32,938 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:07:32,938 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:07:32,938 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:07:33,308 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.38s
+2026-01-04 18:07:43,658 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 10.71s (inference: 10.07s)
+2026-01-04 18:07:44,961 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_022.jpg
+2026-01-04 18:07:44,984 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:07:44,985 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:07:44,985 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:07:44,985 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:07:53,389 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 8.41s
+2026-01-04 18:08:15,639 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 30.66s (inference: 21.74s)
+2026-01-04 18:08:17,659 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_023.jpg
+2026-01-04 18:08:17,715 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:08:17,719 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:08:17,719 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:08:17,719 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:08:20,164 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 2.48s
+2026-01-04 18:08:25,516 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 7.83s (inference: 5.21s)
+2026-01-04 18:08:26,583 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_024.jpg
+2026-01-04 18:08:26,597 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:08:26,597 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:08:26,597 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:08:26,597 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:08:27,055 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.47s
+2026-01-04 18:08:33,340 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 6.75s (inference: 6.24s)
+2026-01-04 18:08:34,407 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_025.jpg
+2026-01-04 18:08:34,417 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:08:34,417 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:08:34,417 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:08:34,417 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:08:34,944 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.53s
+2026-01-04 18:08:57,920 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 23.50s (inference: 22.68s)
+2026-01-04 18:08:59,091 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_026.jpg
+2026-01-04 18:08:59,109 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:08:59,111 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:08:59,111 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:08:59,111 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:08:59,658 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.56s
+2026-01-04 18:09:03,117 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 4.02s (inference: 3.40s)
+2026-01-04 18:09:04,388 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_027.jpg
+2026-01-04 18:09:04,405 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:09:04,405 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:09:04,405 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:09:04,405 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:09:04,740 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.35s
+2026-01-04 18:09:10,957 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 6.56s (inference: 6.16s)
+2026-01-04 18:09:12,069 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_028.jpg
+2026-01-04 18:09:12,081 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:09:12,081 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:09:12,081 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:09:12,081 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:09:12,491 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.42s
+2026-01-04 18:09:17,584 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 5.51s (inference: 5.06s)
+2026-01-04 18:09:18,611 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_029.jpg
+2026-01-04 18:09:18,627 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:09:18,627 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:09:18,627 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:09:18,627 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:09:19,092 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.48s
+2026-01-04 18:09:26,235 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 7.62s (inference: 7.08s)
+2026-01-04 18:09:27,440 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_030.jpg
+2026-01-04 18:09:27,447 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:09:27,447 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:09:27,447 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:09:27,447 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:09:27,771 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.33s
+2026-01-04 18:09:32,939 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 5.49s (inference: 5.12s)
+2026-01-04 18:09:34,033 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_031.jpg
+2026-01-04 18:09:34,042 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:09:34,042 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:09:34,042 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:09:34,042 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:09:34,511 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.48s
+2026-01-04 18:09:38,670 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 4.62s (inference: 4.06s)
+2026-01-04 18:09:39,996 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_032.jpg
+2026-01-04 18:09:40,008 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:09:40,008 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:09:40,008 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:09:40,008 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:09:41,305 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 1.30s
+2026-01-04 18:09:49,673 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 9.67s (inference: 8.34s)
+2026-01-04 18:09:50,721 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_033.jpg
+2026-01-04 18:09:50,799 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:09:50,799 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:09:50,800 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:09:50,800 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:09:51,108 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.39s
+2026-01-04 18:09:55,955 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 5.23s (inference: 4.79s)
+2026-01-04 18:09:57,063 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_034.jpg
+2026-01-04 18:09:57,077 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:09:57,077 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:09:57,077 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:09:57,077 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:09:57,556 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.49s
+2026-01-04 18:10:04,744 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 7.66s (inference: 7.12s)
+2026-01-04 18:10:05,903 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_035.jpg
+2026-01-04 18:10:05,912 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:10:05,912 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:10:05,912 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:10:05,912 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:10:06,807 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.90s
+2026-01-04 18:10:31,584 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 25.65s (inference: 24.52s)
+2026-01-04 18:10:32,804 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_036.jpg
+2026-01-04 18:10:32,837 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:10:32,837 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:10:32,837 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:10:32,837 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:10:33,528 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.70s
+2026-01-04 18:10:53,097 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 20.26s (inference: 19.51s)
+2026-01-04 18:10:54,159 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_037.jpg
+2026-01-04 18:10:54,168 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:10:54,168 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:10:54,168 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:10:54,168 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:10:55,105 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.94s
+2026-01-04 18:10:59,020 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 4.86s (inference: 3.88s)
+2026-01-04 18:11:00,098 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_038.jpg
+2026-01-04 18:11:00,108 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:11:00,109 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:11:00,109 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:11:00,109 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:11:00,567 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.47s
+2026-01-04 18:11:04,327 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 4.22s (inference: 3.71s)
+2026-01-04 18:11:05,388 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_039.jpg
+2026-01-04 18:11:05,396 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:11:05,396 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:11:05,396 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:11:05,396 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:11:06,054 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.66s
+2026-01-04 18:11:09,902 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 4.51s (inference: 3.81s)
+2026-01-04 18:11:10,984 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_040.jpg
+2026-01-04 18:11:10,993 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:11:10,993 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:11:10,993 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:11:10,993 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:11:11,428 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.44s
+2026-01-04 18:11:14,804 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 3.82s (inference: 3.33s)
+2026-01-04 18:11:15,957 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_041.jpg
+2026-01-04 18:11:16,289 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:11:16,289 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:11:16,289 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:11:16,289 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:11:21,650 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 5.36s
+2026-01-04 18:11:33,385 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 17.10s (inference: 11.67s)
+2026-01-04 18:11:34,599 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_042.jpg
+2026-01-04 18:11:34,719 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:11:34,723 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:11:34,723 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:11:34,723 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:11:35,372 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.75s
+2026-01-04 18:11:46,132 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 11.50s (inference: 10.61s)
+2026-01-04 18:11:47,408 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_043.jpg
+2026-01-04 18:11:47,422 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:11:47,422 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:11:47,422 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:11:47,422 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:11:48,018 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.60s
+2026-01-04 18:11:55,833 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 8.42s (inference: 7.72s)
+2026-01-04 18:11:56,890 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_044.jpg
+2026-01-04 18:11:56,903 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:11:56,904 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:11:56,904 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:11:56,904 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:11:57,392 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 0.50s
+2026-01-04 18:12:01,735 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision inference complete in 4.83s (inference: 4.20s)
+2026-01-04 18:12:02,928 - [34m__main__[0m - [32mINFO[0m - Vision describe request for: glass_045.jpg
+2026-01-04 18:12:02,945 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Model found locally: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:12:02,946 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - mmproj found locally: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:12:02,946 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Loading vision model: models/gguf/InternVL2_5-4B-Q4_K_M.gguf
+2026-01-04 18:12:02,946 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - With mmproj: models/gguf/mmproj-InternVL2_5-4B-f16.gguf
+2026-01-04 18:12:08,211 - [34mruntime.runtime_llamacpp[0m - [32mINFO[0m - Vision model loaded in 5.27s

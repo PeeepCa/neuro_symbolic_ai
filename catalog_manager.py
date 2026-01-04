@@ -15,11 +15,14 @@ import sys
 import os
 import argparse
 import logging
+import yaml
+from pathlib import Path
 
 # Add project root to path
 sys.path.append(os.getcwd())
 
 from mcp_server.optician.scraper import CatalogScraper
+from runtime.runtime_llamacpp import LlamaCppRuntime
 from utils.logging import get_logger
 
 # Configure logging
@@ -60,7 +63,28 @@ def main():
         
     elif args.command == "enrich":
         logger.info(f"Starting enrichment (limit={args.limit})...")
-        scraper.enrich_data(limit=args.limit, delay=args.delay)
+        
+        # Initialize Offline Runtime
+        logger.info("Initializing local Vision AI model (Offline Mode)...")
+        try:
+            with open("configs/runtime.yaml", "r") as f:
+                full_config = yaml.safe_load(f)
+            
+            # Use Apple Silicon defaults for Mac user
+            runtime_config = full_config.get('apple_silicon', {})
+            # Ensure multi-model config is present for Vision adapter
+            runtime_config['multi_model'] = full_config.get('multi_model', {})
+            
+            runtime = LlamaCppRuntime(runtime_config)
+            
+            scraper.enrich_data(limit=args.limit, delay=args.delay, vision_runtime=runtime)
+            
+            # Cleanup
+            runtime.close()
+            
+        except Exception as e:
+            logger.error(f"Failed to initialize offline runtime: {e}")
+            sys.exit(1)
         
     elif args.command == "full":
         logger.info("Starting full catalog refresh...")

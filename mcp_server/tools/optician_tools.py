@@ -10,7 +10,7 @@ import mimetypes
 from mcp_server.server import mcp_tool, mcp_resource
 from mcp_server.optician.face_analyzer import FaceAnalyzer
 from mcp_server.optician.virtual_tryon import VirtualTryOn
-from mcp_server.optician.scraper import CatalogScraper
+from mcp_server.optician.catalog_reader import CatalogReader
 from utils.logging import get_logger
 
 logger = get_logger(__name__)
@@ -64,11 +64,9 @@ def handle_optician_resource(uri: str) -> tuple[bytes, str]:
         logger.error(f"Error serving resource {uri}: {e}")
         raise
 
-def get_scraper() -> CatalogScraper:
-    global _scraper
-    if _scraper is None:
-        _scraper = CatalogScraper()
-    return _scraper
+def get_reader() -> CatalogReader:
+    """Factory for CatalogReader."""
+    return CatalogReader()
 
 def query_ai_stylist(face_data: dict, catalog: List[dict]) -> str:
     """Generate recommendations using heuristics with color/gender awareness."""
@@ -192,8 +190,8 @@ def analyze_user_face(image_path: str) -> dict:
         result = analyzer.analyze_image(image_path)
         
         # [NEW] AI Stylist Integration
-        scraper = get_scraper()
-        catalog = scraper.get_catalog()
+        reader = get_reader()
+        catalog = reader.get_catalog()
         
         ai_recommendations = "AI Stylist unavailable (Catalog empty)."
         if catalog:
@@ -244,12 +242,12 @@ def try_on_glasses(face_image_path: str, glasses_id: str = None, glasses_name: s
     Overlay glasses onto a face photo. Supports "try on the third one" via query param.
     """
     try:
-        scraper = get_scraper()
+        reader = get_reader()
         analyzer = get_analyzer()
         tryon = get_tryon()
         
         # 1. Find the glasses image
-        catalog = scraper.get_catalog()
+        catalog = reader.get_catalog()
         selected_glasses = None
         
         # [NEW] Check for ordinal selection first if query is provided
@@ -334,10 +332,10 @@ def get_glasses_recommendations(shape: str, limit: int = 5) -> List[dict]:
         List of recommended glasses
     """
     try:
-        scraper = get_scraper()
+        reader = get_reader()
         analyzer = get_analyzer()
         
-        catalog = scraper.get_catalog()
+        catalog = reader.get_catalog()
         if not catalog:
             return [{"error": "Catalog empty"}]
             
@@ -374,9 +372,9 @@ def search_glasses_catalog(query: str, limit: int = 10) -> List[dict]:
         List of matching glasses
     """
     try:
-        scraper = get_scraper()
+        reader = get_reader()
+        catalog = reader.get_catalog()
         
-        catalog = scraper.get_catalog()
         query = query.lower()
         
         matches = []
