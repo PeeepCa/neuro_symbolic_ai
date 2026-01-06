@@ -4,15 +4,15 @@ A complete, locally-runnable modular AI system with specialist models, knowledge
 
 ## ✨ Features
 
-- **🎯 Intelligent Orchestrator**: Routes requests to specialist models using LLM-based routing (Qwen 2.5 0.5B)
-- **🔧 Specialist Models**:
+- **🎯 Intelligent Orchestrator**: Routes requests to specialist adapters using reasoning-based selection (Qwen 2.5 0.5B)
+- **🔧 Specialist Models & Adapters**: Efficiently managed via `configs/adapters.yaml`
   - Main Conversation (Qwen 2.5 1.5B)
   - Code Generation (Qwen 2.5 Coder 1.5B)
-  - Fallback/Fast (Qwen 2.5 0.5B)
-  - OCR (PaddleOCR)
-  - Vision Classification (MobileNetV3)
-- **📚 Knowledge Base**: FAISS vector store with document ingestion (PDF, DOCX, MD, images, text)
-- **🔌 MCP Server**: Plugin system for custom tools (file, HTTP, database operations)
+  - Math & Reasoning (Qwen 2.5 1.5B Specialist)
+  - Vision (InternVL2.5-4B & MobileNetV3)
+  - OCR (EasyOCR & PaddleOCR)
+- **📚 Knowledge Base**: FAISS vector store with automated RAG (PDF, DOCX, MD, images, text)
+- **🔌 MCP Server**: Plugin system with tools for files, HTTP, DB, and **Symboliq Optician** (Face Analysis & Try-On)
 - **🌐 REST API**: FastAPI-based API for all services
 - **💻 CLI Interface**: Interactive console with Rich UI and step-by-step reasoning
 - **🖥️ Web Frontend**: Modern React/TypeScript UI with dark/light themes and real-time status
@@ -145,27 +145,27 @@ The frontend will be available at `http://localhost:5173` (make sure the API is 
 ```
 ┌─────────────────────────────────────────────────────────────┐
 │                     User Interface Layer                     │
-│                  (REST API / CLI Console)                    │
+│               (REST API / CLI Console / Web UI)              │
 └────────────────────────┬────────────────────────────────────┘
                          │
 ┌────────────────────────▼────────────────────────────────────┐
-│                   Orchestrator (Router)                      │
-│            (Qwen 0.5B Classification Model)                  │
+│               Orchestrator (Adapter Manager)                 │
+│            (Qwen 0.5B Reasoning-based Router)                │
 └─────┬──────────┬──────────┬──────────┬──────────┬──────────┘
       │          │          │          │          │
 ┌─────▼────┐ ┌──▼───┐ ┌────▼────┐ ┌──▼───┐ ┌───▼────┐
-│Main Chat │ │ Code │ │Fallback  │ │ OCR  │ │ Vision │
-│(Qwen 1.5)│ │(Coder)││(Qwen 0.5)│ │      │ │        │
+│Main Chat │ │ Code │ │ Math    │ │ Vision │ │ Optician │
+│(Qwen 1.5)│ │(Coder)││(Qwen 1.5)│ │(VLM 4B)│ │ (Tools)  │
 └──────────┘ └──────┘ └─────────┘ └──────┘ └────────┘
       │          │          │          │          │
 ┌─────▼──────────▼──────────▼──────────▼──────────▼──────────┐
 │                    Knowledge Base (FAISS)                    │
-│              Document Ingestion & Retrieval                  │
+│              Document Ingestion & RAG Retrieval               │
 └──────────────────────────────────────────────────────────────┘
                          │
 ┌────────────────────────▼────────────────────────────────────┐
 │                      MCP Server (Tools)                      │
-│           File Tools | HTTP Tools | DB Tools                │
+│        File | HTTP | DB | Time | Optician (Face/TryOn)       │
 └──────────────────────────────────────────────────────────────┘
 ```
 
@@ -214,9 +214,10 @@ The MCP (Model Context Protocol) server provides tools that the orchestrator can
 | Qwen/Qwen2.5-0.5B-Instruct | Router & Fallback | 0.5B | MPS/CUDA/CPU |
 | Qwen/Qwen2.5-1.5B-Instruct | Main Conversation | 1.5B | MPS/CUDA/CPU |
 | Qwen/Qwen2.5-Coder-1.5B | Code Generation | 1.5B | MPS/CUDA/CPU |
+| InternVL2.5-4B | Image Understanding| 4.0B | MPS/CUDA/CPU |
 | BGE-small-en | Embeddings | 100M | MPS/CUDA/CPU |
-| PaddleOCR | OCR | Tiny | CPU |
-| MobileNetV3-small | Vision | 2.5M | MPS/CUDA/CPU |
+| EasyOCR / PaddleOCR | OCR | Tiny | GPU/CPU |
+| MobileNetV3-small | Vision Classification | 2.5M | MPS/CUDA/CPU |
 
 ## 🛠️ Development
 

@@ -18,23 +18,20 @@ This will:
 - Install dependencies
 - Check configuration
 
-### 2. Download Base Model
+### 2. Download Core Model
 
-**For 16GB+ RAM systems:**
-```bash
-# Download Qwen2.5-7B (recommended)
-# Visit: https://huggingface.co/Qwen/Qwen2.5-7B-Instruct-GGUF
-# Download: qwen2.5-7b-instruct-q4_k_m.gguf
-# Place in: models/base/qwen2.5-7b/model.gguf
-```
+The system uses a unified runtime with efficient GGUF models.
 
-**For 8GB RAM systems (MacBook Pro M2, etc.):**
-```bash
-# Download TinyLlama
-# Visit: https://huggingface.co/TheBloke/TinyLlama-1.1B-Chat-v1.0-GGUF
-# Download: tinyllama-1.1b-chat-v1.0.Q4_K_M.gguf
-# Place in: models/base/tinyllama-1.1b/model.gguf
-```
+**Default Setup (Recommended for 8GB+ RAM):**
+- **Router:** Qwen2.5-0.5B-Instruct-GGUF
+- **Main/Specialists:** Qwen2.5-1.5B-Instruct-GGUF
+
+Models are automatically downloaded from HuggingFace on first run by default if they are not found in the `models/gguf` directory.
+
+**Manual Download (Optional):**
+1. Visit [Qwen2.5-1.5B-Instruct-GGUF](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF)
+2. Download `qwen2.5-1.5b-instruct-q4_k_m.gguf`
+3. Place in `models/gguf/` as defined in `configs/adapters.yaml`
 
 ### 3. Test the System
 
@@ -79,6 +76,7 @@ npm run dev
 - Dark/Light theme support
 - Real-time status and model info display
 - Knowledge base management UI
+- **Symboliq Optician**: Virtual try-on and face analysis tools integrated directly into the chat
 - Code Mode for programming assistance
 
 ## 🔧 Configuration
