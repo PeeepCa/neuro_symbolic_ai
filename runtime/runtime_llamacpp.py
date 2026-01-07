@@ -440,13 +440,18 @@ class LlamaCppRuntime:
     ):
         """Stream inference using multi-model system."""
         # 1. Route
-        routing_prompt = prompt
-        if 'Context:' in prompt and 'Question:' in prompt:
-            try:
-                routing_prompt = prompt.split('Question:')[-1].split('Answer:')[0].strip()
-            except:
-                pass
-        specialist_type = self.route_query(routing_prompt)
+        # Use provided adapter if specified, otherwise use current specialist if loaded, 
+        # otherwise fallback to internal routing
+        specialist_type = kwargs.get('adapter') or self.current_specialist_type
+        
+        if not specialist_type:
+            routing_prompt = prompt
+            if 'Context:' in prompt and 'Question:' in prompt:
+                try:
+                    routing_prompt = prompt.split('Question:')[-1].split('Answer:')[0].strip()
+                except:
+                    pass
+            specialist_type = self.route_query(routing_prompt)
         
         # 2. Load specialist
         if not self.load_specialist_model(specialist_type):
@@ -955,7 +960,7 @@ class LlamaCppRuntime:
             # Load model
             self.current_specialist = self.Llama(
                 model_path=model_path,
-                n_ctx=spec_config.get('context_length', 8192),
+                n_ctx=spec_config.get('context_length', spec_config.get('max_tokens', 8192)),
                 n_threads=self.threads,
                 n_gpu_layers=n_gpu_layers,
                 verbose=False
@@ -1076,16 +1081,19 @@ class LlamaCppRuntime:
         **kwargs
     ) -> Dict[str, Any]:
         """Run inference using multi-model system."""
-        # 1. Route (use original prompt for routing, not RAG-enhanced)
-        # Extract just the question for routing if prompt contains context
-        routing_prompt = prompt
-        if 'Context:' in prompt and 'Question:' in prompt:
-            # Extract just the question part for routing
-            try:
-                routing_prompt = prompt.split('Question:')[-1].split('Answer:')[0].strip()
-            except:
-                pass
-        specialist_type = self.route_query(routing_prompt)
+        # 1. Route
+        # Use provided adapter if specified, otherwise use current specialist if loaded
+        specialist_type = kwargs.get('adapter') or self.current_specialist_type
+        
+        if not specialist_type:
+            routing_prompt = prompt
+            if 'Context:' in prompt and 'Question:' in prompt:
+                # Extract just the question part for routing
+                try:
+                    routing_prompt = prompt.split('Question:')[-1].split('Answer:')[0].strip()
+                except:
+                    pass
+            specialist_type = self.route_query(routing_prompt)
         
         # 2. Load specialist
         if not self.load_specialist_model(specialist_type):

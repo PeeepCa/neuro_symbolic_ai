@@ -89,6 +89,13 @@ class AdapterSelector:
                 r'brief',
                 r'overview',
             ],
+            'reader': [
+                r'read.*file',
+                r'analyze.*file',
+                r'explain.*file',
+                r'inspect.*file',
+                r'content.*of',
+            ],
         }
     
     def select_adapter(
@@ -150,6 +157,7 @@ class AdapterSelector:
             "- 'math': Calculations or solving equations.\n"
             "- 'knowledge': Factual questions, finding information in documents, explaining concepts, or external retrieval.\n"
             "- 'summary': Summarizing provided text.\n"
+            "- 'reader': Reading, analyzing, or explaining the contents of specific files (e.g., 'read this file', 'analyze main.py').\n"
             "- 'none': General conversation, greetings, creative writing (stories, poems, essays), opinions, or if unsure.\n\n"
             "IMPORTANT: 'Write me a story' or 'Tell me a tale' = none (creative writing, NOT code)\n"
             "IMPORTANT: 'Find me X' or 'What is X' = knowledge (finding info, NOT code)\n\n"
@@ -310,6 +318,8 @@ class AdapterSelector:
             'classify': 'vision',
             'answer_question': 'knowledge',
             'retrieve_knowledge': 'knowledge',
+            'read': 'reader',
+            'analyze': 'reader',
         }
         
         return task_mapping.get(task_type.lower())

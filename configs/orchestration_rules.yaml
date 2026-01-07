@@ -99,8 +99,8 @@ multi_step_patterns:
     steps:
       - model: "file_tools"
         action: "read_file"
-      - model: "summarizer"
-        action: "summarize"
+      - model: "reader"
+        action: "analyze"
 
 # MCP Tool Selection Rules
 # Each rule can define an optional 'output_format' for dynamic response formatting.

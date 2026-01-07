@@ -460,6 +460,7 @@ class OrchestratorService:
                 'ocr': 'ocr',
                 'vision': 'vision',
                 'knowledge': 'answer_question',
+                'reader': 'read_content',
             }
             
             intent = adapter_to_intent.get(adapter_name, adapter_name)
@@ -490,6 +491,7 @@ class OrchestratorService:
             'ocr': 'extract_text',
             'vision': 'classify',
             'knowledge': 'answer',
+            'reader': 'analyze',
         }
         return action_map.get(adapter_name, 'process')
     
@@ -1149,8 +1151,8 @@ Question: {user_query}
         if True: # Always enforce tags
             reasoning_instruction = "\nIMPORTANT: You MUST start your response with <think> and enclose your reasoning in <think> tags. Then, provide your final answer clearly."
         
-        # Handle summary/extractor with content (for multi-step file analysis)
-        if adapter_name in ['summary', 'extractor'] and action in ['summarize', 'analyze', 'explain']:
+        # Handle summary/extractor/reader with content (for multi-step file analysis)
+        if adapter_name in ['summary', 'extractor', 'reader'] and action in ['summarize', 'analyze', 'explain']:
             content = parameters.get('content', '')
             if content:
                 return f"""Summarize this document in your own words. Write a brief, readable summary.
@@ -1200,6 +1202,8 @@ Question: {query}
 Answer:"""
             else:
                 return f"Question: {query}{reasoning_instruction}\n\nAnswer:"
+        elif adapter_name == 'reader':
+             return f"Analyze the following content:{reasoning_instruction}\n\n{query}\n\nAnalysis:"
         
         else:
             return f"{query}{reasoning_instruction}"
