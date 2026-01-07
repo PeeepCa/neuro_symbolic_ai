@@ -95,7 +95,7 @@ multi_step_patterns:
         action: "search_files"
 
   - name: "summarize_file"
-    pattern: "summarize.*file|explain.*file|analyze.*file|describe.*file"
+    pattern: "(?:read|open).*summarize|summarize.*file|explain.*file|analyze.*file|describe.*file"
     steps:
       - model: "file_tools"
         action: "read_file"

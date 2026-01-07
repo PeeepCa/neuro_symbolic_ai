@@ -367,6 +367,104 @@ async def ingest_file(file: UploadFile = File(...)):
         raise HTTPException(status_code=500, detail=str(e))
 
 
+
+class ReadDocumentResponse(BaseModel):
+    success: bool
+    response: Optional[str] = None
+    method: str  # 'reader_adapter' or 'knowledge_base'
+    adapter_used: Optional[str] = None
+    chunks: Optional[int] = None
+    processing_time: Optional[float] = None
+    error: Optional[str] = None
+
+
+@app.post("/read-document", response_model=ReadDocumentResponse)
+async def read_document(
+    file: UploadFile = File(...),
+    query: str = Form(""),
+    timeout: float = Form(60.0)
+):
+    """
+    Read a document using the reader adapter (hybrid approach).
+    
+    Tries the reader adapter first with a timeout. If it takes too long
+    or fails, falls back to KB ingestion.
+    
+    Args:
+        file: Uploaded document file
+        query: Optional question about the document
+        timeout: Maximum seconds to wait for reader adapter (default: 60)
+    
+    Returns:
+        Document response or KB ingestion status
+    """
+    try:
+        logger.info(f"Read document request: {file.filename}, query: {query[:50] if query else 'none'}...")
+        
+        # Save uploaded file temporarily
+        with tempfile.NamedTemporaryFile(delete=False, suffix=Path(file.filename).suffix) as tmp:
+            shutil.copyfileobj(file.file, tmp)
+            tmp_path = tmp.name
+        
+        # Extract text from document for reader adapter
+        # (We need the raw text to pass to the context window)
+        text_content = knowledge_base.extract_text_from_file(tmp_path)
+        logger.info(f"Extracted {len(text_content)} characters from document")
+        
+        # Try reader adapter first
+        logger.info(f"Attempting reader adapter with {timeout}s timeout...")
+        result = orchestrator.read_document_with_adapter(
+            document_text=text_content,
+            query=query,
+            timeout_seconds=timeout
+        )
+        
+        if result.get('success') and not result.get('timed_out'):
+            # Reader adapter succeeded
+            logger.info(f"Reader adapter succeeded in {result.get('processing_time', 0):.2f}s")
+            
+            # Clean up temp file
+            Path(tmp_path).unlink()
+            
+            return ReadDocumentResponse(
+                success=True,
+                response=result.get('response'),
+                method='reader_adapter',
+                adapter_used=result.get('adapter_used'),
+                processing_time=result.get('processing_time')
+            )
+        
+        # Reader adapter failed or timed out - fall back to KB ingestion
+        logger.warning(f"Reader adapter failed/timed out, falling back to KB ingestion. Reason: {result.get('error', 'timeout')}")
+        
+        # Ingest into knowledge base (re-using the same temp file)
+        kb_result = knowledge_base.ingest_file(tmp_path, metadata={"filename": file.filename})
+        
+        # Clean up temp file
+        Path(tmp_path).unlink()
+        
+        if kb_result.get('success'):
+            return ReadDocumentResponse(
+                success=True,
+                response=f"Document added to knowledge base ({kb_result.get('chunks', 0)} chunks). I will answer via RAG.",
+                method='knowledge_base',
+                chunks=kb_result.get('chunks')
+            )
+        else:
+            return ReadDocumentResponse(
+                success=False,
+                method='knowledge_base',
+                error=kb_result.get('error', 'KB ingestion failed')
+            )
+    
+    except Exception as e:
+        logger.error(f"Error in read-document endpoint: {e}")
+        # Ensure cleanup
+        if 'tmp_path' in locals() and Path(tmp_path).exists():
+            Path(tmp_path).unlink()
+        raise HTTPException(status_code=500, detail=str(e))
+
+
 class ExtractTextResponse(BaseModel):
     """Response model for text extraction (without RAG ingestion)."""
     success: bool

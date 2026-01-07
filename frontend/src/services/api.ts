@@ -518,3 +518,40 @@ export const listDocuments = async (): Promise<ListDocsResponse> => {
         throw error;
     }
 };
+
+export interface ReadDocumentResponse {
+    success: boolean;
+    response?: string;
+    method: 'reader_adapter' | 'knowledge_base';
+    adapter_used?: string;
+    chunks?: number;
+    processing_time?: number;
+    error?: string;
+}
+
+export const readDocument = async (
+    file: File,
+    query: string = "",
+    timeout: number = 60
+): Promise<ReadDocumentResponse> => {
+    try {
+        const formData = new FormData();
+        formData.append('file', file);
+        formData.append('query', query);
+        formData.append('timeout', timeout.toString());
+
+        const response = await fetch(`${API_URL}/read-document`, {
+            method: 'POST',
+            body: formData,
+        });
+
+        if (!response.ok) {
+            throw new Error(`Error: ${response.statusText}`);
+        }
+
+        return await response.json();
+    } catch (error) {
+        console.error("Read Document API Error:", error);
+        throw error;
+    }
+};

@@ -328,6 +328,47 @@ class OrchestratorService:
                 }
         return None
 
+    def _check_multi_step_rules(self, query: str) -> Optional[Dict]:
+        """
+        Check against multi-step patterns from YAML.
+        Prioritized to handle complex intents like "read and summarize".
+        """
+        import re
+        patterns = self.routing_rules.get('multi_step_patterns', [])
+        
+        for rule in patterns:
+            pattern = rule.get('pattern')
+            if pattern and re.search(pattern, query, re.IGNORECASE):
+                # Matched multi-step rule!
+                steps = rule.get('steps', [])
+                
+                # Inject current file path into steps if they need it (e.g. read_file)
+                # This ensures the 'file' part of "summarize file X" is handled
+                path = self.last_active_path
+                extracted_path = self._extract_path(query)
+                if extracted_path: 
+                    path = extracted_path
+                
+                processed_steps = []
+                for step in steps:
+                    s = step.copy()
+                    # Auto-inject path for file tools if missing
+                    if s.get('model') == 'file_tools' and s.get('action') == 'read_file':
+                        if 'parameters' not in s: s['parameters'] = {}
+                        if not s['parameters'].get('path') and path:
+                            s['parameters']['path'] = path
+                    
+                    processed_steps.append(s)
+
+                logger.info(f"Matched multi-step rule: {rule.get('name')}")
+                return {
+                    'intent': 'multi_step',
+                    'multi_step': True,
+                    'steps': processed_steps,
+                    'matched_rule': rule.get('name')
+                }
+        return None
+
     def route_request(self, user_query: str, context: Optional[Dict] = None) -> Dict:
         """
         Route user request to appropriate adapter.
@@ -372,6 +413,12 @@ class OrchestratorService:
              if not image_path:
                  logger.info(f"DEBUG: No image path extracted from user_query: {user_query[:50]}...")
         
+        # [NEW] Multi-Step Rule Check (Highest Priority for complex intents)
+        # Check this BEFORE dynamic tool rules so "summarize file" isn't caught by "read file"
+        multi_step_routing = self._check_multi_step_rules(user_query)
+        if multi_step_routing:
+             return multi_step_routing
+
         # [NEW] Dynamic Rule Check (Prioritize YAML rules)
         # Pass both conventional path and image_path
         dynamic_routing = self._check_dynamic_tool_rules(user_query, path, image_path)
@@ -466,9 +513,24 @@ class OrchestratorService:
                 }
             }
         
-        # Default to general chat (creative writing, opinions, general conversation)
-        # DO NOT force to knowledge adapter - let base model handle it directly
+        # Default to general chat or RAG based on config
         else:
+            # Check fallback configuration for RAG
+            fallback_config = self.routing_rules.get('fallback', {})
+            use_kb = fallback_config.get('use_knowledge_base', False)
+            
+            if use_kb:
+                return {
+                    'intent': 'answer_question',
+                    'adapter': 'knowledge',  # Triggers RAG context injection
+                    'confidence': 0.4,       # Low confidence but explicit fallback
+                    'routing_decision': {
+                        'model': 'knowledge',
+                        'action': 'answer',
+                        'parameters': {}
+                    }
+                }
+            
             return {
                 'intent': 'conversation',
                 'routing_decision': {
@@ -684,7 +746,54 @@ class OrchestratorService:
                 adapter_loaded = self.adapter_manager.load_adapter(adapter_name)
                 
                 if adapter_loaded:
-                    # Execute with adapter
+                    # Reflexion loop for code generation (self-correction)
+                    if adapter_name == 'code':
+                        max_retries = 3
+                        current_query = user_query
+                        last_error = None
+                        
+                        for attempt in range(max_retries):
+                            raw_result = self._execute_with_adapter(adapter_name, action, current_query, parameters, context)
+                            
+                            if isinstance(raw_result, tuple):
+                                content, thought = raw_result
+                            else:
+                                content, thought = raw_result, None
+                            
+                            # Extract code block from response
+                            code_block = self._extract_code_block(content)
+                            
+                            if code_block:
+                                # Validate code using compile()
+                                is_valid, error_msg = self._validate_code_syntax(code_block)
+                                
+                                if is_valid:
+                                    logger.info(f"Code generation succeeded on attempt {attempt + 1}")
+                                    break
+                                else:
+                                    # Syntax error - prepare retry with error feedback
+                                    last_error = error_msg
+                                    current_query = f"{user_query}\n\nYour previous code had a syntax error: {error_msg}\nFix it and provide corrected code."
+                                    logger.warning(f"Code syntax error on attempt {attempt + 1}: {error_msg}")
+                                    
+                                    if attempt == max_retries - 1:
+                                        logger.error(f"Code generation failed after {max_retries} attempts")
+                            else:
+                                # No code block found, return as-is
+                                break
+                        
+                        return {
+                            'success': True,
+                            'intent': routing.get('intent'),
+                            'model': adapter_name,
+                            'adapter': adapter_name,
+                            'action': action,
+                            'result': content,
+                            'thought': thought,
+                            'reflexion_attempts': attempt + 1 if 'attempt' in dir() else 1
+                        }
+
+                    # Execute with adapter (standard)
                     raw_result = self._execute_with_adapter(adapter_name, action, user_query, parameters, context)
                     
                     if isinstance(raw_result, tuple):
@@ -779,11 +888,55 @@ class OrchestratorService:
                 yield {'done': True, 'model': 'tool'}
                 return
 
-            # 2. Normal Chat Streaming (Fallback)
-            system_msg = "You are a helpful AI assistant. Answer concisely and accurately."
+            # 2. ALWAYS check knowledge base for relevant context (RAG)
+            # This ensures RAG works regardless of which adapter is selected
+            kb_context = ""
+            try:
+                # Check if KB has any content
+                kb_stats = self.knowledge_base.get_stats()
+                has_kb_content = kb_stats.get('total_vectors', 0) > 0
+                
+                if has_kb_content:
+                    logger.info(f"DEBUG RAG: KB has {kb_stats.get('total_vectors')} vectors, searching...")
+                    kb_results = self.knowledge_base.search(user_query, top_k=5)
+                    logger.info(f"DEBUG RAG: kb_results count={len(kb_results) if kb_results else 0}")
+                    
+                    if kb_results:
+                        context_texts = []
+                        for r in kb_results:
+                            text = r.get('text', '')
+                            score = r.get('score', 0)
+                            logger.info(f"DEBUG RAG: result score={score:.3f}, text_len={len(text)}")
+                            # Score is similarity (0-1), higher is better
+                            if score > 0.3 and text:
+                                context_texts.append(text)
+                        
+                        if context_texts:
+                            kb_context = "\n\n---\n\n".join(context_texts)
+                            logger.info(f"RAG Stream: Injected {len(context_texts)} context chunks")
+                        else:
+                            logger.info("RAG Stream: Results found but scores too low (< 0.3)")
+                else:
+                    logger.info("DEBUG RAG: KB is empty, skipping search")
+            except Exception as e:
+                logger.warning(f"RAG context retrieval failed in stream: {e}")
+
+            # 3. Normal Chat Streaming
+            system_msg = "You are a helpful conversational assistant."
             show_thoughts = context.get('show_thoughts', False) if context else False
-            if show_thoughts:
-                system_msg += " Explain your reasoning in <think> tags."
+            
+            # Gentle reminder is better than strict enforcement for R1 models,
+            # BUT a one-shot example works best to prevent "Planning Ghosts"
+            system_msg += """ You are a reasoning model. You must perform all thinking and planning INSIDE <think> tags.
+Do not output planning steps like "1. First..." outside of <think> tags.
+
+Example format:
+<think>
+1. Analyze the user request...
+2. Check the context...
+</think>
+[Your final direct answer here]
+"""
                 
             messages = [{"role": "system", "content": system_msg}]
             
@@ -795,7 +948,21 @@ class OrchestratorService:
                     if role in ['user', 'assistant'] and content:
                         messages.append({"role": role, "content": content})
             
-            messages.append({"role": "user", "content": user_query})
+            # Build user message with RAG context if available
+            if kb_context:
+                user_content = f"""I have access to the file content. Use the following text chunks from the document to answer the question.
+DO NOT say you cannot read the file. The text is right here.
+
+[DOCUMENT CONTENT START]
+{kb_context}
+[DOCUMENT CONTENT END]
+
+Question: {user_query}
+"""
+            else:
+                user_content = user_query
+            
+            messages.append({"role": "user", "content": user_content})
             
             # Yield model info early for UI (ECO indicator)
             yield {'model_info': {'name': 'main'}}
@@ -804,14 +971,112 @@ class OrchestratorService:
             if show_thoughts:
                 max_tokens = 1024
             
-            # Stream from runtime
-            for chunk in self.runtime.chat_stream(
+            # Stream from runtime with filtering
+            buffer = ""
+            in_thought = False
+            
+            stream_iterator = self.runtime.chat_stream(
                 messages=messages,
                 max_tokens=max_tokens,
                 temperature=0.7,
                 top_p=0.9
-            ):
-                yield chunk
+            )
+            
+            for chunk in stream_iterator:
+                # If specifically asked to show thoughts, pass everything through
+                if show_thoughts:
+                    yield chunk
+                    continue
+                
+                # Logic to HIDE thoughts (handle both <think> and [think])
+                if 'token' in chunk:
+                    token = chunk['token']
+                    buffer += token
+                    
+                    # Process buffer
+                    while True:
+                        if not in_thought:
+                            # Check for start tags
+                            start_tag = None
+                            start_idx = -1
+                            
+                            # Check both formats
+                            ct_idx = buffer.find('<think>')
+                            sq_idx = buffer.find('[think]')
+                            
+                            if ct_idx != -1:
+                                start_idx = ct_idx
+                                start_tag = '<think>'
+                            elif sq_idx != -1:
+                                start_idx = sq_idx
+                                start_tag = '[think]'
+                            
+                            if start_idx != -1:
+                                if start_idx > 0:
+                                    yield {'token': buffer[:start_idx]}
+                                in_thought = True
+                                buffer = buffer[start_idx + len(start_tag):]
+                                continue
+                            
+                            # Check for partial tag start
+                            partial = False
+                            # Check specific partials for both styles
+                            max_check = 7 # len('[think]') is 7
+                            for i in range(1, max_check + 1):
+                                if buffer.endswith('<think>'[:i]) or buffer.endswith('[think]'[:i]):
+                                    partial = True
+                                    break
+                            
+                            if partial:
+                                break
+                            
+                            # Safe to emit
+                            yield {'token': buffer}
+                            buffer = ""
+                            break
+                        
+                        else: # In thought
+                            # Look for end tags
+                            end_idx = -1
+                            end_len = 0
+                            
+                            ct_end = buffer.find('</think>')
+                            sq_end = buffer.find('[/think]') # Assumption for square bracket close
+                            sq_end_short = buffer.find(']') # Sometimes just closes with ]
+                            
+                            if ct_end != -1:
+                                end_idx = ct_end
+                                end_len = 8
+                            elif sq_end != -1:
+                                end_idx = sq_end
+                                end_len = 8
+                            # Only accept ] if we are sure we opened with [ - but simple heuristic is safer
+                            
+                            if end_idx != -1:
+                                in_thought = False
+                                buffer = buffer[end_idx + end_len:]
+                                continue
+                            
+                            # Check for partial end tag
+                            partial = False
+                            for i in range(1, 9):
+                                if buffer.endswith('</think>'[:i]) or buffer.endswith('[/think]'[:i]):
+                                    partial = True
+                                    break
+                            
+                            if partial:
+                                break
+                            
+                            buffer = "" # Discard thought content
+                            break
+            
+            # Flush remaining buffer
+            if buffer and not in_thought and not show_thoughts:
+                yield {'token': buffer}
+            
+            # Flush remaining buffer if not in thought
+            if buffer and not in_thought and not show_thoughts:
+                yield {'token': buffer}
             
             # Signal completion
             yield {'done': True, 'model': 'main'}
@@ -835,7 +1100,7 @@ class OrchestratorService:
         # Adjust tokens for reasoning
         max_tokens = parameters.get('max_tokens', 512)
         if parameters.get('show_thoughts'):
-            max_tokens = max(max_tokens, 1024)
+            max_tokens = max(max_tokens, 2048)
         
         # Build system message
         system_msg = "You are a helpful AI assistant. Answer concisely and accurately."
@@ -881,8 +1146,8 @@ class OrchestratorService:
         """Build prompt for adapter based on action."""
         # Inject reasoning instruction
         reasoning_instruction = ""
-        if parameters.get('show_thoughts'):
-            reasoning_instruction = "\nIMPORTANT: Explain your reasoning in <think> tags. Then, provide your final answer clearly."
+        if True: # Always enforce tags
+            reasoning_instruction = "\nIMPORTANT: You MUST start your response with <think> and enclose your reasoning in <think> tags. Then, provide your final answer clearly."
         
         # Handle summary/extractor with content (for multi-step file analysis)
         if adapter_name in ['summary', 'extractor'] and action in ['summarize', 'analyze', 'explain']:
@@ -924,7 +1189,7 @@ Your summary:"""
             full_context = kb_context or context_text
             
             if full_context:
-                return f"""Use the following context to answer the question. If the answer is in the context, use it. If not, say you don't have that information.
+                return f"""Use the following context to answer the question. If the answer is in the context, use it. If not, you may answer from your general knowledge.
 {reasoning_instruction}
 
 Context:
@@ -1000,10 +1265,15 @@ Answer:"""
             parameters = step.get('parameters', {}).copy()
             
             # Pass previous step results as context for subsequent steps
-            if results and step.get('parameters', {}).get('use_context'):
+            # Pass previous step results as context for subsequent steps
+            use_context = step.get('parameters', {}).get('use_context')
+            
+            # Implicit context for summary/analysis steps if previous result exists
+            if results and (use_context or action in ['summarize', 'explain', 'analyze']):
                 # Get the result from the previous step
                 prev_result = results[-1].get('result', '')
                 step_context['previous_step_result'] = prev_result
+                
                 # For summarization tasks, include the content in the query
                 if action in ['summarize', 'explain', 'analyze']:
                     # Truncate content to fit within context window (leave room for prompt)
@@ -1011,7 +1281,10 @@ Answer:"""
                     max_content_chars = (2048 - 500) * 4  # ~6000 chars
                     if len(prev_result) > max_content_chars:
                         prev_result = prev_result[:max_content_chars] + "\n\n[... content truncated for length ...]"
+                    
+                    # Auto-inject content parameter
                     parameters['content'] = prev_result
+                    logger.info(f"Auto-injected {len(prev_result)} chars context into {action}")
             
             try:
                 # Create single-step routing for this step
@@ -1133,6 +1406,7 @@ Answer:"""
                 r'^Wait,\s+',
                 r'^Hmm,\s+',
                 r'^So\s+the\s+(user|assistant)',
+                r'^Alright,\s+so\s+',
             ]
             
             is_thinking = any(re.match(pattern, stripped, re.IGNORECASE) for pattern in thinking_patterns)
@@ -1144,6 +1418,168 @@ Answer:"""
                 filtered_lines.append(line)
         
         return '\n'.join(filtered_lines).strip() or text.strip()
+
+    def _extract_code_block(self, content: str) -> Optional[str]:
+        """
+        Extract Python code block from LLM response.
+        
+        Args:
+            content: LLM response text
+            
+        Returns:
+            Extracted code string, or None if no code block found
+        """
+        import re
+        
+        if not content:
+            return None
+        
+        # Try to find fenced code block (```python ... ``` or ``` ... ```)
+        code_match = re.search(r'```(?:python)?\s*\n(.*?)\n```', content, flags=re.DOTALL)
+        if code_match:
+            return code_match.group(1).strip()
+        
+        # Fallback: look for indented code after "Code:" or similar markers
+        code_marker_match = re.search(r'(?:Code|Solution|Output):\s*\n((?:[ \t]+.+\n?)+)', content, flags=re.IGNORECASE)
+        if code_marker_match:
+            return code_marker_match.group(1).strip()
+        
+        return None
+
+    def _validate_code_syntax(self, code: str) -> tuple[bool, Optional[str]]:
+        """
+        Validate Python code syntax using compile().
+        
+        Args:
+            code: Python code string to validate
+            
+        Returns:
+            Tuple of (is_valid, error_message)
+        """
+        if not code:
+            return True, None
+        
+        try:
+            compile(code, '<string>', 'exec')
+            return True, None
+        except SyntaxError as e:
+            error_msg = f"{e.msg} at line {e.lineno}"
+            if e.text:
+                error_msg += f": {e.text.strip()}"
+            return False, error_msg
+        except Exception as e:
+            return False, str(e)
+
+    def read_document_with_adapter(
+        self,
+        document_text: str,
+        query: str,
+        timeout_seconds: float = 60.0
+    ) -> Dict:
+        """
+        Use the reader adapter to process a document directly.
+        
+        Args:
+            document_text: Full document text
+            query: User's question about the document
+            timeout_seconds: Maximum time allowed for processing
+            
+        Returns:
+            Dict with 'success', 'response', 'adapter_used', 'timed_out'
+        """
+        import time
+        
+        start_time = time.time()
+        
+        try:
+            # Try to load the reader adapter
+            adapter_loaded = self.adapter_manager.load_adapter('reader')
+            
+            if not adapter_loaded:
+                logger.warning("Reader adapter not available, falling back to main adapter")
+                adapter_loaded = self.adapter_manager.load_adapter('main')
+            
+            adapter_name = 'reader' if adapter_loaded else 'main'
+            
+            # Build prompt for document reading
+            if query:
+                prompt = f"""Read the following document and answer the user's question.
+
+DOCUMENT:
+{document_text}
+
+USER QUESTION: {query}
+
+ANSWER:"""
+            else:
+                prompt = f"""Read and summarize the following document. Provided a clear, concise summary.
+
+DOCUMENT:
+{document_text}
+
+SUMMARY:"""
+            
+            # Check timeout before inference
+            elapsed = time.time() - start_time
+            if elapsed > timeout_seconds:
+                return {
+                    'success': False,
+                    'response': None,
+                    'adapter_used': None,
+                    'timed_out': True,
+                    'error': f'Timeout before inference (document too large)'
+                }
+            
+            # Build messages
+            messages = [
+                {"role": "system", "content": "You are a helpful document reader. Answer questions about documents accurately and concisely."},
+                {"role": "user", "content": prompt}
+            ]
+            
+            # Run inference with the reader adapter
+            # Use max_tokens from adapter config if available, otherwise default to 4096 (larger for reader)
+            adapter_info = self.adapter_manager.get_adapter_info(adapter_name)
+            max_tokens = 4096
+            if adapter_info:
+                max_tokens = adapter_info.get('max_tokens', 4096)
+            
+            result = self.runtime.chat(
+                messages=messages,
+                max_tokens=max_tokens,
+                temperature=0.5,  # Lower temperature for factual reading
+                top_p=0.9
+            )
+            
+            response_text = result.get('text', '')
+            
+            # Check if we timed out during inference (simple check, ideally stream with timeout)
+            elapsed = time.time() - start_time
+            if elapsed > timeout_seconds:
+                 return {
+                    'success': False,
+                    'response': None,
+                    'adapter_used': None,
+                    'timed_out': True,
+                    'processing_time': elapsed
+                 }
+
+            return {
+                'success': True,
+                'response': response_text,
+                'adapter_used': adapter_name,
+                'timed_out': False,
+                'processing_time': elapsed
+            }
+            
+        except Exception as e:
+            logger.error(f"Error in read_document_with_adapter: {e}")
+            return {
+                'success': False,
+                'response': None,
+                'adapter_used': None,
+                'timed_out': False,
+                'error': str(e)
+            }
 
     def _generate_chat_response(self, query: str, parameters: Dict) -> tuple[str, Optional[str]]:
         """Generate conversational response. Returns (content, thought)."""

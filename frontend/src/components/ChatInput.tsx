@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { sendMessage, sendMessageStream, learn, search, listTools, readFile, listDirectory, performOCR, extractFileText, describeImage, uploadFile } from '../services/api';
+import { sendMessage, sendMessageStream, learn, search, listTools, readFile, listDirectory, performOCR, describeImage, uploadFile, readDocument } from '../services/api';
 
 export interface Message {
     id: string;
@@ -263,17 +263,29 @@ const ChatInput = ({ onSendMessage, onUpdateMessage, onModelDetected, isLoading,
                         }
                     }
                 } else {
-                    // Extract text from documents (without ingesting to RAG)
-                    const extractResult = await extractFileText(attached.file);
-                    if (extractResult.success && extractResult.text) {
-                        // Truncate very long documents to avoid overwhelming the context
-                        const maxChars = 15000;
-                        const text = extractResult.text.length > maxChars
-                            ? extractResult.text.substring(0, maxChars) + '\n\n... [truncated, ' + (extractResult.characters || extractResult.text.length) + ' total characters]'
-                            : extractResult.text;
-                        fileContext += `\n\n📄 **Document: ${attached.file.name}** (${extractResult.characters || text.length} characters)\nContent:\n\`\`\`\n${text}\n\`\`\``;
-                    } else {
-                        fileContext += `\n\n📄 **Document: ${attached.file.name}**\n(Failed to extract text: ${extractResult.error})`;
+                    // Document processing with Hybrid Routing
+                    // Try to read directly first (Reader Adapter), fall back to Ingest+RAG
+                    try {
+                        const readResult = await readDocument(attached.file, userMessage, 60); // 60s timeout
+
+                        if (readResult.success) {
+                            if (readResult.method === 'reader_adapter') {
+                                // Reader adapter succeeded - include document summary/answer inline
+                                const preview = readResult.response && readResult.response.length > 500
+                                    ? readResult.response.substring(0, 500) + '...'
+                                    : readResult.response;
+                                fileContext += `\n\n📖 **Document: ${attached.file.name}** (Read directly)\n${preview}`;
+                            } else {
+                                // Fell back to KB ingestion (Timeout or failure)
+                                // The user's query will now be answered via RAG using the ingested chunks
+                                fileContext += `\n\n📄 **Document: ${attached.file.name}**\n(Document too large for direct reading. Added ${readResult.chunks} chunks to knowledge base. Answering via RAG...)`;
+                            }
+                        } else {
+                            fileContext += `\n\n📄 **Document: ${attached.file.name}**\n(Failed to process: ${readResult.error})`;
+                        }
+                    } catch (e) {
+                        console.error("Document reading failed:", e);
+                        fileContext += `\n\n📄 **Document: ${attached.file.name}**\n(Error reading document)`;
                     }
                 }
             }

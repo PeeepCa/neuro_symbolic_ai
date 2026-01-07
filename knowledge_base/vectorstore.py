@@ -127,10 +127,11 @@ class VectorStore:
                 # Clean metadata (ChromaDB only accepts str, int, float, bool)
                 clean_meta = {}
                 for k, v in meta.items():
-                    if k != 'text' and isinstance(v, (str, int, float, bool)):
-                        clean_meta[k] = v
-                    elif k == 'doc_id' or k == 'id':
+                    # FIRST: Normalize id/doc_id to ensure doc_id is always set
+                    if k in ('doc_id', 'id'):
                         clean_meta['doc_id'] = str(v)
+                    elif k != 'text' and isinstance(v, (str, int, float, bool)):
+                        clean_meta[k] = v
                 metadatas.append(clean_meta)
             
             # Add to collection
@@ -311,12 +312,27 @@ class VectorStore:
         Returns:
             Dictionary with statistics
         """
-        return {
-            'total_vectors': self.collection.count(),
-            'dimension': self.dimension,
-            'index_type': 'ChromaDB',
-            'metadata_count': self.collection.count()
-        }
+        try:
+            count = self.collection.count()
+            return {
+                'total_vectors': count,
+                'dimension': self.dimension,
+                'index_type': 'ChromaDB',
+                'metadata_count': count
+            }
+        except Exception as e:
+            # Collection might have been deleted, recreate it
+            logger.warning(f"Collection access failed ({e}), recreating...")
+            self.collection = self.client.get_or_create_collection(
+                name=self.collection_name,
+                metadata={"hnsw:space": "cosine"}
+            )
+            return {
+                'total_vectors': 0,
+                'dimension': self.dimension,
+                'index_type': 'ChromaDB',
+                'metadata_count': 0
+            }
     
     def clear(self) -> None:
         """Clear the collection."""

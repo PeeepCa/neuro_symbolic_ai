@@ -146,12 +146,13 @@ class AdapterSelector:
             "Category definitions:\n"
             "- 'ocr': Extract text from an image/picture.\n"
             "- 'vision': Questions about image content (what is in this image).\n"
-            "- 'code': ONLY for programming/coding tasks (write Python code, debug function, explain algorithm). NOT for stories or creative writing.\n"
+            "- 'code': ONLY for programming/coding tasks (write Python code, debug function, explain algorithm). NOT for stories, creative writing, or searching for information.\n"
             "- 'math': Calculations or solving equations.\n"
-            "- 'knowledge': Factual questions needing external retrieval.\n"
+            "- 'knowledge': Factual questions, finding information in documents, explaining concepts, or external retrieval.\n"
             "- 'summary': Summarizing provided text.\n"
             "- 'none': General conversation, greetings, creative writing (stories, poems, essays), opinions, or if unsure.\n\n"
-            "IMPORTANT: 'Write me a story' or 'Tell me a tale' = none (creative writing, NOT code)\n\n"
+            "IMPORTANT: 'Write me a story' or 'Tell me a tale' = none (creative writing, NOT code)\n"
+            "IMPORTANT: 'Find me X' or 'What is X' = knowledge (finding info, NOT code)\n\n"
             "Respond with ONLY the category name, nothing else."
         )
         
