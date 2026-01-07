@@ -1,5 +1,26 @@
 # Orchestration Rules Configuration
 
+# Zero-Shot Direct Routing - Bypasses LLM Router for simple tool calls
+# Uses regex patterns to immediately execute tools without LLM inference
+direct_execution:
+  - name: "fast_time"
+    pattern: "^(what('?s| is) the time|what time is it|current time|time now|tell me the time)\\??$"
+    tool: "get_current_time"
+    params: {}
+    response_template: "It is currently {result}."
+
+  - name: "fast_date"
+    pattern: "^(what('?s| is) the date|what is today|current date|today'?s date|what day is it)\\??$"
+    tool: "get_current_date"
+    params: {}
+    response_template: "Today is {result}."
+
+  - name: "fast_datetime"
+    pattern: "^(what('?s| is) the datetime|date and time|full date|current datetime)\\??$"
+    tool: "get_datetime"
+    params: {}
+    response_template: "Current date and time: {result}"
+
 # Intent to Specialist Model Mapping
 intent_routing:
   summarize:
@@ -190,6 +211,16 @@ mcp_tool_rules:
     parameters: {}
     output_format:
       template: "Current time: {result}"
+
+  # Symbolic Tools - Safe math calculations (avoids LLM hallucination)
+  - name: "calculate"
+    triggers: ["calculate", "compute", "what is", "solve", "math", "evaluate"]
+    model: "symbolic_tools"
+    action: "calculate_expression"
+    parameters: 
+      expression: null  # Extracted from query
+    output_format:
+      template: "Result: {result}"
 
 # Symbolic Reasoning Triggers
 symbolic_triggers:

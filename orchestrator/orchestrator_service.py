@@ -9,6 +9,7 @@ Integrates:
 """
 
 import logging
+import re
 from typing import Dict, List, Optional, Any, Union
 import yaml
 from pathlib import Path
@@ -254,6 +255,67 @@ class OrchestratorService:
             with open(rules_path, 'r') as f:
                 return yaml.safe_load(f)
         return {}
+    
+    def _check_direct_execution(self, query: str) -> Optional[Dict]:
+        """
+        Zero-Shot Direct Routing - Bypass LLM Router for simple tool calls.
+        
+        Uses regex patterns from direct_execution config to immediately execute
+        tools without any LLM inference, making simple queries ultra-fast.
+        
+        Args:
+            query: User's query
+            
+        Returns:
+            Formatted response dict if match found, None otherwise
+        """
+        direct_rules = self.routing_rules.get('direct_execution', [])
+        
+        for rule in direct_rules:
+            pattern = rule.get('pattern')
+            if pattern and re.search(pattern, query, re.IGNORECASE):
+                tool_name = rule.get('tool')
+                response_template = rule.get('response_template', '{result}')
+                
+                logger.info(f"Zero-Shot Direct Routing: Matched '{rule.get('name')}' -> {tool_name}")
+                
+                try:
+                    # Get parameters from rule config (some tools need them)
+                    params = rule.get('params', {})
+                    
+                    # Execute tool directly via MCP server (no LLM involved)
+                    result = self.mcp_server.call_tool(tool_name, **params)
+                    
+                    # Format result using template
+                    if isinstance(result, (list, tuple)):
+                        result_str = '\n'.join(str(item) for item in result)
+                    elif isinstance(result, dict):
+                        result_str = str(result)
+                    else:
+                        result_str = str(result)
+                    
+                    formatted_response = response_template.format(result=result_str)
+                    
+                    return {
+                        'success': True,
+                        'intent': 'direct_execution',
+                        'model': 'none',  # No LLM used
+                        'action': tool_name,
+                        'result': formatted_response,
+                        'direct_route': True,
+                        'matched_rule': rule.get('name')
+                    }
+                    
+                except Exception as e:
+                    logger.error(f"Direct execution failed for {tool_name}: {e}")
+                    return {
+                        'success': False,
+                        'intent': 'direct_execution',
+                        'error': str(e),
+                        'matched_rule': rule.get('name')
+                    }
+        
+        return None
     
     def _check_dynamic_tool_rules(self, query: str, extracted_path: Optional[str] = None, image_path: Optional[str] = None) -> Optional[Dict]:
         """Check against dynamic MCP tool rules from YAML."""
@@ -668,6 +730,11 @@ class OrchestratorService:
         Returns:
             Execution result
         """
+        # [ZERO-SHOT] Check for direct execution first (bypasses LLM Router)
+        direct_result = self._check_direct_execution(user_query)
+        if direct_result is not None:
+            return direct_result
+        
         # Route the request
         routing = self.route_request(user_query, context)
         
@@ -853,6 +920,16 @@ class OrchestratorService:
             Dict chunks with 'token' and/or 'done' keys
         """
         try:
+            # [ZERO-SHOT] Check for direct execution first (bypasses LLM Router)
+            direct_result = self._check_direct_execution(user_query)
+            if direct_result is not None:
+                if direct_result.get('success'):
+                    yield {'token': direct_result.get('result', '')}
+                else:
+                    yield {'token': f"Error: {direct_result.get('error', 'Unknown error')}"}
+                yield {'done': True, 'model': 'direct', 'direct_route': True}
+                return
+            
             # 1. Check routing first to see if tool use is required
             # Note: Streaming usually bypasses complex reasoning, but we need simple tool triggers
             routing = self.route_request(user_query, context)
